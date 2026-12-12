@@ -5,8 +5,8 @@ import {
   Check,
   Paperclip,
   RotateCcw,
-  Terminal,
-  FileDiff,
+  MessageSquare,
+  Layers,
   Globe,
   ExternalLink,
 } from 'lucide-react';
@@ -14,7 +14,7 @@ import { DEMO_TASKS, type PhoneTab } from '../data/landingData';
 
 export function PhoneShowcase() {
   const [taskIdx, setTaskIdx] = useState(0);
-  const [activeTab, setActiveTab] = useState<PhoneTab>('agent');
+  const [activeTab, setActiveTab] = useState<PhoneTab>('chat');
   const [visibleSteps, setVisibleSteps] = useState(4);
   const [runNonce, setRunNonce] = useState(0);
 
@@ -31,7 +31,7 @@ export function PhoneShowcase() {
   }, [taskIdx, runNonce]);
 
   const replayBuild = () => {
-    setActiveTab('agent');
+    setActiveTab('chat');
     setRunNonce((n) => n + 1);
   };
 
@@ -63,20 +63,20 @@ export function PhoneShowcase() {
         })}
       </div>
 
-      {/* Pocket IDE Handheld Device Mockup using actual src/theme.ts surfaces */}
-      <div className="rounded-[2.4rem] border border-[#33363d] bg-[#26282e] p-2.5 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.75)]">
+      {/* Welcoming Pocket IDE Mobile Frame */}
+      <div className="rounded-[2.4rem] border border-[#33363d] bg-[#26282e] p-2.5 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.65)]">
         <div className="overflow-hidden rounded-[1.9rem] border border-[#33363d] bg-[#121317] text-[#e6e7eb]">
           {/* Phone status bar */}
-          <div className="flex items-center justify-between border-b border-[#33363d] px-5 py-2.5 font-mono text-[11px] text-[#9ba0a9] tabular-nums">
-            <span>09:41</span>
-            <span translate="no" className="flex items-center gap-1.5 font-medium text-[#e6e7eb]">
+          <div className="flex items-center justify-between border-b border-[#33363d] px-5 py-2.5 text-[11px] text-[#9ba0a9] tabular-nums">
+            <span>9:41</span>
+            <span translate="no" className="flex items-center gap-1.5 font-semibold text-[#e6e7eb]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#6dd58c]" aria-hidden="true" />
               Pocket IDE
             </span>
             <span>5G</span>
           </div>
 
-          {/* Connected Runner / Connector Bar */}
+          {/* Active Mode Header */}
           <div className="flex items-center justify-between border-b border-[#33363d] bg-[#1b1c21] px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
               <div
@@ -93,19 +93,15 @@ export function PhoneShowcase() {
                 )}
               </div>
               <div className="min-w-0">
-                <p translate="no" className="truncate font-mono text-xs font-semibold text-[#e6e7eb]">
-                  {task.hostLabel}
-                </p>
-                <p className="truncate font-mono text-[10px] text-[#9ba0a9] tabular-nums">
-                  {task.hostSpec}
-                </p>
+                <p className="truncate text-xs font-semibold text-[#e6e7eb]">{task.modeTitle}</p>
+                <p className="truncate text-[10px] text-[#9ba0a9]">{task.modeSubtitle}</p>
               </div>
             </div>
 
             <button
               type="button"
               onClick={replayBuild}
-              aria-label="Replay build steps"
+              aria-label="Replay example"
               className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#33363d] bg-[#26282e] px-2.5 py-1 text-[11px] font-medium text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
@@ -113,7 +109,7 @@ export function PhoneShowcase() {
             </button>
           </div>
 
-          {/* Screen Tabs */}
+          {/* Friendly Screen Tabs */}
           <div
             role="tablist"
             aria-label="Device view"
@@ -121,8 +117,8 @@ export function PhoneShowcase() {
           >
             {(
               [
-                { id: 'agent', label: 'Agent', Icon: Terminal },
-                { id: 'diff', label: 'Diff', Icon: FileDiff },
+                { id: 'chat', label: 'Chat', Icon: MessageSquare },
+                { id: 'pages', label: 'Results', Icon: Layers },
                 { id: 'preview', label: 'Preview', Icon: Globe },
               ] as const
             ).map(({ id, label, Icon }) => {
@@ -149,16 +145,13 @@ export function PhoneShowcase() {
 
           {/* Screen Body */}
           <div className="thin-scroll h-[380px] overflow-y-auto p-4">
-            {activeTab === 'agent' && (
+            {activeTab === 'chat' && (
               <div className="space-y-3">
-                <div className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-3">
-                  <p className="text-[11px] font-medium text-[#9ba0a9]">Chat prompt</p>
+                <div className="rounded-2xl border border-[#33363d] bg-[#1b1c21] p-3.5">
+                  <p className="text-[11px] font-medium text-[#9ba0a9]">What you asked for</p>
                   <p className="mt-1 text-xs leading-relaxed text-[#e6e7eb]">{task.prompt}</p>
                   {task.attachment && (
-                    <div
-                      translate="no"
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-[#a8c7fa]/30 bg-[#1f3155] px-2 py-1 font-mono text-[10px] text-[#a8c7fa]"
-                    >
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#a8c7fa]/30 bg-[#1f3155] px-2.5 py-1 text-[10px] font-medium text-[#a8c7fa]">
                       <Paperclip className="h-3 w-3" aria-hidden="true" />
                       {task.attachment}
                     </div>
@@ -167,14 +160,14 @@ export function PhoneShowcase() {
 
                 <div
                   aria-live="polite"
-                  className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-3"
+                  className="rounded-2xl border border-[#33363d] bg-[#1b1c21] p-3.5"
                 >
                   <div className="mb-2.5 flex items-center justify-between text-[11px]">
-                    <span translate="no" className="font-medium text-[#e6e7eb]">
-                      Antigravity steps
+                    <span translate="no" className="font-semibold text-[#e6e7eb]">
+                      Antigravity progress
                     </span>
-                    <span className="font-mono text-[#6dd58c] tabular-nums">
-                      {Math.min(visibleSteps, task.steps.length)} / {task.steps.length}
+                    <span className="text-[#6dd58c] tabular-nums">
+                      {Math.min(visibleSteps, task.steps.length)} of {task.steps.length} done
                     </span>
                   </div>
                   <div className="space-y-2">
@@ -183,7 +176,7 @@ export function PhoneShowcase() {
                       return (
                         <div
                           key={step.title}
-                          className={`flex items-start gap-2.5 rounded-lg border px-2.5 py-2 transition-opacity duration-300 ${
+                          className={`flex items-start gap-2.5 rounded-xl border px-3 py-2 transition-opacity duration-300 ${
                             done
                               ? 'border-[#33363d] bg-[#26282e] opacity-100'
                               : 'border-[#1b1c21] bg-transparent opacity-35'
@@ -198,9 +191,7 @@ export function PhoneShowcase() {
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="text-[11px] font-medium text-[#e6e7eb]">{step.title}</p>
-                            <p className="font-mono text-[10px] text-[#9ba0a9] tabular-nums">
-                              {step.meta}
-                            </p>
+                            <p className="text-[10px] text-[#9ba0a9]">{step.meta}</p>
                           </div>
                         </div>
                       );
@@ -211,57 +202,52 @@ export function PhoneShowcase() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('preview')}
-                  className="flex w-full items-center justify-between rounded-xl border border-[#6dd58c]/35 bg-[#173823] px-3.5 py-2.5 text-left transition-colors hover:bg-[#1e462d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c]"
+                  className="flex w-full items-center justify-between rounded-2xl border border-[#6dd58c]/35 bg-[#173823] px-3.5 py-2.5 text-left transition-colors hover:bg-[#1e462d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c]"
                 >
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-[#6dd58c]">Ready to review</p>
-                    <p translate="no" className="truncate font-mono text-xs font-semibold text-[#e6e7eb]">
+                    <p className="text-[11px] font-medium text-[#6dd58c]">Your project is ready</p>
+                    <p translate="no" className="truncate text-xs font-semibold text-[#e6e7eb]">
                       {task.previewUrl}
                     </p>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#6dd58c]">
-                    Open preview
+                    See preview
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </button>
               </div>
             )}
 
-            {activeTab === 'diff' && (
+            {activeTab === 'pages' && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-lg border border-[#33363d] bg-[#1b1c21] px-3 py-2 font-mono text-[11px]">
-                  <span translate="no" className="truncate text-[#e6e7eb]">
-                    {task.diffFile}
-                  </span>
-                  <span className="text-[#6dd58c] tabular-nums">+3 -1</span>
-                </div>
-                <div
-                  translate="no"
-                  className="overflow-x-auto rounded-xl border border-[#33363d] bg-[#0c0d10] p-3 font-mono text-[11px] leading-relaxed"
-                >
-                  {task.diffLines.map((line, i) => (
+                <p className="text-xs text-[#9ba0a9]">
+                  What Pocket IDE created and updated for you:
+                </p>
+                <div className="space-y-2.5">
+                  {task.createdItems.map((item) => (
                     <div
-                      key={`${line.text}-${i}`}
-                      className={`rounded px-1.5 py-0.5 ${
-                        line.type === 'add'
-                          ? 'bg-[#173823] text-[#6dd58c]'
-                          : line.type === 'del'
-                            ? 'bg-[#3d2020] text-[#f2b8b5]'
-                            : 'text-[#c9d1d9]'
-                      }`}
+                      key={item.name}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-[#33363d] bg-[#1b1c21] p-3.5"
                     >
-                      {line.text}
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-[#e6e7eb]">{item.name}</p>
+                        <p className="mt-0.5 truncate text-[11px] text-[#9ba0a9]">{item.role}</p>
+                      </div>
+                      <span className="shrink-0 rounded-full border border-[#6dd58c]/30 bg-[#173823] px-2.5 py-0.5 text-[10px] font-semibold text-[#6dd58c]">
+                        {item.status}
+                      </span>
                     </div>
                   ))}
                 </div>
+
                 <div className="flex items-center justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] px-3.5 py-2.5">
-                  <span className="text-[11px] text-[#9ba0a9]">Source Control review</span>
+                  <span className="text-[11px] text-[#9ba0a9]">Happy with the changes?</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('preview')}
-                    className="rounded-md bg-[#a8c7fa] px-3 py-1 text-[11px] font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+                    className="rounded-lg bg-[#a8c7fa] px-3 py-1.5 text-[11px] font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
                   >
-                    Commit &amp; push
+                    Open live preview
                   </button>
                 </div>
               </div>
@@ -269,55 +255,53 @@ export function PhoneShowcase() {
 
             {activeTab === 'preview' && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-lg border border-[#33363d] bg-[#1b1c21] px-3 py-2 font-mono text-[11px]">
-                  <span translate="no" className="truncate text-[#c9d1d9]">
+                <div className="flex items-center justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] px-3.5 py-2 text-[11px]">
+                  <span translate="no" className="truncate text-[#e6e7eb]">
                     https://{task.previewUrl}
                   </span>
-                  <span className="rounded bg-[#173823] px-1.5 py-0.5 text-[#6dd58c] tabular-nums">
-                    200 OK
+                  <span className="rounded-full bg-[#173823] px-2 py-0.5 text-[10px] font-semibold text-[#6dd58c]">
+                    Online
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-[#33363d] bg-white p-4 text-[#121317]">
+                <div className="rounded-2xl border border-[#33363d] bg-white p-4 text-[#121317]">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-medium text-[#475569]">
                       {task.previewStatus}
                     </span>
-                    <span className="h-2 w-2 rounded-full bg-[#173823]" aria-hidden="true" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
                   </div>
                   <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[#121317]">
                     {task.previewTitle}
                   </h3>
                   <p className="mt-1 text-xs text-[#475569]">
-                    Phone and desktop preview with live console.
+                    Test your site on phone and desktop right before sharing it.
                   </p>
 
                   <div className="mt-4 grid grid-cols-3 gap-2 tabular-nums">
                     {task.previewMetrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-center"
+                        className="rounded-xl border border-slate-200 bg-slate-50 p-2 text-center"
                       >
                         <p className="text-[10px] text-slate-500">{metric.label}</p>
-                        <p className="mt-0.5 font-mono text-xs font-semibold text-[#121317]">
-                          {metric.value}
-                        </p>
+                        <p className="mt-0.5 text-xs font-bold text-[#121317]">{metric.value}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <p className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-3 text-[11px] text-[#9ba0a9]">
-                  Switch to Agent or Diff above to inspect the edits behind this build.
+                  Switch to Chat or Results above to see how Antigravity built this step by step.
                 </p>
               </div>
             )}
           </div>
 
           <div className="border-t border-[#33363d] bg-[#1b1c21] px-4 py-3">
-            <div className="flex items-center justify-between rounded-lg border border-[#33363d] bg-[#121317] px-3 py-2">
-              <span className="text-[11px] text-[#9ba0a9]">Ask Antigravity to build…</span>
-              <span className="rounded bg-[#a8c7fa] px-2.5 py-0.5 text-[10px] font-semibold text-[#062e6f]">
+            <div className="flex items-center justify-between rounded-xl border border-[#33363d] bg-[#121317] px-3 py-2">
+              <span className="text-[11px] text-[#9ba0a9]">Describe what you want to build…</span>
+              <span className="rounded-lg bg-[#a8c7fa] px-2.5 py-0.5 text-[10px] font-semibold text-[#062e6f]">
                 Send
               </span>
             </div>

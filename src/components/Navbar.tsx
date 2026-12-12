@@ -7,9 +7,9 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'How it connects', href: '#architecture' },
-  { label: 'Inside the app', href: '#antigravity' },
-  { label: 'MCP & apps', href: '#integrations' },
+  { label: 'How it works', href: '#architecture' },
+  { label: 'What you build', href: '#antigravity' },
+  { label: 'Connected apps', href: '#integrations' },
   { label: 'Downloads', href: '#downloads' },
   { label: 'FAQ', href: '#faq' },
 ];
@@ -71,7 +71,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#a8c7fa] px-4 py-2 text-sm font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121317]"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            Download APK
+            Download app
           </a>
         </div>
 
@@ -121,7 +121,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#a8c7fa] py-2.5 text-sm font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              Download APK
+              Download app
             </a>
           </div>
         </div>

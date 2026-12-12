@@ -7,11 +7,17 @@ import {
   Copy,
   Check,
   ShieldCheck,
-  Terminal,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
-import { CONNECTOR_STEPS, REPO_LINKS } from '../data/landingData';
+import {
+  CONNECTOR_COMMANDS,
+  CONNECTOR_FRIENDLY_STEPS,
+  REPO_LINKS,
+} from '../data/landingData';
 
 export function DownloadsSection() {
+  const [showCli, setShowCli] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
   const copyCmd = async (cmd: string, idx: number) => {
@@ -32,34 +38,32 @@ export function DownloadsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-            Download Pocket IDE and Desktop Antigravity Connector
+            Get Pocket IDE on your phone—and connect your desktop if you want
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-            Grab the signed Android release directly from the repository, or install Pocket IDE
-            Connector on Windows, macOS, or Linux to pair your desktop Antigravity CLI.
+            Start building right on your phone with the mobile app, or add the lightweight Desktop
+            Connector to link your computer at home.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          {/* Mobile Release Card */}
+          {/* Mobile App Download Card */}
           <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#a8c7fa]/35 bg-[#1b1c21] p-5 sm:p-7 lg:col-span-5">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 rounded-lg border border-[#a8c7fa]/30 bg-[#1f3155] px-3 py-1 text-xs font-semibold text-[#a8c7fa]">
                   <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Android release
+                  Mobile app
                 </span>
-                <span translate="no" className="font-mono text-xs text-[#6dd58c]">
-                  build-2
-                </span>
+                <span className="text-xs font-medium text-[#6dd58c]">Latest release</span>
               </div>
 
               <h3 className="mt-5 text-2xl font-bold text-[#e6e7eb]">
-                Pocket IDE mobile app
+                Pocket IDE for Android &amp; iOS
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#9ba0a9]">
-                Built with Expo and signed with the project’s EAS key so new builds install cleanly
-                right over previous versions.
+                Download the latest Android app right from our releases—no laptop setup needed to
+                get started.
               </p>
 
               <div className="mt-6 space-y-3">
@@ -68,7 +72,7 @@ export function DownloadsSection() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#a8c7fa] px-4 py-3.5 text-center text-sm font-bold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1b1c21]"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Download pocket-ide.apk</span>
+                  <span>Download Android APK</span>
                 </a>
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -85,7 +89,7 @@ export function DownloadsSection() {
                     rel="noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#33363d] bg-[#26282e] px-3 py-2.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
                   >
-                    All GitHub releases
+                    All releases
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#9ba0a9]" aria-hidden="true" />
                   </a>
                 </div>
@@ -93,9 +97,9 @@ export function DownloadsSection() {
             </div>
 
             <div className="mt-6 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs leading-relaxed text-[#9ba0a9]">
-              <p className="font-semibold text-[#e6e7eb]">iOS &amp; source builds</p>
+              <p className="font-semibold text-[#e6e7eb]">Using an iPhone or iPad?</p>
               <p className="mt-1 break-words">
-                For iPhone/iPad, build directly from{' '}
+                You can build the iOS app directly from{' '}
                 <a
                   href={REPO_LINKS.repo}
                   target="_blank"
@@ -103,9 +107,9 @@ export function DownloadsSection() {
                   translate="no"
                   className="break-all font-medium text-[#a8c7fa] underline decoration-[#a8c7fa]/40 underline-offset-2 hover:text-[#bdd6fc]"
                 >
-                  taiwoanuoluwapi/pocket-ide
+                  our repository
                 </a>{' '}
-                using <code translate="no" className="break-all">eas build -p ios --profile production</code>.
+                or run it on the web while away from a desk.
               </p>
             </div>
           </article>
@@ -118,18 +122,15 @@ export function DownloadsSection() {
                   <Laptop className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Desktop Antigravity Connector
                 </span>
-                <span translate="no" className="font-mono text-xs text-[#9ba0a9]">
-                  pocket-connector v0.2.9 • Node.js 22+
-                </span>
+                <span className="text-xs text-[#9ba0a9]">Optional • Mac, Windows &amp; Linux</span>
               </div>
 
               <h3 className="mt-5 text-2xl font-bold text-[#e6e7eb]">
-                Connect your Windows, macOS, or Linux desktop
+                Use your home or work computer from your phone
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#9ba0a9]">
-                Runs locally next to the official <code translate="no">agy</code> CLI over ACP,
-                pairs with a 3-pair QR code, and isolates credentials with{' '}
-                <code translate="no">guard.mjs</code>.
+                If you already have projects on a desktop, install the Connector once so your phone
+                can continue working on them while you are away.
               </p>
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
@@ -138,7 +139,7 @@ export function DownloadsSection() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#a8c7fa] px-4 py-2.5 text-xs font-bold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Download Connector &amp; Repo (.zip)
+                  Download Desktop Connector
                 </a>
                 <a
                   href={REPO_LINKS.connectorDir}
@@ -146,62 +147,93 @@ export function DownloadsSection() {
                   rel="noreferrer"
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#33363d] bg-[#26282e] px-4 py-2.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto"
                 >
-                  <Terminal className="h-3.5 w-3.5 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
-                  Open connector/ on GitHub
+                  Connector guide
                   <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#9ba0a9]" aria-hidden="true" />
                 </a>
               </div>
 
-              {/* 4 Copyable Setup Steps */}
+              {/* Plain-English 3 Steps */}
               <div className="mt-6 space-y-2.5">
-                {CONNECTOR_STEPS.map((step, idx) => {
-                  const isCopied = copiedIdx === idx;
-                  return (
-                    <div
-                      key={step.title}
-                      className="min-w-0 overflow-hidden rounded-xl border border-[#33363d] bg-[#0c0d10] p-3"
-                    >
-                      <div className="flex items-start justify-between gap-2 sm:items-center">
-                        <p className="min-w-0 text-xs font-medium text-[#e6e7eb]">
-                          <span className="mr-1.5 font-mono text-[#a8c7fa] tabular-nums">
-                            {idx + 1}.
-                          </span>
-                          {step.title}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => copyCmd(step.command, idx)}
-                          aria-label={
-                            isCopied ? `Copied step ${idx + 1}` : `Copy step ${idx + 1} command`
-                          }
-                          className="inline-flex shrink-0 items-center gap-1 rounded border border-[#33363d] bg-[#1b1c21] px-2 py-1 text-[11px] font-medium text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
-                        >
-                          {isCopied ? (
-                            <Check className="h-3 w-3 text-[#6dd58c]" aria-hidden="true" />
-                          ) : (
-                            <Copy className="h-3 w-3 text-[#a8c7fa]" aria-hidden="true" />
-                          )}
-                          {isCopied ? 'Copied' : 'Copy'}
-                        </button>
-                      </div>
-                      <pre
-                        translate="no"
-                        className="thin-scroll mt-2 max-w-full overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] leading-relaxed text-[#c9d1d9] sm:whitespace-pre sm:break-normal"
-                      >
-                        <code>{step.command}</code>
-                      </pre>
+                {CONNECTOR_FRIENDLY_STEPS.map((step, idx) => (
+                  <div
+                    key={step.title}
+                    className="flex items-start gap-3 rounded-xl border border-[#33363d] bg-[#121317] p-3.5"
+                  >
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1f3155] text-xs font-bold text-[#a8c7fa] tabular-nums">
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#e6e7eb]">{step.title}</p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-[#9ba0a9]">{step.detail}</p>
                     </div>
-                  );
-                })}
+                  </div>
+                ))}
+              </div>
+
+              {/* Optional Developer Commands Toggle */}
+              <div className="mt-4">
+                <button
+                  type="button"
+                  aria-expanded={showCli}
+                  onClick={() => setShowCli((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#33363d] bg-[#121317] px-3 py-2 text-xs font-medium text-[#a8c7fa] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+                >
+                  {showCli ? 'Hide setup commands' : 'Show quick terminal commands'}
+                  {showCli ? (
+                    <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+
+                {showCli && (
+                  <div className="mt-3 space-y-2">
+                    {CONNECTOR_COMMANDS.map((item, idx) => {
+                      const isCopied = copiedIdx === idx;
+                      return (
+                        <div
+                          key={item.title}
+                          className="min-w-0 overflow-hidden rounded-xl border border-[#33363d] bg-[#0c0d10] p-3"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="min-w-0 text-xs font-medium text-[#e6e7eb]">
+                              {item.title}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => copyCmd(item.command, idx)}
+                              aria-label={
+                                isCopied ? 'Command copied' : `Copy ${item.title} command`
+                              }
+                              className="inline-flex shrink-0 items-center gap-1 rounded border border-[#33363d] bg-[#1b1c21] px-2 py-1 text-[11px] font-medium text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+                            >
+                              {isCopied ? (
+                                <Check className="h-3 w-3 text-[#6dd58c]" aria-hidden="true" />
+                              ) : (
+                                <Copy className="h-3 w-3 text-[#a8c7fa]" aria-hidden="true" />
+                              )}
+                              {isCopied ? 'Copied' : 'Copy'}
+                            </button>
+                          </div>
+                          <pre
+                            translate="no"
+                            className="thin-scroll mt-2 max-w-full overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] leading-relaxed text-[#c9d1d9] sm:whitespace-pre sm:break-normal"
+                          >
+                            <code>{item.command}</code>
+                          </pre>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
 
             <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#6dd58c]/25 bg-[#173823]/60 px-4 py-3 text-xs leading-relaxed text-[#e6e7eb]">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6dd58c]" aria-hidden="true" />
               <span className="min-w-0 break-words">
-                Your Antigravity sign-in stays strictly inside the official{' '}
-                <code translate="no">agy</code> CLI on your machine. The relay only forwards
-                end-to-end encrypted payloads.
+                Private by design: your sign-in stays on your own computer, and Pocket IDE only ever
+                touches the specific folder you choose to share.
               </span>
             </div>
           </article>

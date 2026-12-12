@@ -23,7 +23,7 @@ export function App() {
   };
 
   return (
-    <div className="blueprint-grid relative min-h-screen overflow-x-hidden bg-[#121317] text-[#e6e7eb]">
+    <div className="soft-ambient-bg relative min-h-screen overflow-x-hidden bg-[#121317] text-[#e6e7eb]">
       <Navbar onOpenModal={openModal} />
 
       <main id="main-content">
@@ -37,7 +37,7 @@ export function App() {
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#a8c7fa]/30 bg-[#1f3155] px-3.5 py-1.5 text-xs font-medium text-[#a8c7fa] transition-colors hover:border-[#a8c7fa]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
               >
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#6dd58c]" aria-hidden="true" />
-                <span className="truncate">Release build-2 available on GitHub</span>
+                <span className="truncate">Pocket IDE mobile release available now</span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
 
@@ -46,14 +46,13 @@ export function App() {
               </h1>
 
               <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#9ba0a9] sm:text-lg">
-                Don&apos;t have a laptop, or want to move freely without carrying your workstation
-                around? Pocket IDE brings your workstation to you—anytime, anywhere—bringing the
-                power of{' '}
+                Don&apos;t have a laptop, or want to leave your heavy setup behind? Pocket IDE
+                brings the power of{' '}
                 <span translate="no" className="font-semibold text-[#e6e7eb]">
                   Antigravity
                 </span>{' '}
-                to your mobile space with cloud servers, GitHub Codespaces, and your favourite MCP
-                tools.
+                to your phone—turn sketches and ideas into working websites and apps, connect tools
+                like Notion, Gmail, Vercel, and Supabase, and launch from anywhere.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -74,20 +73,18 @@ export function App() {
                 </button>
               </div>
 
-              <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-[#33363d] pt-6 tabular-nums sm:grid-cols-3">
+              <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-[#33363d] pt-6 sm:grid-cols-3">
                 <div className="min-w-0">
-                  <dt className="text-xs text-[#9ba0a9]">Cloud &amp; Codespaces</dt>
-                  <dd className="mt-1 text-base font-bold text-[#a8c7fa]">Run anywhere</dd>
+                  <dt className="text-xs text-[#9ba0a9]">No laptop needed</dt>
+                  <dd className="mt-1 text-base font-bold text-[#a8c7fa]">Cloud workspaces</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-xs text-[#9ba0a9]">Antigravity + MCPs</dt>
-                  <dd className="mt-1 text-base font-bold text-[#6dd58c]">Full connectivity</dd>
+                  <dt className="text-xs text-[#9ba0a9]">Your favourite tools</dt>
+                  <dd className="mt-1 text-base font-bold text-[#6dd58c]">Connected apps &amp; MCPs</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-xs text-[#9ba0a9]">Desktop Link</dt>
-                  <dd translate="no" className="mt-1 text-base font-bold text-[#e6e7eb]">
-                    v0.2.9 (ACP)
-                  </dd>
+                  <dt className="text-xs text-[#9ba0a9]">Optional desktop link</dt>
+                  <dd className="mt-1 text-base font-bold text-[#e6e7eb]">Pair in seconds</dd>
                 </div>
               </dl>
             </div>
@@ -114,9 +111,8 @@ export function App() {
                   Never pause a working session. Keep building on the go.
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#e6e7eb]/85 sm:text-base">
-                  Build and ship products from anywhere in the world using just your phone—bringing
-                  the power of Antigravity, cloud servers, GitHub Codespaces, and your favourite MCP
-                  tools into your mobile space.
+                  Build and ship products from anywhere in the world using just your phone—with your
+                  AI companion inside Antigravity and all your favourite tools connected.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">

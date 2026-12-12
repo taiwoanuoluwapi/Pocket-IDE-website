@@ -1,5 +1,5 @@
 export type ComputeTarget = 'cloud' | 'local';
-export type PhoneTab = 'agent' | 'diff' | 'preview';
+export type PhoneTab = 'chat' | 'pages' | 'preview';
 
 export const REPO_LINKS = {
   repo: 'https://github.com/taiwoanuoluwapi/pocket-ide',
@@ -9,38 +9,52 @@ export const REPO_LINKS = {
   allReleases: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases',
   connectorDir: 'https://github.com/taiwoanuoluwapi/pocket-ide/tree/main/connector',
   connectorArchive: 'https://github.com/taiwoanuoluwapi/pocket-ide/archive/refs/heads/main.zip',
-  antigravityCliInstall: 'curl -fsSL https://antigravity.google/cli/install.sh | bash',
 };
 
-export const CONNECTOR_STEPS = [
+export const CONNECTOR_FRIENDLY_STEPS = [
   {
-    title: 'Install official Antigravity CLI',
+    title: 'Download the Desktop Connector',
+    detail: 'Save the connector package on your Mac, Windows, or Linux computer.',
+  },
+  {
+    title: 'Choose which folder to share',
+    detail: 'Pick only the project folder you want Pocket IDE to work in.',
+  },
+  {
+    title: 'Scan the QR code with your phone',
+    detail: 'Your phone and computer link up privately in seconds—ready to build from anywhere.',
+  },
+];
+
+export const CONNECTOR_COMMANDS = [
+  {
+    title: 'Install Antigravity CLI & sign in once',
     command: 'curl -fsSL https://antigravity.google/cli/install.sh | bash && agy',
   },
   {
-    title: 'Clone Pocket IDE & install Connector (v0.2.9)',
+    title: 'Download & install Connector',
     command:
       'git clone https://github.com/taiwoanuoluwapi/pocket-ide && cd pocket-ide/connector && npm install',
   },
   {
-    title: 'Verify ACP handshake & share a project folder',
+    title: 'Share a project folder & start',
     command:
-      'node bin/pocket-connector.mjs doctor && node bin/pocket-connector.mjs add-folder ~/projects/my-app',
-  },
-  {
-    title: 'Start Connector & scan QR code from your phone',
-    command: 'node bin/pocket-connector.mjs start',
+      'node bin/pocket-connector.mjs add-folder ~/projects/my-app && node bin/pocket-connector.mjs start',
   },
 ];
 
-export type IntegrationCategory = 'All' | 'Deploy & Cloud' | 'Docs & Collab' | 'Data & Auth' | 'Ops & Billing';
+export type IntegrationCategory =
+  | 'All'
+  | 'Docs & Email'
+  | 'Hosting & Code'
+  | 'Data & Storage'
+  | 'Tasks & Payments';
 
 export interface EcosystemApp {
   id: string;
   name: string;
   category: Exclude<IntegrationCategory, 'All'>;
-  authMode: string;
-  endpoint: string;
+  connectionType: string;
   summary: string;
   exampleAction: string;
   badgeColor: string;
@@ -50,121 +64,109 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
   {
     id: 'notion',
     name: 'Notion',
-    category: 'Docs & Collab',
-    authMode: 'MCP OAuth',
-    endpoint: 'https://mcp.notion.com/mcp',
-    summary: 'Read product specs, update sprint pages, and sync architecture notes while you build.',
-    exampleAction: 'Pull the Q4 launch spec from Notion and scaffold the new pricing page.',
+    category: 'Docs & Email',
+    connectionType: 'One-tap sign-in',
+    summary: 'Turn your Notion notes, product ideas, and checklists straight into working pages.',
+    exampleAction: 'Take my Notion launch notes and turn them into a clean pricing page.',
     badgeColor: '#e6e7eb',
   },
   {
     id: 'gmail',
-    name: 'Gmail & Workspace',
-    category: 'Docs & Collab',
-    authMode: 'Google Sign-In / MCP',
-    endpoint: 'Google OAuth & Drive API',
-    summary: 'Collaborate across email threads, Drive briefs, and phone attachments in one companion.',
-    exampleAction: 'Turn the client feedback notes and attached PDF brief into updated UI copy.',
+    name: 'Gmail & Google Drive',
+    category: 'Docs & Email',
+    connectionType: 'Google account',
+    summary: 'Bring client feedback, docs, and attachments into your phone chat effortlessly.',
+    exampleAction: 'Use the feedback notes and PDF I attached to update the welcome screen.',
     badgeColor: '#f2b8b5',
   },
   {
     id: 'vercel',
     name: 'Vercel',
-    category: 'Deploy & Cloud',
-    authMode: 'MCP + Auto-deploy',
-    endpoint: 'https://mcp.vercel.com',
-    summary: 'Inspect deployments, stream build logs, and auto-ship every commit from your phone.',
-    exampleAction: 'Check why the latest preview build failed, patch it, and redeploy to production.',
+    category: 'Hosting & Code',
+    connectionType: 'Auto-publish',
+    summary: 'Put your website online automatically with a shareable link every time you save.',
+    exampleAction: 'Publish my updated storefront and give me the live link to test on my phone.',
     badgeColor: '#e6e7eb',
   },
   {
     id: 'supabase',
     name: 'Supabase',
-    category: 'Data & Auth',
-    authMode: 'MCP OAuth / Token',
-    endpoint: 'https://mcp.supabase.com/mcp',
-    summary: 'Inspect tables, run migrations, read Edge Function logs, with optional read-only guard.',
-    exampleAction: 'Generate the SQL migration for team invites and verify RLS policies.',
+    category: 'Data & Storage',
+    connectionType: 'Guided connect',
+    summary: 'Save user sign-ups, bookings, and app data without managing any server yourself.',
+    exampleAction: 'Add a waitlist sign-up form and store entries safely in Supabase.',
     badgeColor: '#6dd58c',
   },
   {
     id: 'github',
     name: 'GitHub',
-    category: 'Deploy & Cloud',
-    authMode: 'Device Flow OAuth',
-    endpoint: 'Repos, PRs & Actions',
-    summary: 'Browse repos, create branches, open pull requests, and spin up Cloud Mode runners.',
-    exampleAction: 'Commit binary assets, open a pull request, and trigger CI checks from Source Control.',
+    category: 'Hosting & Code',
+    connectionType: 'Built-in sync',
+    summary: 'Keep every version of your project backed up safely so you never lose your work.',
+    exampleAction: 'Save today’s changes to my project history with a clear summary.',
     badgeColor: '#a8c7fa',
   },
   {
     id: 'linear',
     name: 'Linear',
-    category: 'Docs & Collab',
-    authMode: 'MCP OAuth',
-    endpoint: 'https://mcp.linear.app/mcp',
-    summary: 'Pull assigned issues, comment on progress, and ship fixes linked to sprint tickets.',
-    exampleAction: 'Grab issue ENG-214 from Linear, fix the validation bug, and mark it ready.',
+    category: 'Tasks & Payments',
+    connectionType: 'One-tap sign-in',
+    summary: 'Pick tasks from your team board, finish the build, and keep everyone updated.',
+    exampleAction: 'Check our open onboarding task in Linear and build the updated form.',
     badgeColor: '#a8c7fa',
   },
   {
     id: 'stripe',
     name: 'Stripe',
-    category: 'Ops & Billing',
-    authMode: 'MCP OAuth',
-    endpoint: 'https://mcp.stripe.com',
-    summary: 'Inspect products, test-mode checkouts, customers, and webhook payloads safely.',
-    exampleAction: 'Create a test-mode annual price ID and wire checkout session creation.',
+    category: 'Tasks & Payments',
+    connectionType: 'One-tap sign-in',
+    summary: 'Add checkout pages, pricing tiers, and test payments to launch your product.',
+    exampleAction: 'Create a simple Pro plan checkout page and test it before going live.',
     badgeColor: '#a8c7fa',
   },
   {
     id: 'sentry',
     name: 'Sentry',
-    category: 'Ops & Billing',
-    authMode: 'MCP OAuth',
-    endpoint: 'https://mcp.sentry.dev/mcp',
-    summary: 'Pull live stack traces and performance issues directly into your AI companion chat.',
-    exampleAction: 'Inspect the latest mobile checkout TypeError in Sentry and push a hotfix.',
+    category: 'Tasks & Payments',
+    connectionType: 'One-tap sign-in',
+    summary: 'Spot any broken button or error on your live site and fix it in minutes.',
+    exampleAction: 'Check why visitors saw an error on checkout and fix it right away.',
     badgeColor: '#f5c451',
   },
   {
     id: 'neon',
     name: 'Neon',
-    category: 'Data & Auth',
-    authMode: 'MCP OAuth',
-    endpoint: 'https://mcp.neon.tech/mcp',
-    summary: 'Manage serverless Postgres databases and isolated preview branches on the fly.',
-    exampleAction: 'Spin up a Neon dev branch to test the new schema before merging.',
+    category: 'Data & Storage',
+    connectionType: 'One-tap sign-in',
+    summary: 'Store your app’s data in fast cloud databases ready for your next big idea.',
+    exampleAction: 'Set up a clean database space to test our new booking calendar.',
     badgeColor: '#6dd58c',
   },
   {
     id: 'firebase',
     name: 'Firebase',
-    category: 'Data & Auth',
-    authMode: 'Service Account',
-    endpoint: 'Auth, Firestore & Rules',
-    summary: 'Inspect Firestore collections, update security rules, and debug auth flows.',
-    exampleAction: 'Audit Firestore rules for user-owned workspaces and deploy updates.',
+    category: 'Data & Storage',
+    connectionType: 'Quick key setup',
+    summary: 'Power logins, user profiles, and live data updates for mobile and web apps.',
+    exampleAction: 'Check our sign-in flow and make sure user profiles save properly.',
     badgeColor: '#f5c451',
   },
   {
     id: 'context7',
-    name: 'Context7',
-    category: 'Docs & Collab',
-    authMode: 'Built-in MCP',
-    endpoint: 'https://context7.com',
-    summary: 'Give Antigravity live, version-accurate docs for any library or framework.',
-    exampleAction: 'Look up the latest Expo Router v5 APIs before editing navigation.',
+    name: 'Live Docs Helper',
+    category: 'Docs & Email',
+    connectionType: 'Always ready',
+    summary: 'Helps your AI companion use the newest guides so everything works smoothly.',
+    exampleAction: 'Use the newest mobile layout guide when building my homepage.',
     badgeColor: '#6dd58c',
   },
   {
     id: 'custom-mcp',
-    name: 'Custom MCP Servers',
-    category: 'Deploy & Cloud',
-    authMode: 'PKCE OAuth / Key',
-    endpoint: 'https://your-server.com/mcp',
-    summary: 'Connect any internal tool, MCP client/server, or Bearer-authenticated API endpoint.',
-    exampleAction: 'Connect your company MCP server so your phone companion shares team context.',
+    name: 'Your Own Apps & MCPs',
+    category: 'Hosting & Code',
+    connectionType: 'Connect any tool',
+    summary: 'Plug in other tools and MCP apps your team uses so everything works together.',
+    exampleAction: 'Connect my custom workspace tool so my phone companion stays in sync.',
     badgeColor: '#a8c7fa',
   },
 ];
@@ -173,13 +175,12 @@ export interface DemoTask {
   id: string;
   label: string;
   target: ComputeTarget;
-  hostLabel: string;
-  hostSpec: string;
+  modeTitle: string;
+  modeSubtitle: string;
   prompt: string;
   attachment?: string;
   steps: { title: string; meta: string }[];
-  diffFile: string;
-  diffLines: { type: 'add' | 'del' | 'ctx'; text: string }[];
+  createdItems: { name: string; role: string; status: string }[];
   previewTitle: string;
   previewUrl: string;
   previewStatus: string;
@@ -189,99 +190,87 @@ export interface DemoTask {
 export const DEMO_TASKS: DemoTask[] = [
   {
     id: 'new-cloud-app',
-    label: 'Cloud AI',
+    label: 'Start an idea',
     target: 'cloud',
-    hostLabel: 'github-actions-runner',
-    hostSpec: 'agy acp, no laptop needed',
+    modeTitle: 'Cloud workspace',
+    modeSubtitle: 'No laptop needed',
     prompt:
-      'Pull the Notion launch spec, build the booking storefront from my sketch, and deploy to Vercel.',
-    attachment: 'sketch-booking-ui.jpg',
+      'Turn my napkin sketch and Notion notes into a clean booking website, and publish a link I can share.',
+    attachment: 'booking-sketch.jpg',
     steps: [
-      { title: 'Read Notion spec via MCP', meta: 'Synced requirements' },
-      { title: 'Started cloud session in GitHub Actions', meta: 'Authenticated via agy acp --login' },
-      { title: 'Copied photo to public/sketch.jpg & built UI', meta: 'npm run build passed' },
-      { title: 'Pushed to main & verified Vercel preview', meta: 'HTTP 200 OK' },
+      { title: 'Read your Notion launch notes', meta: 'Synced your copy & sections' },
+      { title: 'Prepared your cloud workspace', meta: 'Ready in seconds' },
+      { title: 'Turned your sketch into a mobile-friendly site', meta: 'Home, Booking & Thank-you pages' },
+      { title: 'Published live preview link', meta: 'Ready to share' },
     ],
-    diffFile: 'src/routes/checkout.ts',
-    diffLines: [
-      { type: 'ctx', text: 'export async function createSession(slotId: string) {' },
-      { type: 'del', text: '- return { status: "stub" };' },
-      { type: 'add', text: '+ const slot = await db.slots.reserve(slotId);' },
-      { type: 'add', text: '+ const url = await stripe.checkout(slot);' },
-      { type: 'add', text: '+ return { url, expiresIn: 900 };' },
-      { type: 'ctx', text: '}' },
+    createdItems: [
+      { name: 'Welcome & Hero Page', role: 'Built from your sketch', status: 'Ready' },
+      { name: 'Booking Form', role: 'Connected to your schedule', status: 'Ready' },
+      { name: 'Live Website Link', role: 'Works on phone & desktop', status: 'Published' },
     ],
     previewTitle: 'Atelier Booking',
     previewUrl: 'atelier-book.vercel.app',
-    previewStatus: 'Built in Cloud Mode',
+    previewStatus: 'Built from your phone',
     previewMetrics: [
-      { label: 'MCPs', value: 'Notion' },
-      { label: 'Checks', value: 'Passed' },
-      { label: 'Deploy', value: 'Vercel' },
+      { label: 'Speed', value: 'Fast' },
+      { label: 'Mobile', value: 'Ready' },
+      { label: 'Status', value: 'Live' },
     ],
   },
   {
     id: 'local-hotfix',
-    label: 'Desktop Link',
+    label: 'Use my PC',
     target: 'local',
-    hostLabel: 'my-workstation',
-    hostSpec: 'pocket-connector v0.2.9, E2EE',
+    modeTitle: 'Home computer',
+    modeSubtitle: 'Connected privately',
     prompt:
-      'Check the Sentry error trace, fix the auth test on my home computer, and update Supabase schema.',
+      'Check the issue from Sentry, fix the checkout button on my home computer, and save my progress.',
     steps: [
-      { title: 'Paired over NaCl encrypted relay', meta: 'wss://pocket-relay-vyl2.onrender.com' },
-      { title: 'Pulled Sentry error & Supabase tables via MCP', meta: 'Read-only guard enabled' },
-      { title: 'Patched token rotation lock via agy acp', meta: '42 of 42 tests passing' },
-      { title: 'Committed to fix/jwt-lock branch', meta: 'Ready to push in Source Control' },
+      { title: 'Connected safely to your computer at home', meta: 'Only shared folder visible' },
+      { title: 'Found why the checkout button stalled', meta: 'Checked recent error report' },
+      { title: 'Fixed the flow and tested every screen', meta: 'All checks passed' },
+      { title: 'Saved your updated project', meta: 'Ready to share' },
     ],
-    diffFile: 'src/auth/refreshToken.ts',
-    diffLines: [
-      { type: 'ctx', text: 'export async function rotateToken(userId: string) {' },
-      { type: 'del', text: '- const current = await store.get(userId);' },
-      { type: 'add', text: '+ return await store.withLock(userId, async () => {' },
-      { type: 'add', text: '+   const current = await store.get(userId);' },
-      { type: 'add', text: '+   return issueFreshPair(current);' },
-      { type: 'ctx', text: '  });' },
+    createdItems: [
+      { name: 'Checkout Button Flow', role: 'Fixed & verified', status: 'Updated' },
+      { name: 'Confirmation Screen', role: 'Tested on mobile view', status: 'Ready' },
+      { name: 'Project Backup', role: 'Saved to your history', status: 'Synced' },
     ],
-    previewTitle: 'core-api PR #114',
-    previewUrl: 'localhost:8787',
-    previewStatus: 'Desktop Connector active',
+    previewTitle: 'Storefront Update',
+    previewUrl: 'my-storefront.vercel.app',
+    previewStatus: 'Updated via Desktop Connector',
     previewMetrics: [
-      { label: 'Crypto', value: 'NaCl' },
-      { label: 'Tests', value: '42 Pass' },
-      { label: 'MCPs', value: '2 Linked' },
+      { label: 'Device', value: 'Home PC' },
+      { label: 'Checks', value: 'Passed' },
+      { label: 'Privacy', value: 'Private' },
     ],
   },
   {
     id: 'pocket-editor',
     label: 'AI Companion',
     target: 'cloud',
-    hostLabel: 'pocket-ide-workspace',
-    hostSpec: 'Apps + MCPs + Source Control',
+    modeTitle: 'Connected apps',
+    modeSubtitle: 'Notion + Gmail + Vercel',
     prompt:
-      'Grab ticket ENG-214 from Linear, attach my feedback PDF, update the form, and preview it.',
+      'Use the client PDF I attached and our Gmail feedback to refresh the homepage and update our task.',
     steps: [
-      { title: 'Fetched Linear issue ENG-214 via MCP', meta: 'Linked acceptance criteria' },
-      { title: 'Parsed attached feedback PDF', meta: 'Extracted action items' },
-      { title: 'Updated CodeMirror files & HTML preview', meta: 'Phone & desktop views' },
-      { title: 'Created PR & commented back on Linear', meta: 'Synced across tools' },
+      { title: 'Read your attached feedback PDF', meta: 'Pulled key changes' },
+      { title: 'Updated headlines, buttons, and layout', meta: 'Matched your brand blue' },
+      { title: 'Checked mobile and desktop preview', meta: 'Looks crisp on both' },
+      { title: 'Published update & synced task board', meta: 'Team notified' },
     ],
-    diffFile: 'src/components/FieldGroup.tsx',
-    diffLines: [
-      { type: 'ctx', text: 'export function FieldGroup({ label, error, children }) {' },
-      { type: 'add', text: '+ const id = useId();' },
-      { type: 'add', text: '+ return (' },
-      { type: 'add', text: '+   <label htmlFor={id} className="block space-y-1.5">' },
-      { type: 'add', text: '+     <span className="text-xs font-medium">{label}</span>' },
-      { type: 'ctx', text: '      {children}' },
+    createdItems: [
+      { name: 'Refreshed Homepage', role: 'Updated from client brief', status: 'Ready' },
+      { name: 'Client Assets Folder', role: 'Photos placed neatly', status: 'Saved' },
+      { name: 'Updated Live Link', role: 'Shared with your team', status: 'Published' },
     ],
-    previewTitle: 'Checkout v2.4',
-    previewUrl: 'checkout-v2.vercel.app',
-    previewStatus: 'Companion workflow synced',
+    previewTitle: 'Client Launch v2',
+    previewUrl: 'client-launch.vercel.app',
+    previewStatus: 'Synced across your apps',
     previewMetrics: [
-      { label: 'Ticket', value: 'ENG-214' },
-      { label: 'Console', value: '0 Err' },
-      { label: 'PR', value: 'Opened' },
+      { label: 'Apps', value: '3 Linked' },
+      { label: 'Preview', value: 'Verified' },
+      { label: 'Site', value: 'Online' },
     ],
   },
 ];
@@ -294,29 +283,29 @@ export interface ComparisonRow {
 
 export const COMPUTE_COMPARISON: ComparisonRow[] = [
   {
-    capability: 'Hardware required',
-    cloud: 'Only your phone; runs on GitHub Actions cloud servers or your own GitHub Codespace',
-    local: 'Your Windows, macOS, or Linux computer running Pocket IDE Connector',
+    capability: 'What you need',
+    cloud: 'Just your phone—no computer or laptop required at all',
+    local: 'Your Mac, Windows, or Linux computer left at home or work',
   },
   {
-    capability: 'Session persistence',
-    cloud: 'Codespaces keep your disk & login across pauses (10-min idle sleep) and wake on message',
-    local: 'Uses your existing official agy CLI login locally; credentials never leave disk',
+    capability: 'Keeping your work going',
+    cloud: 'Pick up right where you left off; your cloud workspace wakes up when you message it',
+    local: 'Work directly with the projects already sitting on your computer',
   },
   {
-    capability: 'MCP & app integrations',
-    cloud: 'Connects your coding agent inside Antigravity to Notion, Supabase, Vercel, and custom MCPs',
-    local: 'Uses your phone’s connected MCPs plus any local MCP tools on your workstation',
+    capability: 'Your favourite tools',
+    cloud: 'Connects your AI companion to Notion, Gmail, Supabase, Vercel, and more',
+    local: 'Brings your connected apps together with the tools on your desktop',
   },
   {
-    capability: 'Live previews & sharing',
-    cloud: 'Built-in HTML preview plus optional cloudflared share links from Codespaces',
-    local: 'Direct access to your local disk, Docker stack, and guard.mjs folder isolation',
+    capability: 'Seeing what you built',
+    cloud: 'Preview your site right on your phone and share live links in one tap',
+    local: 'Test your changes immediately and keep everything synced safely',
   },
   {
-    capability: 'Unsaved work protection',
-    cloud: 'Actions sessions auto-push unsaved changes to pocket/unsaved-…; Codespaces save disk',
-    local: 'All edits stay directly on your computer disk ready to commit or PR',
+    capability: 'Zero lost progress',
+    cloud: 'Your updates are saved automatically even if you close your phone mid-task',
+    local: 'Every change stays safely inside the folder you chose to share',
   },
 ];
 
@@ -333,54 +322,54 @@ export interface ScenarioStory {
 export const SCENARIO_STORIES: ScenarioStory[] = [
   {
     id: 'no-laptop-builder',
-    situation: 'No laptop owned',
-    title: 'Turn your phone into a complete AI engineering companion.',
+    situation: 'No laptop? Start anyway',
+    title: 'Build and launch real products using just your phone.',
     narrative:
-      'Pick any GitHub project in Pocket IDE and launch Cloud Mode. It boots an ephemeral runner inside your own GitHub account with the official Antigravity CLI, connects your Notion, Supabase, or Vercel MCPs, and pushes real commits.',
-    engine: 'Cloud Mode + MCP Integrations',
+      'You don’t need a heavy laptop or complex setup to bring an idea to life. Open Pocket IDE, describe what you want in plain words, and watch your cloud workspace build, test, and publish it.',
+    engine: 'Cloud workspace',
     prompt:
-      'Read the feature brief in Notion, build the API + Vite frontend, run checks, and deploy via Vercel.',
-    outcome: '14 files edited, build verified, live deployment ready from your phone.',
+      'Turn my Notion notes into a clean landing page with a waitlist sign-up form and put it online.',
+    outcome: 'Website built, sign-up form connected, live link ready to share.',
   },
   {
     id: 'desk-away',
-    situation: 'Away from your desktop',
-    title: 'Drive Antigravity and local MCP tools on your home computer.',
+    situation: 'Away from your desk',
+    title: 'Never pause your work when you step away from your computer.',
     narrative:
-      'Leave Pocket IDE Connector running next to the official agy CLI on your Windows, Mac, or Linux machine. From your phone, send tasks, inspect Sentry/Linear issues, approve edits, and keep strict folder control.',
-    engine: 'Connector Mode (pocket-connector v0.2.9)',
+      'Left your laptop at home or don’t want to carry it around? Pocket IDE brings your workstation to you so you can keep building, reviewing changes, and shipping updates on the go.',
+    engine: 'Desktop Connector',
     prompt:
-      'Check the failing webhook in Sentry, fix it in my shared API folder, and prepare a commit.',
-    outcome: 'NaCl encrypted relay, strict folder guard active, 42 of 42 tests green.',
+      'Check the bug my teammate mentioned, fix the sign-up page on my home computer, and save it.',
+    outcome: 'Connected privately to home PC, issue fixed, update saved.',
   },
   {
     id: 'on-the-move',
-    situation: 'Collaborating across apps',
-    title: 'Move seamlessly between Gmail, Notion, Drive, databases, and code.',
+    situation: 'All your apps together',
+    title: 'Move smoothly between your notes, emails, files, and live site.',
     narrative:
-      'Attach photos, PDFs, Office docs, or zip archives directly from your phone, connect your favorite remote MCP servers with OAuth PKCE, and collaborate with teammates without waiting to get back to a desk.',
-    engine: 'AI Companion + Multi-App MCPs',
+      'Attach photos, PDFs, or voice notes straight from your phone, pull context from Notion or Gmail, and publish updates to Vercel or Supabase without switching between ten desktop windows.',
+    engine: 'AI Companion + Connected Apps',
     prompt:
-      'Use these attached screenshots and Gmail feedback notes to update onboarding, open a PR, and update the Linear ticket.',
-    outcome: 'Assets saved, PR opened, Linear & Notion updated from one mobile chat.',
+      'Use these attached screenshots and our Gmail feedback to refresh the page and share the preview.',
+    outcome: 'Images added, page refreshed, live preview shared with the team.',
   },
 ];
 
 export const FAQ_ROWS = [
   {
-    q: 'How does Cloud Mode work without a laptop?',
-    a: 'When you pick a GitHub repository in Pocket IDE, the app adds a workflow (after asking once) that starts a GitHub Actions machine in your own GitHub account. It installs the official Antigravity CLI (`agy acp`), pairs over an encrypted relay with your phone, and automatically saves any unsaved edits to a `pocket/unsaved-…` branch when the session ends.',
+    q: 'Do I need coding experience or a laptop to use Pocket IDE?',
+    a: 'No. Pocket IDE is built so beginners, founders, and experienced builders alike can describe what they want in plain language right from their phone—with cloud workspaces doing the heavy lifting.',
   },
   {
-    q: 'Which apps and MCP servers can I connect to Pocket IDE?',
-    a: 'Pocket IDE includes built-in OAuth PKCE (`S256`) and token presets for Notion, Supabase, Vercel, Linear, Sentry, Stripe, Neon, Firebase, and Context7, alongside Google/Gmail Workspace context and any custom remote or local MCP server URL (`https://…/mcp`). Keys stay in your phone’s secure Keychain/Keystore and travel end-to-end encrypted only to your own Antigravity runner.',
+    q: 'How does connecting my favorite apps like Notion, Gmail, Vercel, or Supabase work?',
+    a: 'Inside Pocket IDE, open Integrations and sign in with one tap (or paste a quick key). Your AI companion inside Antigravity can then read your notes, check tasks, update data, and publish live websites while keeping your sign-in details locked safely on your phone.',
   },
   {
-    q: 'How does Pocket IDE Connector protect my computer and Antigravity login?',
-    a: 'The connector runs the official, unmodified Antigravity CLI locally via the Agent Client Protocol (ACP). `src/guard.mjs` blocks access to `~/.gemini`, Antigravity credential folders, `~/.ssh`, and anything outside the project folders you explicitly share.',
+    q: 'What if I already have a computer at home and want to use it on the go?',
+    a: 'Install our lightweight Desktop Connector on your Mac, Windows, or Linux computer, pick a folder you want to share, and scan the QR code from your phone. Your phone can then continue working on that project from anywhere—without exposing any private files outside that folder.',
   },
   {
-    q: 'How do I install Pocket IDE on my phone and desktop?',
-    a: 'Download the latest Android APK directly from the GitHub Releases link above (built via EAS and signed with the project key), or build for iOS from the repository with Expo EAS. On your Windows, macOS, or Linux desktop, clone the `connector` folder and run `pocket-connector start` to scan the pairing QR code.',
+    q: 'How do I get Pocket IDE on my phone?',
+    a: 'Tap Download Android APK above to install the latest release right on your Android phone, or grab the source from our repository to build for iPhone and iPad.',
   },
 ];

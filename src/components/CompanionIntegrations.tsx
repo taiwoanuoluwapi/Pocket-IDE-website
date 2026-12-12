@@ -24,10 +24,10 @@ import {
 
 const CATEGORIES: IntegrationCategory[] = [
   'All',
-  'Docs & Collab',
-  'Deploy & Cloud',
-  'Data & Auth',
-  'Ops & Billing',
+  'Docs & Email',
+  'Hosting & Code',
+  'Data & Storage',
+  'Tasks & Payments',
 ];
 
 function BrandIcon({ id, color }: { id: string; color: string }) {
@@ -79,25 +79,24 @@ export function CompanionIntegrations() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#a8c7fa]/30 bg-[#1f3155] px-3.5 py-1 text-xs font-semibold text-[#a8c7fa]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Antigravity in your mobile space
+              Your full AI companion
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-              Enjoy the best of connectivity with your favourite tools and MCPs
+              Connect your favourite apps and tools in one place
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-              Make the best of connectivity and productivity from your phone. Connect your coding
-              agent inside Antigravity to Notion, Gmail, Vercel, Supabase, and MCP clients or
-              servers so you can build and collaborate from anywhere.
+              Enjoy seamless connectivity right inside Antigravity. Link Notion, Gmail, Vercel,
+              Supabase, and your team’s MCP apps so your phone works like a complete studio—helping
+              you build and collaborate faster.
             </p>
           </div>
 
           <div className="flex items-center gap-2.5 rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3 text-xs text-[#9ba0a9]">
             <Lock className="h-4 w-4 shrink-0 text-[#6dd58c]" aria-hidden="true" />
-            <span>OAuth PKCE &amp; API keys stored in Keychain / Keystore</span>
+            <span>Your sign-ins stay locked safely on your phone</span>
           </div>
         </div>
 
-        {/* Category Filter Tabs (scroll cleanly on small phones) */}
         <div
           role="tablist"
           aria-label="Filter integrations by category"
@@ -125,7 +124,6 @@ export function CompanionIntegrations() {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          {/* Brand Tiles Grid */}
           <div className="min-w-0 lg:col-span-7">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
               {filteredApps.map((app) => {
@@ -145,8 +143,8 @@ export function CompanionIntegrations() {
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#33363d] bg-[#1b1c21]">
                         <BrandIcon id={app.id} color={app.badgeColor} />
                       </span>
-                      <span className="truncate rounded bg-[#26282e] px-2 py-0.5 font-mono text-[10px] text-[#9ba0a9]">
-                        {app.authMode}
+                      <span className="truncate rounded bg-[#26282e] px-2 py-0.5 text-[10px] font-medium text-[#9ba0a9]">
+                        {app.connectionType}
                       </span>
                     </div>
                     <p
@@ -164,7 +162,6 @@ export function CompanionIntegrations() {
             </div>
           </div>
 
-          {/* Active App / MCP Inspector */}
           <div
             aria-live="polite"
             className="flex min-w-0 flex-col justify-between rounded-2xl border border-[#33363d] bg-[#121317] p-6 lg:col-span-5"
@@ -182,26 +179,16 @@ export function CompanionIntegrations() {
                     <p className="text-xs text-[#a8c7fa]">{selectedApp.category}</p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-md border border-[#6dd58c]/35 bg-[#173823] px-2.5 py-1 font-mono text-[11px] font-medium text-[#6dd58c]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[#6dd58c]/35 bg-[#173823] px-2.5 py-1 text-[11px] font-medium text-[#6dd58c]">
                   <KeyRound className="h-3 w-3" aria-hidden="true" />
-                  {selectedApp.authMode}
+                  {selectedApp.connectionType}
                 </span>
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-[#9ba0a9]">{selectedApp.summary}</p>
 
-              <div className="mt-5 rounded-xl border border-[#33363d] bg-[#0c0d10] p-3.5">
-                <p className="text-[11px] font-medium text-[#9ba0a9]">MCP server / connection</p>
-                <p
-                  translate="no"
-                  className="mt-1 break-all font-mono text-xs font-semibold text-[#a8c7fa]"
-                >
-                  {selectedApp.endpoint}
-                </p>
-              </div>
-
-              <div className="mt-4 rounded-xl border border-[#33363d] bg-[#1b1c21] p-4">
-                <p className="text-xs font-medium text-[#6dd58c]">Example companion prompt</p>
+              <div className="mt-5 rounded-xl border border-[#33363d] bg-[#1b1c21] p-4">
+                <p className="text-xs font-medium text-[#6dd58c]">What you can ask from your phone</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#e6e7eb]">
                   “{selectedApp.exampleAction}”
                 </p>
@@ -209,9 +196,8 @@ export function CompanionIntegrations() {
             </div>
 
             <div className="mt-6 border-t border-[#33363d] pt-4 text-xs leading-relaxed text-[#9ba0a9]">
-              Works across both <strong className="text-[#e6e7eb]">Cloud Mode</strong> and{' '}
-              <strong className="text-[#e6e7eb]">Desktop Connector</strong>—your keys are encrypted
-              and forwarded only to your active Antigravity session.
+              Works seamlessly whether you are building in the cloud or connected to your home
+              computer—helping you get more done from one mobile chat.
             </div>
           </div>
         </div>

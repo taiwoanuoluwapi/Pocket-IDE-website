@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Terminal } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { SCENARIO_STORIES } from '../data/landingData';
 
 export function WorkflowScenarios() {
@@ -17,8 +17,8 @@ export function WorkflowScenarios() {
             Never pause a working session—build on the go
           </h2>
           <p className="mt-3 text-base text-[#9ba0a9]">
-            Whether you don&apos;t have a laptop or simply left your workstation at home, Pocket IDE
-            keeps your productivity moving from your phone.
+            Whether you are building your very first project or away from your desk, Pocket IDE
+            keeps everything moving right from your phone.
           </p>
         </div>
 
@@ -79,13 +79,13 @@ export function WorkflowScenarios() {
 
             <div className="mt-8 space-y-3 border-t border-[#33363d] pt-6">
               <div className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-4">
-                <p className="text-xs font-medium text-[#9ba0a9]">Sent from Pocket IDE</p>
+                <p className="text-xs font-medium text-[#9ba0a9]">Sent from your phone</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#e6e7eb]">
                   “{current.prompt}”
                 </p>
               </div>
-              <p className="flex items-start gap-2 font-mono text-xs font-medium text-[#6dd58c] tabular-nums sm:items-center">
-                <Terminal className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" aria-hidden="true" />
+              <p className="flex items-start gap-2 text-xs font-medium text-[#6dd58c] sm:items-center">
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" aria-hidden="true" />
                 <span className="min-w-0 break-words">{current.outcome}</span>
               </p>
             </div>

@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Camera, Code2, Check, GitCommitHorizontal, FolderGit2 } from 'lucide-react';
+import { Camera, Sparkles, Check, FolderHeart, Share2 } from 'lucide-react';
 
 export function BentoCapabilities() {
-  const [pushed, setPushed] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   return (
     <section
@@ -12,77 +12,76 @@ export function BentoCapabilities() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-            Everything inside the Pocket IDE phone app
+            What you can create with Pocket IDE
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-            Built with Expo for Android and iOS: chat-driven edits, multi-file attachments, a full
-            CodeMirror 6 editor, Source Control, and mobile/desktop HTML previews.
+            Designed to feel friendly from your very first project—whether you are launching your
+            first landing page or shipping updates for customers.
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          {/* Card 1: Sketch or file to finished page */}
           <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#1b1c21] p-5 sm:p-6 lg:col-span-7">
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#a8c7fa]">Multi-file attachments</span>
+                <span className="text-xs font-semibold text-[#a8c7fa]">Ideas &amp; photos to live pages</span>
                 <Camera className="h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
               </div>
               <h3 className="mt-3 text-xl font-bold text-[#e6e7eb]">
-                Attach images, PDFs, Office docs, audio, video, or zips
+                Turn a napkin sketch, screenshot, or PDF into a real app
               </h3>
               <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#9ba0a9]">
-                Snap a wireframe or select several files at once. Word, Excel, PowerPoint, and zip
-                contents are extracted automatically, and any asset can be saved directly into your
-                project.
+                Snap a photo of a rough drawing or attach documents and spreadsheets straight from
+                your phone. Pocket IDE brings your visuals and notes right into the finished build.
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-xl border border-[#33363d] bg-[#0c0d10] p-4 font-mono text-xs sm:grid-cols-3 sm:items-center">
-              <div className="min-w-0 rounded-lg border border-[#33363d] bg-[#1b1c21] p-3">
-                <p className="text-[11px] text-[#9ba0a9]">Phone upload</p>
-                <p translate="no" className="mt-1 truncate font-semibold text-[#e6e7eb]">
-                  wireframe.png
+            <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs sm:grid-cols-3 sm:items-center">
+              <div className="min-w-0 rounded-xl border border-[#33363d] bg-[#1b1c21] p-3">
+                <p className="text-[11px] text-[#9ba0a9]">From your phone</p>
+                <p className="mt-1 truncate font-semibold text-[#e6e7eb]">
+                  Sketch, photo, or PDF
                 </p>
               </div>
-              <div className="text-center font-sans text-xs font-medium text-[#a8c7fa]">
-                Saved into workspace
+              <div className="text-center text-xs font-medium text-[#a8c7fa]">
+                Built by Antigravity
               </div>
-              <div className="min-w-0 rounded-lg border border-[#6dd58c]/35 bg-[#173823] p-3">
-                <p className="text-[11px] text-[#6dd58c]">Ready in repo</p>
-                <p translate="no" className="mt-1 truncate font-semibold text-[#e6e7eb]">
-                  public/hero.png
+              <div className="min-w-0 rounded-xl border border-[#6dd58c]/35 bg-[#173823] p-3">
+                <p className="text-[11px] text-[#6dd58c]">Ready to view</p>
+                <p className="mt-1 truncate font-semibold text-[#e6e7eb]">
+                  Live website &amp; assets
                 </p>
               </div>
             </div>
           </article>
 
+          {/* Card 2: Plain-language building */}
           <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#1b1c21] p-5 sm:p-6 lg:col-span-5">
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#a8c7fa]">CodeMirror 6 editor</span>
-                <Code2 className="h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
+                <span className="text-xs font-semibold text-[#a8c7fa]">Guided step-by-step</span>
+                <Sparkles className="h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
               </div>
               <h3 className="mt-3 text-xl font-bold text-[#e6e7eb]">
-                Browse files and edit with syntax highlighting
+                No complicated commands required
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#9ba0a9]">
-                Open your project tree, search files, undo/redo with symbol keys, and inspect images
-                or HTML previews with a live console.
+                Tell your AI companion what you want in plain English. It plans the work, builds
+                each page, and checks everything for you.
               </p>
             </div>
 
-            <div className="mt-6 space-y-2.5 rounded-xl border border-[#33363d] bg-[#0c0d10] p-4 font-mono text-[11px] text-[#c9d1d9] tabular-nums">
+            <div className="mt-6 space-y-2.5 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs text-[#e6e7eb]">
               {[
-                { name: 'src/app/index.tsx', state: 'TSX • Ready', width: 'w-full' },
-                { name: 'src/theme.ts', state: '#a8c7fa palette', width: 'w-full' },
-                { name: 'preview.html', state: 'Mobile + Desktop', width: 'w-5/6' },
+                { label: 'Designing your pages', state: 'Done', width: 'w-full' },
+                { label: 'Checking mobile layout', state: 'Done', width: 'w-full' },
+                { label: 'Preparing preview link', state: 'Ready', width: 'w-5/6' },
               ].map((row) => (
-                <div key={row.name} className="space-y-1">
+                <div key={row.label} className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span translate="no" className="min-w-0 truncate">
-                      {row.name}
-                    </span>
-                    <span className="shrink-0 text-[#a8c7fa]">{row.state}</span>
+                    <span className="min-w-0 truncate">{row.label}</span>
+                    <span className="shrink-0 font-medium text-[#a8c7fa]">{row.state}</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-[#26282e]">
                     <div className={`h-full rounded-full bg-[#a8c7fa] ${row.width}`} />
@@ -92,83 +91,79 @@ export function BentoCapabilities() {
             </div>
           </article>
 
+          {/* Card 3: All projects organized */}
           <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#1b1c21] p-5 sm:p-6 lg:col-span-5">
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#6dd58c]">Projects drawer</span>
-                <FolderGit2 className="h-4 w-4 shrink-0 text-[#6dd58c]" aria-hidden="true" />
+                <span className="text-xs font-semibold text-[#6dd58c]">Your project hub</span>
+                <FolderHeart className="h-4 w-4 shrink-0 text-[#6dd58c]" aria-hidden="true" />
               </div>
               <h3 className="mt-3 text-xl font-bold text-[#e6e7eb]">
-                Every GitHub project and chat organized in one place
+                Keep every project and conversation in one place
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#9ba0a9]">
-                Switch repositories, jump between nested agent chats, or start a brand-new project
-                without touching a computer.
+                Jump between your storefront, portfolio, or client idea anytime—everything stays
+                neatly organized for you.
               </p>
             </div>
 
-            <div className="mt-6 min-w-0 rounded-xl border border-[#33363d] bg-[#0c0d10] p-4">
-              <div className="flex items-center justify-between gap-2 text-xs text-[#9ba0a9]">
-                <span
-                  translate="no"
-                  className="flex min-w-0 items-center gap-1.5 font-semibold text-[#e6e7eb]"
+            <div className="mt-6 space-y-2 rounded-xl border border-[#33363d] bg-[#121317] p-3.5 text-xs">
+              {[
+                { name: 'Booking Storefront', state: 'Live' },
+                { name: 'Personal Portfolio', state: 'Updated today' },
+                { name: 'Waitlist Launch Page', state: 'Ready' },
+              ].map((project) => (
+                <div
+                  key={project.name}
+                  className="flex items-center justify-between gap-2 rounded-lg bg-[#1b1c21] px-3 py-2"
                 >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#6dd58c]" aria-hidden="true" />
-                  <span className="truncate">taiwoanuoluwapi/pocket-ide</span>
-                </span>
-                <span className="shrink-0">main</span>
-              </div>
-              <p className="mt-1.5 text-sm font-semibold text-[#e6e7eb]">
-                Cloud runner &amp; local connector ready
-              </p>
-              <p translate="no" className="mt-0.5 font-mono text-xs text-[#a8c7fa]">
-                Branch, pull, commit, and open PRs
-              </p>
+                  <span className="truncate font-medium text-[#e6e7eb]">{project.name}</span>
+                  <span className="shrink-0 text-[11px] text-[#6dd58c]">{project.state}</span>
+                </div>
+              ))}
             </div>
           </article>
 
+          {/* Card 4: Preview & share in one tap */}
           <article className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#1b1c21] p-5 sm:p-6 lg:col-span-7">
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#a8c7fa]">Source control</span>
-                <GitCommitHorizontal className="h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
+                <span className="text-xs font-semibold text-[#a8c7fa]">Preview &amp; share</span>
+                <Share2 className="h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
               </div>
               <h3 className="mt-3 text-xl font-bold text-[#e6e7eb]">
-                Review changed files, commit binary assets, and open pull requests
+                Test how it looks on phone &amp; desktop, then share your live link
               </h3>
               <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#9ba0a9]">
-                Inspect diffs cleanly on a phone screen, push everything in one commit, or commit to
-                a new branch with a pull request and browse commit history.
+                See your website or app live before anyone else does, save your progress safely, and
+                share a working link with customers or friends in one tap.
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-[#33363d] bg-[#0c0d10] p-4 sm:flex-row sm:items-center">
-              <div className="min-w-0 font-mono text-xs tabular-nums">
-                <p className="font-semibold text-[#e6e7eb]">
-                  <span className="text-[#6dd58c]">+142</span>{' '}
-                  <span className="text-[#f2b8b5]">-18</span> across 4 files
-                </p>
-                <p translate="no" className="mt-0.5 truncate text-[11px] text-[#9ba0a9]">
-                  feat/mobile-ui • ready for GitHub
+            <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-[#33363d] bg-[#121317] p-4 sm:flex-row sm:items-center">
+              <div className="min-w-0 text-xs">
+                <p className="font-semibold text-[#e6e7eb]">3 pages updated &amp; verified</p>
+                <p className="mt-0.5 truncate text-[#9ba0a9]">
+                  Ready for visitors on phone and desktop
                 </p>
               </div>
               <button
                 type="button"
                 aria-live="polite"
-                onClick={() => setPushed((v) => !v)}
+                onClick={() => setSaved((v) => !v)}
                 className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto ${
-                  pushed
+                  saved
                     ? 'border border-[#6dd58c]/40 bg-[#173823] text-[#6dd58c]'
                     : 'bg-[#a8c7fa] text-[#062e6f] hover:bg-[#bdd6fc]'
                 }`}
               >
-                {pushed ? (
+                {saved ? (
                   <>
                     <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    Pushed to GitHub
+                    Saved &amp; live link copied
                   </>
                 ) : (
-                  'Commit & push'
+                  'Save & share live link'
                 )}
               </button>
             </div>
