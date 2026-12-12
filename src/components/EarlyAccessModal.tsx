@@ -1,36 +1,35 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { X, Cloud, Laptop, CheckCircle2, Copy, Check } from 'lucide-react';
+import { X, Cloud, Laptop, Check, Copy } from 'lucide-react';
+import type { ComputeTarget } from '../data/landingData';
 
 interface EarlyAccessModalProps {
   open: boolean;
-  defaultMode: 'cloud' | 'local';
+  defaultMode: ComputeTarget;
   onClose: () => void;
 }
 
 export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModalProps) {
-  const [mode, setMode] = useState<'cloud' | 'local'>(defaultMode);
+  const [mode, setMode] = useState<ComputeTarget>(defaultMode);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (open) {
-      setMode(defaultMode);
-    }
+    if (open) setMode(defaultMode);
   }, [open, defaultMode]);
 
   useEffect(() => {
     if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
   if (!open) return null;
 
-  const bridgeCommand = 'npx pocket-ide pair --antigravity';
+  const command = 'npx pocket-ide pair --antigravity';
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -38,11 +37,11 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
     setSubmitted(true);
   };
 
-  const handleCopy = async () => {
+  const copyCommand = async () => {
     try {
-      await navigator.clipboard.writeText(bridgeCommand);
+      await navigator.clipboard.writeText(command);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
     }
@@ -50,40 +49,37 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="pocket-modal-title"
+      aria-labelledby="pocket-modal-heading"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[#0b1120] p-6 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-zinc-700 bg-[#0E0F13] p-6 shadow-2xl">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-[#14151B] text-zinc-400 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <span className="inline-flex items-center rounded-full border border-emerald-400/25 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300">
+        <p className="font-mono text-[11px] font-semibold tracking-wider text-[#FF4D1C] uppercase">
           Pocket IDE Access
-        </span>
-        <h3 id="pocket-modal-title" className="mt-3 font-display text-2xl font-bold text-white">
-          Start building from your phone
+        </p>
+        <h3 id="pocket-modal-heading" className="mt-2 text-2xl font-extrabold text-white">
+          Launch from your phone
         </h3>
-        <p className="mt-1.5 text-sm text-slate-300">
-          Pick how you want to run your first workspace and get your mobile quick-start link.
+        <p className="mt-1.5 text-sm text-zinc-400">
+          Select your preferred compute target to reserve instant onboarding.
         </p>
 
-        {/* Mode selector */}
-        <div className="mt-5 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-black/30 p-1.5">
+        <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-xl border border-zinc-800 bg-[#09090B] p-1">
           <button
             type="button"
             onClick={() => setMode('cloud')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
-              mode === 'cloud'
-                ? 'bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+            className={`flex items-center justify-center gap-2 rounded-lg py-2 font-mono text-xs font-semibold transition ${
+              mode === 'cloud' ? 'bg-[#FF4D1C] text-white' : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Cloud className="h-3.5 w-3.5" />
@@ -92,30 +88,28 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
           <button
             type="button"
             onClick={() => setMode('local')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
+            className={`flex items-center justify-center gap-2 rounded-lg py-2 font-mono text-xs font-semibold transition ${
               mode === 'local'
-                ? 'bg-cyan-500/20 text-cyan-200 ring-1 ring-cyan-400/40'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-[#10D98D] text-[#09090B]'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             <Laptop className="h-3.5 w-3.5" />
-            Local Computer
+            Local PC
           </button>
         </div>
 
         {mode === 'local' && (
-          <div className="mt-4 rounded-2xl border border-cyan-400/20 bg-cyan-500/10 p-3.5">
-            <p className="text-xs font-medium text-cyan-200">
-              Run this once on your home/office computer to pair with your phone:
-            </p>
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-black/50 px-3 py-2 font-mono text-xs text-cyan-300">
-              <span className="truncate">{bridgeCommand}</span>
+          <div className="mt-4 rounded-xl border border-zinc-800 bg-[#09090B] p-3.5">
+            <p className="font-mono text-[10px] text-zinc-400">PAIRING DAEMON COMMAND</p>
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#14151B] px-3 py-2 font-mono text-xs text-[#10D98D]">
+              <span className="truncate">{command}</span>
               <button
                 type="button"
-                onClick={handleCopy}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11px] text-white hover:bg-white/20"
+                onClick={copyCommand}
+                className="inline-flex shrink-0 items-center gap-1 rounded bg-zinc-800 px-2 py-1 text-[10px] text-zinc-200 hover:bg-zinc-700"
               >
-                {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                {copied ? <Check className="h-3 w-3 text-[#10D98D]" /> : <Copy className="h-3 w-3" />}
                 {copied ? 'Copied' : 'Copy'}
               </button>
             </div>
@@ -123,12 +117,11 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
         )}
 
         {submitted ? (
-          <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-center">
-            <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" />
-            <p className="mt-2 font-display text-base font-bold text-white">You&apos;re on the list!</p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-300">
-              We reserved your <span className="font-semibold text-white">{mode === 'cloud' ? 'Cloud Server' : 'Local Computer Bridge'}</span>{' '}
-              onboarding invite for <span className="font-mono text-emerald-300">{email}</span>.
+          <div className="mt-5 rounded-xl border border-[#10D98D]/30 bg-[#10D98D]/10 p-5 text-center">
+            <p className="font-mono text-xs font-bold text-[#10D98D]">INVITE QUEUED</p>
+            <p className="mt-1.5 text-sm text-white">
+              Reserved <span className="font-semibold">{mode === 'cloud' ? 'Cloud Server' : 'Local Computer Bridge'}</span>{' '}
+              onboarding for <span className="font-mono text-[#10D98D]">{email}</span>.
             </p>
             <button
               type="button"
@@ -137,7 +130,7 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
                 setEmail('');
                 onClose();
               }}
-              className="mt-4 w-full rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950"
+              className="mt-4 w-full rounded-lg bg-[#F4F3EE] py-2.5 text-xs font-bold text-[#09090B]"
             >
               Done
             </button>
@@ -145,24 +138,24 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-3">
             <div>
-              <label htmlFor="waitlist-email" className="block text-xs font-medium text-slate-300">
-                Email or GitHub handle
+              <label htmlFor="pocket-email" className="block font-mono text-[11px] text-zinc-400">
+                EMAIL ADDRESS
               </label>
               <input
-                id="waitlist-email"
+                id="pocket-email"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@domain.com"
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+                placeholder="builder@domain.com"
+                className="mt-1.5 w-full rounded-lg border border-zinc-700 bg-[#09090B] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#FF4D1C]"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
+              className="w-full rounded-lg bg-[#FF4D1C] py-3 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-[#ff6238]"
             >
-              {mode === 'cloud' ? 'Reserve Cloud Server Access' : 'Get Mobile Pairing Invite'}
+              {mode === 'cloud' ? 'Reserve Cloud Sandbox' : 'Get Mobile Pairing Link'}
             </button>
           </form>
         )}

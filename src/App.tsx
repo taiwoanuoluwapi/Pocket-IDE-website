@@ -1,197 +1,139 @@
 import { useState } from 'react';
-import {
-  Sparkles,
-  Cloud,
-  Laptop,
-  ArrowRight,
-  Smartphone,
-  ShieldCheck,
-  Terminal,
-  GitBranch,
-} from 'lucide-react';
+import { ArrowUpRight, Laptop, Cloud } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { PhoneShowcase } from './components/PhoneShowcase';
+import { ArchitectureFlow } from './components/ArchitectureFlow';
+import { BentoCapabilities } from './components/BentoCapabilities';
 import { ComputeModes } from './components/ComputeModes';
-import { AntigravitySection } from './components/AntigravitySection';
 import { WorkflowScenarios } from './components/WorkflowScenarios';
-import { HowItWorks } from './components/HowItWorks';
 import { FaqSection } from './components/FaqSection';
 import { EarlyAccessModal } from './components/EarlyAccessModal';
 import { Footer } from './components/Footer';
+import type { ComputeTarget } from './data/landingData';
 
 export function App() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<'cloud' | 'local'>('cloud');
+  const [modalMode, setModalMode] = useState<ComputeTarget>('cloud');
 
-  const openModal = (defaultMode: 'cloud' | 'local' = 'cloud') => {
+  const openModal = (defaultMode: ComputeTarget = 'cloud') => {
     setModalMode(defaultMode);
     setModalOpen(true);
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#060911] text-slate-100">
-      {/* Subtle tactical background texture */}
-      <div className="bg-grid-pattern pointer-events-none fixed inset-0 opacity-60" />
-
+    <div className="architectural-grid relative min-h-screen overflow-x-hidden bg-[#09090B] text-[#F4F3EE]">
       <Navbar onOpenModal={openModal} />
 
-      <main className="relative z-10">
+      <main>
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20">
-          {/* Ambient radial highlights */}
-          <div className="pointer-events-none absolute top-0 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-r from-emerald-500/12 via-cyan-500/10 to-violet-500/12 blur-3xl" />
-
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
-            {/* Left Copy Column */}
+        <section className="relative pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+            {/* Editorial Copy Column */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Antigravity on Your Phone • Zero Laptop Required</span>
+              <div className="inline-flex items-center gap-2.5 border-l-2 border-[#FF4D1C] pl-3 font-mono text-xs text-zinc-300">
+                <span>PHONE-FIRST ENGINEERING</span>
+                <span className="text-zinc-600">/</span>
+                <span className="text-[#10D98D]">ANTIGRAVITY READY</span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl leading-[1.08] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
-                The best of builds,{' '}
-                <span className="bg-gradient-to-r from-emerald-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent">
-                  right from your pocket.
+              <h1 className="mt-6 text-4xl leading-[1.03] font-extrabold tracking-[-0.03em] text-[#F4F3EE] sm:text-6xl">
+                Full-power builds,{' '}
+                <span className="font-serif-editorial text-5xl font-normal italic text-zinc-300 sm:text-[4.25rem]">
+                  without a laptop.
                 </span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                No laptop with you—or don&apos;t own one at all? Pocket IDE lets you do more with{' '}
-                <span className="font-semibold text-white">Antigravity</span> on your phone.
-                Connect securely to your{' '}
-                <span className="font-semibold text-cyan-300">local computer</span> or spin up a{' '}
-                <span className="font-semibold text-violet-300">cloud-based server</span> anytime
-                you&apos;re away to start and ship real projects.
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
+                Pocket IDE puts <span className="font-semibold text-white">Antigravity</span> in
+                your hand. Connect securely to your{' '}
+                <span className="font-semibold text-white">local computer</span> when you&apos;re
+                away from your desk, or launch a{' '}
+                <span className="font-semibold text-white">cloud-based server</span> in seconds to
+                start and ship brand-new projects from your phone.
               </p>
 
-              {/* CTA Buttons */}
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => openModal('cloud')}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.99]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF4D1C] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#ff6238] active:scale-[0.99]"
                 >
-                  Start a Cloud Project
-                  <ArrowRight className="h-4 w-4" />
+                  <Cloud className="h-4 w-4" />
+                  Launch Cloud Server
+                  <ArrowUpRight className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => openModal('local')}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-cyan-400/40 hover:bg-cyan-500/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-[#121318] px-6 py-3.5 text-sm font-semibold text-[#F4F3EE] transition hover:border-zinc-500"
                 >
-                  <Laptop className="h-4 w-4 text-cyan-300" />
+                  <Laptop className="h-4 w-4 text-[#10D98D]" />
                   Connect Local Computer
                 </button>
               </div>
 
-              {/* Trust / Core Highlights Strip */}
-              <div className="mt-9 grid grid-cols-1 gap-3 border-t border-white/[0.08] pt-7 sm:grid-cols-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-emerald-300">
-                    <Smartphone className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white">Phone-First UX</p>
-                    <p className="text-[11px] text-slate-400">Built for portrait screens</p>
-                  </div>
+              {/* Crisp Telemetry Spec Strip */}
+              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-zinc-800/90 pt-6 font-mono">
+                <div>
+                  <p className="text-[10px] text-zinc-500 uppercase">Cloud Boot</p>
+                  <p className="mt-1 text-base font-bold text-white">~3.8 sec</p>
                 </div>
-
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
-                    <ShieldCheck className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white">Local PC Bridge</p>
-                    <p className="text-[11px] text-slate-400">Encrypted home access</p>
-                  </div>
+                <div>
+                  <p className="text-[10px] text-zinc-500 uppercase">Local Tunnel</p>
+                  <p className="mt-1 text-base font-bold text-[#10D98D]">E2E WireGuard</p>
                 </div>
-
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-400/25 bg-violet-500/10 text-violet-300">
-                    <Cloud className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-white">4s Cloud Server</p>
-                    <p className="text-[11px] text-slate-400">Instant fresh builds</p>
-                  </div>
+                <div>
+                  <p className="text-[10px] text-zinc-500 uppercase">Agent Engine</p>
+                  <p className="mt-1 text-base font-bold text-white">Antigravity</p>
                 </div>
               </div>
             </div>
 
-            {/* Right Interactive Phone Column */}
+            {/* Interactive Hardware Device Column */}
             <div className="lg:col-span-6">
               <PhoneShowcase />
             </div>
           </div>
         </section>
 
-        {/* VALUE BANNER STRIP */}
-        <section className="border-y border-white/[0.06] bg-[#080d18]/80 py-6">
-          <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-3 sm:px-6">
-            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-              <Terminal className="h-5 w-5 shrink-0 text-emerald-400" />
-              <div>
-                <p className="text-sm font-semibold text-white">Real Builds, Not Toys</p>
-                <p className="text-xs text-slate-400">Full Node, Python, Docker &amp; test runners</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-              <Laptop className="h-5 w-5 shrink-0 text-cyan-400" />
-              <div>
-                <p className="text-sm font-semibold text-white">Pair Your Workstation</p>
-                <p className="text-xs text-slate-400">Access local files when away from home</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-              <GitBranch className="h-5 w-5 shrink-0 text-violet-400" />
-              <div>
-                <p className="text-sm font-semibold text-white">Ship Anywhere</p>
-                <p className="text-xs text-slate-400">GitHub push &amp; Vercel deploys from phone</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <ArchitectureFlow onOpenModal={openModal} />
+        <BentoCapabilities />
         <ComputeModes onOpenModal={openModal} />
-        <AntigravitySection />
         <WorkflowScenarios />
-        <HowItWorks />
         <FaqSection />
 
-        {/* FINAL CALL TO ACTION */}
-        <section className="relative border-t border-white/[0.06] py-20 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-[2rem] border border-emerald-400/25 bg-gradient-to-br from-emerald-500/15 via-slate-900/95 to-violet-500/15 p-8 text-center shadow-2xl sm:p-12">
-              <div className="bg-dot-pattern pointer-events-none absolute inset-0 opacity-40" />
-              <div className="relative">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1 font-mono text-xs font-medium text-emerald-300">
-                  Leave the Laptop Bag Behind
-                </span>
-                <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Ready to build your next project from your phone?
-                </h2>
-                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Unlock the full power of Antigravity—connected to your local computer or running on
-                  an instant cloud server—wherever you are.
+        {/* FINAL CTA BAND */}
+        <section className="border-t border-zinc-800/80 py-20 sm:py-28">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-zinc-800 bg-[#0E0F13] p-8 sm:p-12 lg:flex-row lg:items-center">
+              <div className="max-w-xl">
+                <p className="font-mono text-xs font-semibold tracking-widest text-[#FF4D1C] uppercase">
+                  Ready When You Are
                 </p>
-                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                  <button
-                    type="button"
-                    onClick={() => openModal('cloud')}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-emerald-500/20 transition hover:brightness-110"
-                  >
-                    Launch on Cloud Server
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openModal('local')}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/[0.06] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-cyan-400/40 hover:bg-cyan-500/10"
-                  >
-                    Pair Local Computer
-                  </button>
-                </div>
+                <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                  Leave the laptop behind. Keep shipping your best builds.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                  Run Antigravity against your local workstation or an instant cloud server—built
+                  specifically for life away from a desk.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+                <button
+                  type="button"
+                  onClick={() => openModal('cloud')}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF4D1C] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#ff6238]"
+                >
+                  Start Cloud Project
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openModal('local')}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-[#14151B] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-zinc-500"
+                >
+                  Pair Local Computer
+                </button>
               </div>
             </div>
           </div>

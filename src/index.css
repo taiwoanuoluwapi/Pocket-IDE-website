@@ -2,19 +2,19 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: #060911;
-    color: #f1f5f9;
+    background-color: #09090B;
+    color: #F4F3EE;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
+  .font-serif-editorial {
+    font-family: var(--font-serif);
   }
 
   code, pre, .font-mono {
@@ -22,32 +22,20 @@
   }
 }
 
-.bg-grid-pattern {
+.architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.bg-dot-pattern {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
+.paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-/* Custom sleek scrollbar for phone mockup */
 .thin-scroll::-webkit-scrollbar {
   width: 4px;
   height: 4px;
@@ -58,6 +46,6 @@
 }
 
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.16);
   border-radius: 9999px;
 }

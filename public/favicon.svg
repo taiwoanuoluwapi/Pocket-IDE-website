@@ -1,33 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#060911" />
-    </linearGradient>
-    <linearGradient id="accent" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#34d399" />
-      <stop offset="100%" stop-color="#22d3ee" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)" />
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect width="64" height="64" rx="14" fill="#09090B" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#27272A" stroke-width="1.5" />
   <path
-    d="M16 18C16 15.7909 17.7909 14 20 14H44C46.2091 14 48 15.7909 48 18V33C48 41.8366 40.8366 49 32 49C23.1634 49 16 41.8366 16 33V18Z"
-    stroke="url(#accent)"
-    stroke-width="3"
-    fill="#0b1322"
-  />
-  <path
-    d="M24 26L29.5 31L24 36"
-    stroke="#34d399"
+    d="M17 18C17 16.3431 18.3431 15 20 15H44C45.6569 15 47 16.3431 47 18V33C47 41.2843 40.2843 48 32 48C23.7157 48 17 41.2843 17 33V18Z"
+    fill="#121318"
+    stroke="#F4F3EE"
     stroke-width="2.75"
-    stroke-linecap="round"
-    stroke-linejoin="round"
   />
-  <path
-    d="M33 36H40"
-    stroke="#22d3ee"
-    stroke-width="2.75"
-    stroke-linecap="round"
-  />
+  <path d="M24 27L29 31.5L24 36" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="38" cy="36" r="2.2" fill="#10D98D" />
 </svg>

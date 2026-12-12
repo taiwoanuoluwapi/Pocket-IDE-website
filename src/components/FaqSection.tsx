@@ -1,49 +1,49 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/landingData';
+import { Plus, Minus } from 'lucide-react';
+import { FAQ_ROWS } from '../data/landingData';
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative border-t border-white/[0.06] py-20 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="text-center">
-          <span className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 font-mono text-xs font-medium text-slate-300">
-            Questions &amp; Answers
-          </span>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Everything you want to know before leaving your laptop behind.
-          </h2>
-        </div>
+    <section id="faq" className="relative py-20 sm:py-28">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <p className="font-mono text-xs font-medium tracking-widest text-[#FF4D1C] uppercase">
+          05 // Specifications &amp; FAQ
+        </p>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#F4F3EE] sm:text-4xl">
+          Common questions. Straight answers.
+        </h2>
 
-        <div className="mt-10 space-y-3">
-          {FAQ_ITEMS.map((item, idx) => {
-            const isOpen = openIndex === idx;
+        <div className="mt-10 divide-y divide-zinc-800/90 border-y border-zinc-800/90">
+          {FAQ_ROWS.map((row, idx) => {
+            const isOpen = openIdx === idx;
             return (
-              <div
-                key={item.question}
-                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-slate-900/55 transition hover:border-white/15"
-              >
+              <div key={row.q}>
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
-                  <span className="font-display text-base font-semibold text-white">
-                    {item.question}
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-xs text-zinc-500">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-base font-bold text-white sm:text-lg">{row.q}</span>
+                  </div>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-zinc-800 bg-[#121318] text-zinc-300">
+                    {isOpen ? (
+                      <Minus className="h-3.5 w-3.5 text-[#FF4D1C]" />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" />
+                    )}
                   </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-emerald-400' : ''
-                    }`}
-                  />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-white/[0.06] px-5 pt-3 pb-4 text-sm leading-relaxed text-slate-300">
-                    {item.answer}
-                  </div>
+                  <p className="pb-6 pl-8 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    {row.a}
+                  </p>
                 )}
               </div>
             );

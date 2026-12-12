@@ -1,254 +1,222 @@
-export type EngineMode = 'antigravity' | 'local' | 'cloud';
+export type ComputeTarget = 'cloud' | 'local';
+export type PhoneTab = 'agent' | 'diff' | 'preview';
 
-export interface PhoneSimulation {
-  id: EngineMode;
-  tabLabel: string;
-  badgeText: string;
-  accentClass: string;
-  targetName: string;
-  targetSubtitle: string;
+export interface DemoTask {
+  id: string;
+  label: string;
+  target: ComputeTarget;
+  hostLabel: string;
+  hostSpec: string;
   prompt: string;
   attachment?: string;
-  steps: {
-    label: string;
-    detail: string;
-    status: 'done' | 'active';
-  }[];
-  terminalLines: string[];
-  resultTitle: string;
-  resultUrl: string;
+  steps: { title: string; meta: string }[];
+  diffFile: string;
+  diffLines: { type: 'add' | 'del' | 'ctx'; text: string }[];
+  previewTitle: string;
+  previewUrl: string;
+  previewBadge: string;
+  previewMetrics: { label: string; value: string }[];
 }
 
-export const PHONE_SIMULATIONS: Record<EngineMode, PhoneSimulation> = {
-  antigravity: {
-    id: 'antigravity',
-    tabLabel: 'Antigravity',
-    badgeText: 'Agent Active',
-    accentClass: 'emerald',
-    targetName: 'Antigravity Studio',
-    targetSubtitle: 'Phone-native AI coding workflow',
+export const DEMO_TASKS: DemoTask[] = [
+  {
+    id: 'new-cloud-app',
+    label: 'Start New Project',
+    target: 'cloud',
+    hostLabel: 'cloud-pod-iad1',
+    hostSpec: '4 vCPU • 8 GB • No laptop',
     prompt:
-      'Build a responsive SaaS waitlist page using the hero sketch I just attached, run the build, and push to main.',
-    attachment: 'hero-sketch.jpg (from Camera Roll)',
+      'Spin up a fresh booking storefront from the napkin sketch I attached, wire SQLite + Stripe, and ship a live preview.',
+    attachment: 'sketch-booking-ui.jpg',
     steps: [
-      { label: 'Copied photo to public/hero-sketch.jpg', detail: 'Asset ready', status: 'done' },
-      { label: 'Scaffolded components & Tailwind theme', detail: '6 files edited', status: 'done' },
-      { label: 'Verified npm run build & mobile layout', detail: '0 errors', status: 'active' },
+      { title: 'Cloud sandbox provisioned', meta: '3.4s • Ubuntu 24.04' },
+      { title: 'Copied photo to public/sketch.jpg', meta: 'Asset linked' },
+      { title: 'Built 9 components & API routes', meta: 'vite build • 0 errors' },
+      { title: 'Deployed production preview', meta: 'HTTP 200 OK' },
     ],
-    terminalLines: [
-      '$ antigravity run --mobile-sync',
-      '✓ Parsed attachment: hero-sketch.jpg',
-      '✓ Updated src/App.tsx + 4 components',
-      '✓ vite build completed in 1.84s',
-      '→ Pushed commit 9f2a41c to origin/main',
+    diffFile: 'src/routes/checkout.ts',
+    diffLines: [
+      { type: 'ctx', text: 'export async function createSession(slotId: string) {' },
+      { type: 'del', text: '- return { status: "stub" };' },
+      { type: 'add', text: '+ const slot = await db.slots.reserve(slotId);' },
+      { type: 'add', text: '+ const url = await stripe.checkout(slot);' },
+      { type: 'add', text: '+ return { url, expiresIn: 900 };' },
+      { type: 'ctx', text: '}' },
     ],
-    resultTitle: 'Live Preview Ready',
-    resultUrl: 'https://waitlist-preview.vercel.app',
+    previewTitle: 'Atelier Booking',
+    previewUrl: 'atelier-book.vercel.app',
+    previewBadge: 'Cloud Build • 3.4s',
+    previewMetrics: [
+      { label: 'Bundle', value: '68 kB' },
+      { label: 'Tests', value: '18/18' },
+      { label: 'Status', value: 'Live' },
+    ],
   },
-  local: {
-    id: 'local',
-    tabLabel: 'Local PC',
-    badgeText: 'Tunnel Encrypted',
-    accentClass: 'cyan',
-    targetName: 'Taiwo-Workstation',
-    targetSubtitle: 'Local computer • ~/projects/api-core',
+  {
+    id: 'local-hotfix',
+    label: 'Fix Local Repo',
+    target: 'local',
+    hostLabel: 'macbook-studio.local',
+    hostSpec: 'WireGuard Tunnel • 16ms',
     prompt:
-      'Connect to my home computer, fix the failing Stripe webhook signature test, and open a PR.',
+      'Connect to my home computer, debug the failing auth refresh test in ~/dev/core-api, and push the branch.',
     steps: [
-      { label: 'Paired with local daemon over WireGuard relay', detail: '18ms RTT', status: 'done' },
-      { label: 'Patched webhook raw-body middleware', detail: 'server/stripe.ts', status: 'done' },
-      { label: 'Ran local Vitest suite & Docker Postgres', detail: '42/42 passing', status: 'active' },
+      { title: 'Encrypted tunnel to local PC', meta: '16ms RTT • ~/dev/core-api' },
+      { title: 'Reproduced JWT expiry race condition', meta: 'auth.spec.ts:84' },
+      { title: 'Patched token rotation lock', meta: '42/42 tests passing' },
+      { title: 'Pushed fix/jwt-lock to origin', meta: 'PR #114 opened' },
     ],
-    terminalLines: [
-      '$ pocket bridge --host taiwo-workstation',
-      '✓ Mounted ~/projects/api-core (local SSD)',
-      '$ npm test -- stripe.webhook.test.ts',
-      '✓ 42 tests passed (using local .env)',
-      '→ Branch fix/stripe-raw-body pushed',
+    diffFile: 'src/auth/refreshToken.ts',
+    diffLines: [
+      { type: 'ctx', text: 'export async function rotateToken(userId: string) {' },
+      { type: 'del', text: '- const current = await store.get(userId);' },
+      { type: 'add', text: '+ return await store.withLock(userId, async () => {' },
+      { type: 'add', text: '+   const current = await store.get(userId);' },
+      { type: 'add', text: '+   return issueFreshPair(current);' },
+      { type: 'ctx', text: '  });' },
     ],
-    resultTitle: 'Local Dev Server Tunneled',
-    resultUrl: 'https://local-3000.pocket-ide.dev',
+    previewTitle: 'core-api • PR #114',
+    previewUrl: 'localhost:8787 (tunneled)',
+    previewBadge: 'Local PC • 42/42 Pass',
+    previewMetrics: [
+      { label: 'Host', value: 'Home Mac' },
+      { label: 'Suite', value: '42 Pass' },
+      { label: 'Tunnel', value: 'E2EE' },
+    ],
   },
-  cloud: {
-    id: 'cloud',
-    tabLabel: 'Cloud Server',
-    badgeText: 'Instant Sandbox',
-    accentClass: 'violet',
-    targetName: 'cloud-pod-us-east',
-    targetSubtitle: '4 vCPU • 8 GB RAM • Ubuntu 24.04',
+  {
+    id: 'pocket-antigravity',
+    label: 'Antigravity Refactor',
+    target: 'cloud',
+    hostLabel: 'antigravity-runner',
+    hostSpec: 'Multi-Agent • Node 22',
     prompt:
-      'No laptop with me—spin up a fresh cloud server, create a new Next.js + Postgres repo, and deploy.',
+      'Audit our mobile checkout flow, extract reusable form primitives, and verify Lighthouse mobile performance.',
     steps: [
-      { label: 'Provisioned isolated cloud build container', detail: 'Ready in 3.8s', status: 'done' },
-      { label: 'Initialized GitHub repo & starter schema', detail: 'github.com/you/nova', status: 'done' },
-      { label: 'Deployed preview build to edge network', detail: 'Live URL', status: 'active' },
+      { title: 'Mapped 14 checkout components', meta: 'Subagent scan' },
+      { title: 'Unified validation & field primitives', meta: '-310 lines dup' },
+      { title: 'Verified TypeScript & production bundle', meta: '0 warnings' },
+      { title: 'Ready for review on mobile', meta: 'Score 99/100' },
     ],
-    terminalLines: [
-      '$ pocket cloud init nova-app --template nextjs',
-      '✓ Cloud server allocated (Node 22 + Docker)',
-      '✓ Created GitHub repo & initial commit',
-      '$ npx vercel deploy --yes',
-      '→ Live: https://nova-app.vercel.app',
+    diffFile: 'src/components/FieldGroup.tsx',
+    diffLines: [
+      { type: 'ctx', text: 'export function FieldGroup({ label, error, children }) {' },
+      { type: 'add', text: '+ const id = useId();' },
+      { type: 'add', text: '+ return (' },
+      { type: 'add', text: '+   <label htmlFor={id} className="block space-y-1.5">' },
+      { type: 'add', text: '+     <span className="text-xs font-medium">{label}</span>' },
+      { type: 'ctx', text: '      {children}' },
     ],
-    resultTitle: 'Cloud Build Shipped',
-    resultUrl: 'https://nova-app.vercel.app',
+    previewTitle: 'Checkout v2.4',
+    previewUrl: 'checkout-v2.vercel.app',
+    previewBadge: 'Antigravity • 99 Score',
+    previewMetrics: [
+      { label: 'LOC', value: '-310' },
+      { label: 'Types', value: 'Strict' },
+      { label: 'Perf', value: '99/100' },
+    ],
   },
-};
+];
 
-export interface CapabilityItem {
+export interface ComparisonRow {
+  capability: string;
+  cloud: string;
+  local: string;
+}
+
+export const COMPUTE_COMPARISON: ComparisonRow[] = [
+  {
+    capability: 'Hardware required',
+    cloud: 'Just your phone — zero computer needed',
+    local: 'Your own Mac, Windows, or Linux computer at home/office',
+  },
+  {
+    capability: 'Startup time',
+    cloud: 'Fresh isolated container ready in ~4 seconds',
+    local: 'Instant connect to your already-running machine',
+  },
+  {
+    capability: 'Starting new projects away',
+    cloud: 'Spin up new GitHub repos & stacks from scratch anytime',
+    local: 'Create new folders or continue existing local repos',
+  },
+  {
+    capability: 'Files, .env & secrets',
+    cloud: 'Clean sandbox + scoped project environment variables',
+    local: 'Direct access to your local SSD, Docker, GPUs & .env',
+  },
+  {
+    capability: 'Antigravity capabilities',
+    cloud: 'Full multi-file coding, builds, tests & Vercel deploys',
+    local: 'Full multi-file coding, local test suites & localhost tunnel',
+  },
+];
+
+export interface ScenarioStory {
   id: string;
+  index: string;
+  situation: string;
   title: string;
-  description: string;
-  tag: string;
-  accent: 'emerald' | 'cyan' | 'violet';
+  narrative: string;
+  engine: 'Cloud Server' | 'Local Computer' | 'Cloud + Photo';
+  prompt: string;
+  telemetry: string;
 }
 
-export const ANTIGRAVITY_CAPABILITIES: CapabilityItem[] = [
+export const SCENARIO_STORIES: ScenarioStory[] = [
   {
-    id: 'agent-orchestration',
-    title: 'Full Antigravity Agent Runs from Your Phone',
-    description:
-      'Write plain-English specs on the go. Antigravity plans multi-step edits, spins up subagents, refactors codebases, and reports clear step-by-step progress tuned for mobile screens.',
-    tag: 'Antigravity Native',
-    accent: 'emerald',
+    id: 'no-laptop-builder',
+    index: '01',
+    situation: 'No Laptop Owned',
+    title: 'Ship production apps owning nothing but a phone.',
+    narrative:
+      'You shouldn’t be locked out of serious software engineering because you don’t have a MacBook. Pair your phone with a Pocket IDE Cloud Server and let Antigravity write, test, and deploy real repositories.',
+    engine: 'Cloud Server',
+    prompt:
+      'Create a SaaS waitlist API with Postgres + Vite frontend, run full type checks, and push to a new GitHub repo.',
+    telemetry: '14 files created • tsc clean • deployed in 3m 40s',
   },
   {
-    id: 'camera-assets',
-    title: 'Snap Sketches & Attach Photos Straight to Repo',
-    description:
-      'Take a photo of a whiteboard wireframe or attach screenshots from your phone gallery. Pocket IDE automatically stores them cleanly inside your project assets so your build uses them immediately.',
-    tag: 'Mobile Assets',
-    accent: 'cyan',
+    id: 'desk-away',
+    index: '02',
+    situation: 'Left Laptop Behind',
+    title: 'Reach into your local computer from across the city.',
+    narrative:
+      'A teammate pings you about a broken migration while you’re out without your bag. Open Pocket IDE, tap your paired workstation, and run Antigravity directly on your local files and Docker containers.',
+    engine: 'Local Computer',
+    prompt:
+      'Inspect the failing checkout test on my workstation, patch the race condition, and open a PR.',
+    telemetry: '16ms encrypted tunnel • 42/42 tests green • PR #114',
   },
   {
-    id: 'real-builds',
-    title: 'Real Compilers, Tests & Terminals — Zero Compromises',
-    description:
-      'Not a toy web playground. Run real npm, Python, Go, Docker, database migrations, and test suites without battling tiny cramped terminal keyboards.',
-    tag: 'Production Builds',
-    accent: 'violet',
-  },
-  {
-    id: 'github-vercel',
-    title: 'One-Tap GitHub Push & Live Cloud Deploys',
-    description:
-      'Review diffs cleanly on portrait screens, commit straight to GitHub, and deploy to Vercel or preview URLs so you can test your live app on your phone seconds later.',
-    tag: 'Instant Ship',
-    accent: 'emerald',
-  },
-  {
-    id: 'file-explorer',
-    title: 'Pocket-Sized File Access & Artifact Previews',
-    description:
-      'Browse generated files, inspect images, read build logs, and open markdown summaries or exported reports right inside your project directory.',
-    tag: 'Workspace Sync',
-    accent: 'cyan',
-  },
-  {
-    id: 'session-continuity',
-    title: 'Background Execution While Your Screen Sleeps',
-    description:
-      'Kick off a deep refactor or long build, lock your phone, and get notified when Antigravity finishes testing and verifying everything.',
-    tag: 'Always On',
-    accent: 'violet',
+    id: 'on-the-move',
+    index: '03',
+    situation: 'New Project Anywhere',
+    title: 'Go from napkin sketch to live URL before your train arrives.',
+    narrative:
+      'Inspiration rarely waits until you’re back at a desk. Snap a photo of a wireframe on your phone, launch a cloud server in four seconds, and watch Antigravity turn it into a live deployed build.',
+    engine: 'Cloud + Photo',
+    prompt:
+      'Turn this attached layout photo into a responsive landing page and deploy a preview URL.',
+    telemetry: 'photo copied to public/ • HTTP 200 live preview',
   },
 ];
 
-export interface ScenarioItem {
-  id: string;
-  persona: string;
-  headline: string;
-  summary: string;
-  mode: string;
-  modeColor: 'emerald' | 'cyan' | 'violet';
-  highlights: string[];
-  samplePrompt: string;
-  outcome: string;
-}
-
-export const WORKFLOW_SCENARIOS: ScenarioItem[] = [
+export const FAQ_ROWS = [
   {
-    id: 'no-laptop',
-    persona: 'No Laptop Needed',
-    headline: 'Build and launch full products owning only a phone.',
-    summary:
-      'Whether your laptop is out for repair or you prefer building light, Pocket IDE pairs your phone with high-speed cloud servers and Antigravity so you never miss out on real software engineering.',
-    mode: 'Cloud Server + Antigravity',
-    modeColor: 'violet',
-    highlights: [
-      'Zero hardware barrier — works from iOS or Android',
-      'Pre-installed Node, Python, Git, and container runtimes',
-      'Direct GitHub repo creation and live deployment links',
-    ],
-    samplePrompt:
-      'Start a brand-new booking app with Tailwind and SQLite, seed sample data, and deploy a preview URL I can open on Safari.',
-    outcome: 'Shipped 14 files, verified build, and opened live preview in 4 minutes from a phone.',
+    q: 'Can I really get full-quality builds without owning a laptop?',
+    a: 'Yes. In Cloud Server mode, your phone acts as the control surface while compilation, package installs, test runners, and Antigravity agents execute on real Linux cloud servers.',
   },
   {
-    id: 'local-bridge',
-    persona: 'Away From Desk',
-    headline: 'Tap into your local computer from anywhere in the world.',
-    summary:
-      'Left your MacBook or Linux desktop at home? Connect securely to your local workspaces, local environment variables, and heavy GPU or Docker setups without re-cloning anything.',
-    mode: 'Local Computer Tunnel',
-    modeColor: 'cyan',
-    highlights: [
-      'Uses your local machine’s SSD, SSH keys, and secrets',
-      'Run Antigravity directly inside your local repo folders',
-      'Stream localhost previews securely to your phone browser',
-    ],
-    samplePrompt:
-      'Check out my local main branch, debug why the auth tests are failing after the latest pull, and push the fix.',
-    outcome: 'Connected to home workstation, fixed auth middleware, 38/38 tests passed.',
+    q: 'How does connecting to my local computer stay secure?',
+    a: 'You run a lightweight pairing daemon once on your computer. Communication uses end-to-end encrypted peer tunneling—no public SSH ports or router forwarding required.',
   },
   {
-    id: 'new-project-away',
-    persona: 'Spontaneous Idea',
-    headline: 'Start a fresh project the moment inspiration hits.',
-    summary:
-      'On a train, at a coffee shop, or lying on the couch without a laptop bag? Spin up a fresh cloud sandbox in seconds, snap a photo of your napkin sketch, and watch it go live.',
-    mode: 'Cloud Server + Photo Input',
-    modeColor: 'emerald',
-    highlights: [
-      'Cloud pod spins up in under 5 seconds',
-      'Upload camera photos straight into public/ or assets/',
-      'Keep everything synced to GitHub for later desktop work',
-    ],
-    samplePrompt:
-      'Turn this attached sketch into an interactive landing page, commit to a new GitHub repo, and deploy it.',
-    outcome: 'New GitHub repository initialized and live production site deployed before your stop.',
-  },
-];
-
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-export const FAQ_ITEMS: FaqItem[] = [
-  {
-    question: 'Do I really not need a laptop to get real builds done?',
-    answer:
-      'Yes. Pocket IDE was built specifically so phone-only builders—or developers away from their laptop—can run real compilers, test suites, Git workflows, and Antigravity agent sessions. Choose Cloud Server mode if you have no computer at all, and everything runs on dedicated cloud compute.',
+    q: 'What makes Pocket IDE different from mobile SSH or browser sandboxes?',
+    a: 'SSH forces tiny terminal typing on glass keyboards, and browser sandboxes lack real servers. Pocket IDE pairs real compute (local or cloud) with a portrait-native Antigravity interface: natural-language tasks, clean diffs, photo-to-asset uploads, and one-tap live previews.',
   },
   {
-    question: 'How does connecting to my local computer work?',
-    answer:
-      'Install the lightweight Pocket IDE bridge daemon on your Mac, Windows, or Linux computer. Whenever you are away, your phone connects over an encrypted tunnel to your machine so Antigravity can edit your local repos, run local tools, and preview localhost apps safely.',
-  },
-  {
-    question: 'What makes Pocket IDE better than using an SSH app on my phone?',
-    answer:
-      'Raw SSH apps force you to type Vim commands on a tiny touch keyboard. Pocket IDE gives you a mobile-first Antigravity workflow: natural-language coding, clean step checklists, tap-to-preview deployments, photo/file attachments straight into your project, and readable diffs built for portrait screens.',
-  },
-  {
-    question: 'Can I start a brand-new project from scratch when I am away?',
-    answer:
-      'Absolutely. Switch to Cloud Server mode, name your project or connect your GitHub account, and Pocket IDE provisions a fresh server workspace in seconds—ready to scaffold, build, and deploy.',
-  },
-  {
-    question: 'How does Antigravity integrate with Pocket IDE?',
-    answer:
-      'Antigravity runs as the core engineering brain inside your Pocket IDE workspace—whether that workspace lives on your local computer or on a cloud server. You get full agentic coding, file editing, build verification, and deployment control right from your phone.',
+    q: 'Can I start a brand-new project when I am away from home?',
+    a: 'Yes. Select Cloud Server, name your project, and Pocket IDE provisions a clean environment with Git, Node, Python, and Antigravity ready in seconds.',
   },
 ];

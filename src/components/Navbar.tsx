@@ -1,110 +1,120 @@
 import { useState } from 'react';
-import { Menu, X, Terminal, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import type { ComputeTarget } from '../data/landingData';
 
 interface NavbarProps {
-  onOpenModal: (defaultMode?: 'cloud' | 'local') => void;
+  onOpenModal: (defaultMode?: ComputeTarget) => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Modes', href: '#modes' },
-  { label: 'Antigravity', href: '#antigravity' },
-  { label: 'Use Cases', href: '#scenarios' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'FAQ', href: '#faq' },
+const NAV_ITEMS = [
+  { code: '01', label: 'Architecture', href: '#architecture' },
+  { code: '02', label: 'Antigravity', href: '#antigravity' },
+  { code: '03', label: 'Cloud vs Local', href: '#compare' },
+  { code: '04', label: 'Scenarios', href: '#scenarios' },
+  { code: '05', label: 'FAQ', href: '#faq' },
 ];
 
 export function Navbar({ onOpenModal }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#060911]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <a href="#" className="group flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 shadow-inner shadow-emerald-400/10 transition group-hover:border-emerald-400/60">
-            <Terminal className="h-4.5 w-4.5 text-emerald-400" />
-          </span>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-base font-bold tracking-tight text-white">
-              Pocket IDE
-            </span>
-            <span className="font-mono text-[10px] font-medium tracking-wider text-emerald-400/90 uppercase">
-              Build Anywhere
-            </span>
+        <a href="#" className="group flex items-center gap-3">
+          <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-[#121318] transition group-hover:border-[#FF4D1C]">
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+              <path
+                d="M6 7.5L10.5 12L6 16.5"
+                stroke="#FF4D1C"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle cx="16.5" cy="16" r="1.8" fill="#10D98D" />
+            </svg>
+          </div>
+          <div className="flex items-baseline gap-2">
+            <span className="text-base font-bold tracking-tight text-[#F4F3EE]">Pocket IDE</span>
+            <span className="hidden font-mono text-[11px] text-zinc-500 sm:inline">v2.4</span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden items-center gap-6 lg:flex">
+          {NAV_ITEMS.map((item) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-slate-300 transition hover:text-white"
+              key={item.href}
+              href={item.href}
+              className="group flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-[#F4F3EE]"
             >
-              {link.label}
+              <span className="font-mono text-[10px] text-zinc-600 transition group-hover:text-[#FF4D1C]">
+                {item.code}
+              </span>
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           <button
             type="button"
             onClick={() => onOpenModal('local')}
-            className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+            className="rounded-lg border border-zinc-800 bg-[#121318] px-3.5 py-2 font-mono text-xs font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
           >
             Pair Local PC
           </button>
           <button
             type="button"
             onClick={() => onOpenModal('cloud')}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF4D1C] px-4 py-2 text-xs font-bold tracking-tight text-white transition hover:bg-[#ff6238] active:scale-[0.98]"
           >
             Start Building
-            <ArrowRight className="h-4 w-4" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+          className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-[#121318] text-zinc-200 md:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-white/[0.08] bg-[#080d18] px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+      {open && (
+        <div className="border-t border-zinc-800 bg-[#0D0E12] px-4 py-4 md:hidden">
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map((item) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.06]"
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 hover:bg-zinc-900 hover:text-white"
               >
-                {link.label}
+                <span className="font-mono text-xs text-[#FF4D1C]">{item.code}</span>
+                <span>{item.label}</span>
               </a>
             ))}
-          </nav>
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/[0.08] pt-4">
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-2 border-t border-zinc-800 pt-4">
             <button
               type="button"
               onClick={() => {
-                setMobileOpen(false);
+                setOpen(false);
                 onOpenModal('local');
               }}
-              className="rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-slate-100"
+              className="rounded-lg border border-zinc-700 bg-[#121318] py-2.5 font-mono text-xs font-medium text-zinc-200"
             >
               Pair Local PC
             </button>
             <button
               type="button"
               onClick={() => {
-                setMobileOpen(false);
+                setOpen(false);
                 onOpenModal('cloud');
               }}
-              className="rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-3 py-2.5 text-sm font-semibold text-slate-950"
+              className="rounded-lg bg-[#FF4D1C] py-2.5 text-xs font-bold text-white"
             >
               Start Building
             </button>
