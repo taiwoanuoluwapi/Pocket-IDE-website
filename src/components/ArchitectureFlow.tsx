@@ -18,11 +18,11 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-              Two ways to run Antigravity from your phone
+              Your workstation, brought to your phone anytime
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-              Run Antigravity in your own GitHub Actions cloud runner when you have no laptop, or
-              pair with Pocket IDE Connector on your computer.
+              Continue building on the go without carrying a laptop. Run projects on cloud servers
+              or persistent GitHub Codespaces, or bridge straight into your desktop workstation.
             </p>
           </div>
 
@@ -101,13 +101,13 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
                       className={`h-4 w-4 shrink-0 ${route === 'cloud' ? 'text-[#a8c7fa]' : 'text-[#9ba0a9]'}`}
                       aria-hidden="true"
                     />
-                    Antigravity in the cloud
+                    Cloud servers &amp; Codespaces
                   </span>
-                  <span className="text-xs font-medium text-[#a8c7fa]">No computer needed</span>
+                  <span className="text-xs font-medium text-[#a8c7fa]">No laptop needed</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[#e6e7eb]/85">
-                  Starts an ephemeral GitHub Actions runner in your own GitHub account with the
-                  official Antigravity CLI (<code translate="no">agy acp</code>).
+                  Run your project anywhere in your own GitHub Actions runner or persistent GitHub
+                  Codespace—paused when idle and woken on your next message.
                 </p>
               </button>
 
@@ -167,7 +167,7 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
           >
             <p className="min-w-0 break-words text-sm text-[#e6e7eb]">
               {route === 'cloud'
-                ? 'Active path: Phone launches a cloud runner in your GitHub account, signs in to agy acp --login, and auto-saves work to pocket/unsaved-… on idle.'
+                ? 'Active path: Phone launches a GitHub Actions cloud server or persistent Codespace in your GitHub account, running Antigravity and your connected MCPs from anywhere.'
                 : 'Active path: Phone pairs via QR code with pocket-connector on your computer over encrypted WebSockets (wss://pocket-relay-vyl2.onrender.com).'}
             </p>
             <button

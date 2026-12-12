@@ -15,11 +15,11 @@ export function ComputeModes({ onOpenModal }: ComputeModesProps) {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-              Your local computer when you have it, cloud runner when you don&apos;t
+              Cloud servers &amp; Codespaces when away, your workstation when paired
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-              Both modes run the exact same official Antigravity ACP bridge and end-to-end encrypted
-              relay.
+              Never pause a working session—pick instant cloud servers, persistent GitHub
+              Codespaces, or your own desktop computer with the same encrypted Antigravity link.
             </p>
           </div>
 

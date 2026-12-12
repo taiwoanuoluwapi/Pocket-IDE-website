@@ -295,27 +295,27 @@ export interface ComparisonRow {
 export const COMPUTE_COMPARISON: ComparisonRow[] = [
   {
     capability: 'Hardware required',
-    cloud: 'Only your phone; runs inside a GitHub Actions machine on your own account',
+    cloud: 'Only your phone; runs on GitHub Actions cloud servers or your own GitHub Codespace',
     local: 'Your Windows, macOS, or Linux computer running Pocket IDE Connector',
   },
   {
-    capability: 'Antigravity sign-in',
-    cloud: 'One-tap Google sign-in via official agy acp --login; deleted when session ends',
+    capability: 'Session persistence',
+    cloud: 'Codespaces keep your disk & login across pauses (10-min idle sleep) and wake on message',
     local: 'Uses your existing official agy CLI login locally; credentials never leave disk',
   },
   {
     capability: 'MCP & app integrations',
-    cloud: 'Forwards your phone’s encrypted MCP tokens (Notion, Supabase, Vercel, custom) to the runner',
-    local: 'Uses your phone’s connected MCPs plus any local MCP servers on your desktop',
+    cloud: 'Connects your coding agent inside Antigravity to Notion, Supabase, Vercel, and custom MCPs',
+    local: 'Uses your phone’s connected MCPs plus any local MCP tools on your workstation',
   },
   {
-    capability: 'Folder & file guard',
-    cloud: 'Clones and edits the selected GitHub repository cleanly',
-    local: 'guard.mjs restricts access strictly to folders you added (~/.gemini and ~/.ssh blocked)',
+    capability: 'Live previews & sharing',
+    cloud: 'Built-in HTML preview plus optional cloudflared share links from Codespaces',
+    local: 'Direct access to your local disk, Docker stack, and guard.mjs folder isolation',
   },
   {
     capability: 'Unsaved work protection',
-    cloud: 'Automatically pushes unsaved changes to a pocket/unsaved-… branch on timeout',
+    cloud: 'Actions sessions auto-push unsaved changes to pocket/unsaved-…; Codespaces save disk',
     local: 'All edits stay directly on your computer disk ready to commit or PR',
   },
 ];

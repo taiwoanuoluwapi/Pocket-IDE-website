@@ -42,16 +42,18 @@ export function App() {
               </a>
 
               <h1 className="mt-5 text-3xl leading-[1.08] font-extrabold tracking-[-0.03em] text-[#e6e7eb] sm:text-5xl lg:text-[3.5rem]">
-                Your full AI companion for building without a laptop
+                Do more with your phone. Build and ship from anywhere.
               </h1>
 
               <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[#9ba0a9] sm:text-lg">
-                Pocket IDE pairs your phone with{' '}
+                Don&apos;t have a laptop, or want to move freely without carrying your workstation
+                around? Pocket IDE brings your workstation to you—anytime, anywhere—bringing the
+                power of{' '}
                 <span translate="no" className="font-semibold text-[#e6e7eb]">
                   Antigravity
                 </span>{' '}
-                and your favorite tools—Notion, Gmail, Vercel, Supabase, and custom MCPs. Run in the
-                cloud when you have no laptop, or connect to your desktop workstation anytime.
+                to your mobile space with cloud servers, GitHub Codespaces, and your favourite MCP
+                tools.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -74,15 +76,15 @@ export function App() {
 
               <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-[#33363d] pt-6 tabular-nums sm:grid-cols-3">
                 <div className="min-w-0">
-                  <dt className="text-xs text-[#9ba0a9]">Cloud Mode</dt>
-                  <dd className="mt-1 text-base font-bold text-[#a8c7fa]">GitHub Actions</dd>
+                  <dt className="text-xs text-[#9ba0a9]">Cloud &amp; Codespaces</dt>
+                  <dd className="mt-1 text-base font-bold text-[#a8c7fa]">Run anywhere</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-xs text-[#9ba0a9]">Ecosystem</dt>
-                  <dd className="mt-1 text-base font-bold text-[#6dd58c]">OAuth &amp; Custom MCP</dd>
+                  <dt className="text-xs text-[#9ba0a9]">Antigravity + MCPs</dt>
+                  <dd className="mt-1 text-base font-bold text-[#6dd58c]">Full connectivity</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-xs text-[#9ba0a9]">Connector</dt>
+                  <dt className="text-xs text-[#9ba0a9]">Desktop Link</dt>
                   <dd translate="no" className="mt-1 text-base font-bold text-[#e6e7eb]">
                     v0.2.9 (ACP)
                   </dd>
@@ -109,12 +111,12 @@ export function App() {
             <div className="flex flex-col justify-between gap-8 rounded-2xl border border-[#a8c7fa]/30 bg-[#1f3155] p-6 sm:p-12 lg:flex-row lg:items-center">
               <div className="min-w-0 max-w-xl">
                 <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-                  Ready to carry your AI engineering companion everywhere?
+                  Never pause a working session. Keep building on the go.
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#e6e7eb]/85 sm:text-base">
-                  Download the latest release APK for your phone, connect your favorite MCPs, and
-                  pair the desktop Antigravity Connector whenever you want your workstation at
-                  hand.
+                  Build and ship products from anywhere in the world using just your phone—bringing
+                  the power of Antigravity, cloud servers, GitHub Codespaces, and your favourite MCP
+                  tools into your mobile space.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">

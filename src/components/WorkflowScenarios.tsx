@@ -14,11 +14,11 @@ export function WorkflowScenarios() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-            Built for days when you do not have a laptop
+            Never pause a working session—build on the go
           </h2>
           <p className="mt-3 text-base text-[#9ba0a9]">
-            Select a scenario to see how Pocket IDE drives real builds and cross-app workflows from
-            your phone.
+            Whether you don&apos;t have a laptop or simply left your workstation at home, Pocket IDE
+            keeps your productivity moving from your phone.
           </p>
         </div>
 

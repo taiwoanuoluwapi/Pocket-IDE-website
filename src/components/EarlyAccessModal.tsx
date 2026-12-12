@@ -119,21 +119,21 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
 
         {mode === 'cloud' ? (
           <div className="mt-4 space-y-2.5 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs leading-relaxed text-[#9ba0a9]">
-            <p className="font-semibold text-[#e6e7eb]">No computer required</p>
+            <p className="font-semibold text-[#e6e7eb]">Cloud servers &amp; GitHub Codespaces</p>
             <ol className="list-decimal space-y-1.5 pl-4">
               <li>
                 Install <code translate="no" className="text-[#a8c7fa]">pocket-ide.apk</code> and
                 sign in with GitHub.
               </li>
               <li>
-                Pick any repository in <strong className="text-[#e6e7eb]">New Chat</strong> and
-                connect Notion, Supabase, or custom MCPs under{' '}
-                <strong className="text-[#e6e7eb]">Integrations</strong>.
+                Pick any repository in <strong className="text-[#e6e7eb]">New Chat</strong>, choose
+                a cloud runner or persistent <strong className="text-[#e6e7eb]">Codespace</strong>,
+                and connect Notion, Supabase, Vercel, or custom MCPs.
               </li>
               <li>
-                Approve adding the GitHub Actions workflow once and tap{' '}
-                <strong className="text-[#e6e7eb]">Sign in with Google</strong> for{' '}
-                <code translate="no" className="text-[#a8c7fa]">agy acp --login</code>.
+                Sign in once with <strong className="text-[#e6e7eb]">Sign in with Google</strong>{' '}
+                for <code translate="no" className="text-[#a8c7fa]">agy acp --login</code> and build
+                from anywhere.
               </li>
             </ol>
           </div>

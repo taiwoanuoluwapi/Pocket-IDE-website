@@ -79,15 +79,15 @@ export function CompanionIntegrations() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#a8c7fa]/30 bg-[#1f3155] px-3.5 py-1 text-xs font-semibold text-[#a8c7fa]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Full AI companion &amp; MCP ecosystem
+              Antigravity in your mobile space
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-              Connect your favorite apps, tools, and MCP servers
+              Enjoy the best of connectivity with your favourite tools and MCPs
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-              Pocket IDE turns your phone into an all-around AI companion. Link Notion docs, Gmail
-              &amp; Drive briefs, Supabase databases, Vercel deployments, or any custom MCP client
-              and server to build and collaborate faster.
+              Make the best of connectivity and productivity from your phone. Connect your coding
+              agent inside Antigravity to Notion, Gmail, Vercel, Supabase, and MCP clients or
+              servers so you can build and collaborate from anywhere.
             </p>
           </div>
 
