@@ -6,16 +6,16 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-20 sm:py-28">
+    <section
+      id="faq"
+      className="scroll-mt-20 border-t border-slate-200 bg-white py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <p className="font-mono text-xs font-medium tracking-widest text-[#FF4D1C] uppercase">
-          05 // Specifications &amp; FAQ
-        </p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#F4F3EE] sm:text-4xl">
-          Common questions. Straight answers.
+        <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Common questions
         </h2>
 
-        <div className="mt-10 divide-y divide-zinc-800/90 border-y border-zinc-800/90">
+        <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
           {FAQ_ROWS.map((row, idx) => {
             const isOpen = openIdx === idx;
             return (
@@ -24,24 +24,19 @@ export function FaqSection() {
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#0B5FFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
                 >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs text-zinc-500">
-                      0{idx + 1}
-                    </span>
-                    <span className="text-base font-bold text-white sm:text-lg">{row.q}</span>
-                  </div>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-zinc-800 bg-[#121318] text-zinc-300">
+                  <span className="text-base font-semibold text-slate-900 sm:text-lg">{row.q}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-[#F7F8FA] text-slate-700">
                     {isOpen ? (
-                      <Minus className="h-3.5 w-3.5 text-[#FF4D1C]" />
+                      <Minus className="h-3.5 w-3.5 text-[#0B5FFF]" aria-hidden="true" />
                     ) : (
-                      <Plus className="h-3.5 w-3.5" />
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
                   </span>
                 </button>
                 {isOpen && (
-                  <p className="pb-6 pl-8 text-sm leading-relaxed text-zinc-400 sm:text-base">
+                  <p className="max-w-[70ch] pb-6 text-sm leading-relaxed text-slate-600 sm:text-base">
                     {row.a}
                   </p>
                 )}

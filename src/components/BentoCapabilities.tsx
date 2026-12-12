@@ -5,172 +5,173 @@ export function BentoCapabilities() {
   const [pushed, setPushed] = useState(false);
 
   return (
-    <section id="antigravity" className="relative border-t border-zinc-800/80 py-20 sm:py-28">
+    <section
+      id="antigravity"
+      className="scroll-mt-20 border-t border-slate-200 bg-[#F7F8FA] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-medium tracking-widest text-[#FF4D1C] uppercase">
-            02 // Antigravity On Mobile
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#F4F3EE] sm:text-4xl">
-            Not a shrunken desktop editor.{' '}
-            <span className="font-serif-editorial text-4xl font-normal italic text-zinc-300 sm:text-5xl">
-              Engineered for glass.
-            </span>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Do more with Antigravity on your phone
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Every workflow is built around how you actually work on a phone: voice/text prompts,
-            camera attachments, background agent orchestration, and crisp one-tap shipping.
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
+            Instead of squeezing desktop windows onto a small screen, Pocket IDE formats every
+            step—from photo attachments to final commits—around mobile reading and tapping.
           </p>
         </div>
 
-        {/* Asymmetric Bento Grid */}
-        <div className="mt-12 grid gap-4 lg:grid-cols-12">
-          {/* Card 1 (Wide 7 cols): Photo-to-Code Pipeline */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#0F1014] p-6 lg:col-span-7">
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          {/* Card 1: Photo-to-repo pipeline */}
+          <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-zinc-400">ASSET PIPELINE</span>
-                <Camera className="h-4 w-4 text-[#FF4D1C]" />
+                <span className="text-xs font-semibold text-[#0B5FFF]">Photo to codebase</span>
+                <Camera className="h-4 w-4 text-slate-500" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-xl font-bold text-white">
-                Snap a wireframe. Ship a real site.
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                Attach a sketch from your phone and wire it straight into your app
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Attach photos or screenshots straight from your camera roll. Pocket IDE copies them
-                into <code className="text-zinc-200">public/</code> with clean paths so Antigravity
-                wires them directly into your build.
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-600">
+                Snap a wireframe or pick screenshots from your camera roll. Pocket IDE places clean
+                copies into <code translate="no">public/</code> so Antigravity references real files
+                in your build.
               </p>
             </div>
 
-            {/* Visual Mini Pipeline */}
-            <div className="mt-6 grid grid-cols-3 items-center gap-2 rounded-xl border border-zinc-800 bg-[#09090B] p-4 font-mono text-[11px]">
-              <div className="rounded-lg border border-zinc-800 bg-[#14151B] p-3">
-                <p className="text-[10px] text-zinc-500">1. CAMERA</p>
-                <p className="mt-1 truncate font-semibold text-white">IMG_4012.jpg</p>
+            <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-xl border border-slate-200 bg-[#F7F8FA] p-4 font-mono text-xs sm:grid-cols-3 sm:items-center">
+              <div className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="text-[11px] text-slate-500">Camera roll</p>
+                <p translate="no" className="mt-1 truncate font-semibold text-slate-900">
+                  IMG_4012.jpg
+                </p>
               </div>
-              <div className="text-center text-zinc-500">
-                <span className="block text-[10px] text-[#FF4D1C]">auto-copy</span>
-                <span>─────→</span>
+              <div className="text-center font-sans text-xs font-medium text-slate-500">
+                Copied to project assets
               </div>
-              <div className="rounded-lg border border-[#10D98D]/30 bg-[#10D98D]/10 p-3">
-                <p className="text-[10px] text-[#10D98D]">2. REPO ASSET</p>
-                <p className="mt-1 truncate font-semibold text-white">public/hero.jpg</p>
+              <div className="rounded-lg border border-[#0D9488]/30 bg-[#0D9488]/10 p-3">
+                <p className="text-[11px] text-[#0F766E]">Ready in build</p>
+                <p translate="no" className="mt-1 truncate font-semibold text-slate-900">
+                  public/hero.jpg
+                </p>
               </div>
             </div>
-          </div>
+          </article>
 
-          {/* Card 2 (5 cols): Parallel Antigravity Subagents */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#0F1014] p-6 lg:col-span-5">
+          {/* Card 2: Antigravity parallel tasks */}
+          <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-zinc-400">AGENT SWARM</span>
-                <Cpu className="h-4 w-4 text-[#10D98D]" />
+                <span className="text-xs font-semibold text-[#0D9488]">Multi-step builds</span>
+                <Cpu className="h-4 w-4 text-slate-500" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-xl font-bold text-white">
-                Do more with Antigravity agents
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                Delegate full features from one message
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Delegate multi-file refactors, API scaffolding, and test runs from a single pocket
-                prompt.
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Antigravity plans file edits, runs compilers, and verifies tests before reporting
+                back.
               </p>
             </div>
 
-            <div className="mt-6 space-y-2 rounded-xl border border-zinc-800 bg-[#09090B] p-3.5 font-mono text-[11px]">
+            <div className="mt-6 space-y-2.5 rounded-xl border border-slate-200 bg-[#0B1120] p-4 font-mono text-[11px] text-slate-200 tabular-nums">
               {[
-                { name: 'ui-architect', state: 'Done • 6 files', pct: 'w-full' },
-                { name: 'type-verifier', state: '0 errors', pct: 'w-full' },
-                { name: 'deploy-runner', state: 'Live 200 OK', pct: 'w-5/6' },
-              ].map((agent) => (
-                <div key={agent.name} className="space-y-1">
-                  <div className="flex justify-between text-[10px]">
-                    <span className="text-zinc-300">{agent.name}</span>
-                    <span className="text-[#10D98D]">{agent.state}</span>
+                { name: 'ui-components', state: '6 files updated', width: 'w-full' },
+                { name: 'type-check', state: '0 errors', width: 'w-full' },
+                { name: 'prod-bundle', state: 'Built in 2.4s', width: 'w-5/6' },
+              ].map((row) => (
+                <div key={row.name} className="space-y-1">
+                  <div className="flex justify-between">
+                    <span translate="no">{row.name}</span>
+                    <span className="text-[#34D399]">{row.state}</span>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-zinc-800">
-                    <div className={`h-full rounded-full bg-[#10D98D] ${agent.pct}`} />
+                  <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
+                    <div className={`h-full rounded-full bg-[#34D399] ${row.width}`} />
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </article>
 
-          {/* Card 3 (5 cols): Background Execution & Push Alerts */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#0F1014] p-6 lg:col-span-5">
+          {/* Card 3: Background runs */}
+          <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-zinc-400">BACKGROUND RUNS</span>
-                <Bell className="h-4 w-4 text-[#FF4D1C]" />
+                <span className="text-xs font-semibold text-[#0B5FFF]">Background execution</span>
+                <Bell className="h-4 w-4 text-slate-500" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-xl font-bold text-white">Lock your screen mid-build</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Heavy builds stay alive on your local computer or cloud server. Put your phone in
-                your pocket and get pinged when tests pass.
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                Put your phone away while builds finish
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Tasks keep running on your local computer or cloud server even when your screen
+                locks.
               </p>
             </div>
 
-            <div className="mt-6 rounded-xl border border-zinc-700/70 bg-[#15171E] p-3.5">
-              <div className="flex items-center justify-between font-mono text-[10px] text-zinc-400">
-                <span className="flex items-center gap-1.5 text-white">
-                  <span className="h-2 w-2 rounded-full bg-[#10D98D]" />
+            <div className="mt-6 rounded-xl border border-slate-200 bg-[#F7F8FA] p-4">
+              <div className="flex items-center justify-between text-xs text-slate-500">
+                <span translate="no" className="flex items-center gap-1.5 font-semibold text-slate-900">
+                  <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
                   Pocket IDE
                 </span>
                 <span>2m ago</span>
               </div>
-              <p className="mt-1.5 text-xs font-semibold text-white">
-                Build #48 passed (42/42 tests)
+              <p className="mt-1.5 text-sm font-semibold text-slate-900">
+                Build #48 passed (42 of 42 tests)
               </p>
-              <p className="mt-0.5 font-mono text-[11px] text-zinc-400">
+              <p translate="no" className="mt-0.5 font-mono text-xs text-slate-600">
                 Preview live at pocket-app.vercel.app
               </p>
             </div>
-          </div>
+          </article>
 
-          {/* Card 4 (Wide 7 cols): Portrait Diffs & One-Tap Ship */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-[#0F1014] p-6 lg:col-span-7">
+          {/* Card 4: Mobile diff + deploy */}
+          <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-zinc-400">SHIP WORKFLOW</span>
-                <GitCommitHorizontal className="h-4 w-4 text-[#10D98D]" />
+                <span className="text-xs font-semibold text-[#0D9488]">One-tap shipping</span>
+                <GitCommitHorizontal className="h-4 w-4 text-slate-500" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-xl font-bold text-white">
-                Clean portrait diffs. Zero-keyboard shipping.
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                Review changes cleanly and deploy without touching a keyboard
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                No horizontal scrolling through cramped code files. Inspect concise change summaries
-                and deploy straight to GitHub or Vercel in one tap.
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-600">
+                Inspect concise change summaries formatted for portrait screens, push commits to
+                GitHub, and verify live production URLs straight from mobile Safari or Chrome.
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-zinc-800 bg-[#09090B] p-4 sm:flex-row sm:items-center">
-              <div className="font-mono text-xs">
-                <p className="text-zinc-300">
-                  <span className="text-[#10D98D]">+142</span>{' '}
-                  <span className="text-[#FF4D1C]">-18</span> across 4 files
+            <div className="mt-6 flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-[#F7F8FA] p-4 sm:flex-row sm:items-center">
+              <div className="font-mono text-xs tabular-nums">
+                <p className="font-semibold text-slate-900">
+                  <span className="text-[#0D9488]">+142</span>{' '}
+                  <span className="text-rose-600">-18</span> across 4 files
                 </p>
-                <p className="mt-0.5 text-[11px] text-zinc-500">
-                  branch: main • tsc + vite build verified
+                <p translate="no" className="mt-0.5 text-[11px] text-slate-500">
+                  main branch, build verified
                 </p>
               </div>
               <button
                 type="button"
+                aria-live="polite"
                 onClick={() => setPushed((v) => !v)}
-                className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-mono text-xs font-bold transition ${
+                className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] ${
                   pushed
-                    ? 'border border-[#10D98D]/40 bg-[#10D98D]/15 text-[#10D98D]'
-                    : 'bg-[#F4F3EE] text-[#09090B] hover:bg-white'
+                    ? 'border border-[#0D9488]/30 bg-[#0D9488]/10 text-[#0F766E]'
+                    : 'bg-[#0B5FFF] text-white hover:bg-[#094ED6]'
                 }`}
               >
                 {pushed ? (
                   <>
-                    <Check className="h-3.5 w-3.5" />
-                    Shipped to Production
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    Published to production
                   </>
                 ) : (
-                  'Tap to Push & Deploy →'
+                  'Publish changes'
                 )}
               </button>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

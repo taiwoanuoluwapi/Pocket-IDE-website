@@ -49,67 +49,83 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-slate-950/50 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pocket-modal-heading"
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-zinc-700 bg-[#0E0F13] p-6 shadow-2xl">
+      <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-[#14151B] text-zinc-400 hover:text-white"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <p className="font-mono text-[11px] font-semibold tracking-wider text-[#FF4D1C] uppercase">
-          Pocket IDE Access
-        </p>
-        <h3 id="pocket-modal-heading" className="mt-2 text-2xl font-extrabold text-white">
-          Launch from your phone
+        <h3 id="pocket-modal-heading" className="text-2xl font-bold text-slate-900">
+          Start from your phone
         </h3>
-        <p className="mt-1.5 text-sm text-zinc-400">
-          Select your preferred compute target to reserve instant onboarding.
+        <p className="mt-1.5 text-sm text-slate-600">
+          Choose how you want to run your first workspace and reserve your onboarding link.
         </p>
 
-        <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-xl border border-zinc-800 bg-[#09090B] p-1">
+        <div
+          role="tablist"
+          aria-label="Select compute engine"
+          className="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={mode === 'cloud'}
             onClick={() => setMode('cloud')}
-            className={`flex items-center justify-center gap-2 rounded-lg py-2 font-mono text-xs font-semibold transition ${
-              mode === 'cloud' ? 'bg-[#FF4D1C] text-white' : 'text-zinc-400 hover:text-zinc-200'
+            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] ${
+              mode === 'cloud'
+                ? 'bg-[#0B5FFF] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Cloud className="h-3.5 w-3.5" />
-            Cloud Server
+            <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
+            Cloud server
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={mode === 'local'}
             onClick={() => setMode('local')}
-            className={`flex items-center justify-center gap-2 rounded-lg py-2 font-mono text-xs font-semibold transition ${
+            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
               mode === 'local'
-                ? 'bg-[#10D98D] text-[#09090B]'
-                : 'text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#0D9488] text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Laptop className="h-3.5 w-3.5" />
-            Local PC
+            <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
+            Local computer
           </button>
         </div>
 
         {mode === 'local' && (
-          <div className="mt-4 rounded-xl border border-zinc-800 bg-[#09090B] p-3.5">
-            <p className="font-mono text-[10px] text-zinc-400">PAIRING DAEMON COMMAND</p>
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-[#14151B] px-3 py-2 font-mono text-xs text-[#10D98D]">
-              <span className="truncate">{command}</span>
+          <div className="mt-4 rounded-xl border border-slate-200 bg-[#F7F8FA] p-3.5">
+            <p className="text-xs font-medium text-slate-700">
+              Run once on your computer to pair it with your phone:
+            </p>
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#0B1120] px-3 py-2 font-mono text-xs text-emerald-300">
+              <span translate="no" className="truncate">
+                {command}
+              </span>
               <button
                 type="button"
                 onClick={copyCommand}
-                className="inline-flex shrink-0 items-center gap-1 rounded bg-zinc-800 px-2 py-1 text-[10px] text-zinc-200 hover:bg-zinc-700"
+                aria-label={copied ? 'Command copied' : 'Copy pairing command'}
+                className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
               >
-                {copied ? <Check className="h-3 w-3 text-[#10D98D]" /> : <Copy className="h-3 w-3" />}
+                {copied ? (
+                  <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                )}
                 {copied ? 'Copied' : 'Copy'}
               </button>
             </div>
@@ -117,11 +133,17 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
         )}
 
         {submitted ? (
-          <div className="mt-5 rounded-xl border border-[#10D98D]/30 bg-[#10D98D]/10 p-5 text-center">
-            <p className="font-mono text-xs font-bold text-[#10D98D]">INVITE QUEUED</p>
-            <p className="mt-1.5 text-sm text-white">
-              Reserved <span className="font-semibold">{mode === 'cloud' ? 'Cloud Server' : 'Local Computer Bridge'}</span>{' '}
-              onboarding for <span className="font-mono text-[#10D98D]">{email}</span>.
+          <div
+            aria-live="polite"
+            className="mt-5 rounded-xl border border-[#0D9488]/30 bg-[#0D9488]/10 p-5 text-center"
+          >
+            <p className="text-sm font-bold text-[#0F766E]">Invite reserved</p>
+            <p className="mt-1.5 text-sm text-slate-800">
+              Saved your{' '}
+              <span className="font-semibold">
+                {mode === 'cloud' ? 'Cloud Server' : 'Local Computer Bridge'}
+              </span>{' '}
+              invite for <span translate="no" className="font-mono font-medium">{email}</span>.
             </p>
             <button
               type="button"
@@ -130,7 +152,7 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
                 setEmail('');
                 onClose();
               }}
-              className="mt-4 w-full rounded-lg bg-[#F4F3EE] py-2.5 text-xs font-bold text-[#09090B]"
+              className="mt-4 w-full rounded-lg bg-[#0F172A] py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
             >
               Done
             </button>
@@ -138,24 +160,28 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-3">
             <div>
-              <label htmlFor="pocket-email" className="block font-mono text-[11px] text-zinc-400">
-                EMAIL ADDRESS
+              <label htmlFor="pocket-email" className="block text-xs font-medium text-slate-700">
+                Email address
               </label>
               <input
                 id="pocket-email"
+                name="email"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
+                spellCheck={false}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="builder@domain.com"
-                className="mt-1.5 w-full rounded-lg border border-zinc-700 bg-[#09090B] px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none focus:border-[#FF4D1C]"
+                placeholder="you@example.com…"
+                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus-visible:border-[#0B5FFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]/25"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#FF4D1C] py-3 text-xs font-bold tracking-wide text-white uppercase transition hover:bg-[#ff6238]"
+              className="w-full rounded-lg bg-[#0B5FFF] py-3 text-xs font-semibold text-white transition-colors hover:bg-[#094ED6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] focus-visible:ring-offset-2"
             >
-              {mode === 'cloud' ? 'Reserve Cloud Sandbox' : 'Get Mobile Pairing Link'}
+              {mode === 'cloud' ? 'Reserve cloud workspace' : 'Send pairing instructions'}
             </button>
           </form>
         )}

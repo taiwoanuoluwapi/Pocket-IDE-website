@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Laptop, Cloud } from 'lucide-react';
+import { Cloud, Laptop } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { PhoneShowcase } from './components/PhoneShowcase';
 import { ArchitectureFlow } from './components/ArchitectureFlow';
@@ -21,75 +21,66 @@ export function App() {
   };
 
   return (
-    <div className="architectural-grid relative min-h-screen overflow-x-hidden bg-[#09090B] text-[#F4F3EE]">
+    <div className="studio-grid relative min-h-screen overflow-x-hidden bg-[#F7F8FA] text-[#0F172A]">
       <Navbar onOpenModal={openModal} />
 
-      <main>
-        {/* HERO SECTION */}
+      <main id="main-content">
+        {/* Hero */}
         <section className="relative pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
-            {/* Editorial Copy Column */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2.5 border-l-2 border-[#FF4D1C] pl-3 font-mono text-xs text-zinc-300">
-                <span>PHONE-FIRST ENGINEERING</span>
-                <span className="text-zinc-600">/</span>
-                <span className="text-[#10D98D]">ANTIGRAVITY READY</span>
-              </div>
+              <p className="text-sm font-semibold text-[#0B5FFF]">
+                Built for phone-only builders and life away from a desk
+              </p>
 
-              <h1 className="mt-6 text-4xl leading-[1.03] font-extrabold tracking-[-0.03em] text-[#F4F3EE] sm:text-6xl">
-                Full-power builds,{' '}
-                <span className="font-serif-editorial text-5xl font-normal italic text-zinc-300 sm:text-[4.25rem]">
-                  without a laptop.
-                </span>
+              <h1 className="mt-4 text-4xl leading-[1.06] font-extrabold tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[3.5rem]">
+                Ship real software builds without a laptop
               </h1>
 
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-lg">
-                Pocket IDE puts <span className="font-semibold text-white">Antigravity</span> in
-                your hand. Connect securely to your{' '}
-                <span className="font-semibold text-white">local computer</span> when you&apos;re
-                away from your desk, or launch a{' '}
-                <span className="font-semibold text-white">cloud-based server</span> in seconds to
-                start and ship brand-new projects from your phone.
+              <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-slate-600 sm:text-lg">
+                Pocket IDE brings <span translate="no" className="font-semibold text-slate-900">Antigravity</span>{' '}
+                to your phone with real build servers behind it. Connect securely to your local
+                computer when you are away, or launch a cloud server in seconds to start new
+                projects from anywhere.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => openModal('cloud')}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF4D1C] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#ff6238] active:scale-[0.99]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B5FFF] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#094ED6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F8FA]"
                 >
-                  <Cloud className="h-4 w-4" />
-                  Launch Cloud Server
-                  <ArrowUpRight className="h-4 w-4" />
+                  <Cloud className="h-4 w-4" aria-hidden="true" />
+                  Start cloud build
                 </button>
                 <button
                   type="button"
                   onClick={() => openModal('local')}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-[#121318] px-6 py-3.5 text-sm font-semibold text-[#F4F3EE] transition hover:border-zinc-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-xs transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
                 >
-                  <Laptop className="h-4 w-4 text-[#10D98D]" />
-                  Connect Local Computer
+                  <Laptop className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+                  Pair local computer
                 </button>
               </div>
 
-              {/* Crisp Telemetry Spec Strip */}
-              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-zinc-800/90 pt-6 font-mono">
+              <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 tabular-nums">
                 <div>
-                  <p className="text-[10px] text-zinc-500 uppercase">Cloud Boot</p>
-                  <p className="mt-1 text-base font-bold text-white">~3.8 sec</p>
+                  <dt className="text-xs text-slate-500">Cloud startup</dt>
+                  <dd className="mt-1 text-base font-bold text-slate-900">4 seconds</dd>
                 </div>
                 <div>
-                  <p className="text-[10px] text-zinc-500 uppercase">Local Tunnel</p>
-                  <p className="mt-1 text-base font-bold text-[#10D98D]">E2E WireGuard</p>
+                  <dt className="text-xs text-slate-500">Local access</dt>
+                  <dd className="mt-1 text-base font-bold text-[#0D9488]">Encrypted tunnel</dd>
                 </div>
                 <div>
-                  <p className="text-[10px] text-zinc-500 uppercase">Agent Engine</p>
-                  <p className="mt-1 text-base font-bold text-white">Antigravity</p>
+                  <dt className="text-xs text-slate-500">Build agent</dt>
+                  <dd translate="no" className="mt-1 text-base font-bold text-slate-900">
+                    Antigravity
+                  </dd>
                 </div>
-              </div>
+              </dl>
             </div>
 
-            {/* Interactive Hardware Device Column */}
             <div className="lg:col-span-6">
               <PhoneShowcase />
             </div>
@@ -102,37 +93,33 @@ export function App() {
         <WorkflowScenarios />
         <FaqSection />
 
-        {/* FINAL CTA BAND */}
-        <section className="border-t border-zinc-800/80 py-20 sm:py-28">
+        {/* Closing Call to Action */}
+        <section className="border-t border-slate-200 bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-zinc-800 bg-[#0E0F13] p-8 sm:p-12 lg:flex-row lg:items-center">
+            <div className="flex flex-col justify-between gap-8 rounded-2xl border border-slate-200 bg-[#0B1120] p-8 text-white sm:p-12 lg:flex-row lg:items-center">
               <div className="max-w-xl">
-                <p className="font-mono text-xs font-semibold tracking-widest text-[#FF4D1C] uppercase">
-                  Ready When You Are
-                </p>
-                <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  Leave the laptop behind. Keep shipping your best builds.
+                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  Leave the laptop bag behind and keep shipping
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-                  Run Antigravity against your local workstation or an instant cloud server—built
-                  specifically for life away from a desk.
+                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Run Antigravity on your local computer or on an instant cloud server right from
+                  your phone.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
                 <button
                   type="button"
                   onClick={() => openModal('cloud')}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF4D1C] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#ff6238]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B5FFF] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
                 >
-                  Start Cloud Project
-                  <ArrowUpRight className="h-4 w-4" />
+                  Start cloud build
                 </button>
                 <button
                   type="button"
                   onClick={() => openModal('local')}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-[#14151B] px-6 py-3.5 text-sm font-semibold text-white transition hover:border-zinc-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
                 >
-                  Pair Local Computer
+                  Pair local computer
                 </button>
               </div>
             </div>
