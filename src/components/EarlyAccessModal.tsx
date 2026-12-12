@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { X, Cloud, Laptop, Check, Copy } from 'lucide-react';
-import type { ComputeTarget } from '../data/landingData';
+import { useEffect, useState } from 'react';
+import { X, Cloud, Laptop, Check, Copy, Download, ExternalLink } from 'lucide-react';
+import { CONNECTOR_STEPS, REPO_LINKS, type ComputeTarget } from '../data/landingData';
 
 interface EarlyAccessModalProps {
   open: boolean;
@@ -10,8 +10,6 @@ interface EarlyAccessModalProps {
 
 export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModalProps) {
   const [mode, setMode] = useState<ComputeTarget>(defaultMode);
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -29,17 +27,11 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
 
   if (!open) return null;
 
-  const command = 'npx pocket-ide pair --antigravity';
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubmitted(true);
-  };
+  const fullConnectorCmd = CONNECTOR_STEPS.map((s) => s.command).join(' && ');
 
   const copyCommand = async () => {
     try {
-      await navigator.clipboard.writeText(command);
+      await navigator.clipboard.writeText(fullConnectorCmd);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -49,141 +41,135 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-slate-950/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-black/75 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pocket-modal-heading"
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
+      <div className="relative w-full max-w-lg rounded-2xl border border-[#33363d] bg-[#1b1c21] p-6 text-[#e6e7eb] shadow-2xl">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
+          className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-lg border border-[#33363d] bg-[#26282e] text-[#9ba0a9] transition-colors hover:text-[#e6e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <h3 id="pocket-modal-heading" className="text-2xl font-bold text-slate-900">
-          Start from your phone
+        <h3 id="pocket-modal-heading" className="text-2xl font-bold text-[#e6e7eb]">
+          Get Pocket IDE &amp; Connector
         </h3>
-        <p className="mt-1.5 text-sm text-slate-600">
-          Choose how you want to run your first workspace and reserve your onboarding link.
+        <p className="mt-1.5 text-sm text-[#9ba0a9]">
+          Install the Android release on your phone, then pick Cloud Mode or Desktop Connector.
         </p>
+
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a
+            href={REPO_LINKS.latestApk}
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#a8c7fa] px-4 py-2.5 text-xs font-bold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download APK (latest)
+          </a>
+          <a
+            href={REPO_LINKS.allReleases}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#33363d] bg-[#26282e] px-3.5 py-2.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+          >
+            Releases
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
 
         <div
           role="tablist"
-          aria-label="Select compute engine"
-          className="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1"
+          aria-label="Select setup guide"
+          className="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-[#33363d] bg-[#121317] p-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'cloud'}
             onClick={() => setMode('cloud')}
-            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] ${
+            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] ${
               mode === 'cloud'
-                ? 'bg-[#0B5FFF] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#a8c7fa] text-[#062e6f]'
+                : 'text-[#9ba0a9] hover:text-[#e6e7eb]'
             }`}
           >
             <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-            Cloud server
+            Cloud Mode
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'local'}
             onClick={() => setMode('local')}
-            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+            className={`flex items-center justify-center gap-2 rounded-lg py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c] ${
               mode === 'local'
-                ? 'bg-[#0D9488] text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-[#6dd58c] text-[#173823]'
+                : 'text-[#9ba0a9] hover:text-[#e6e7eb]'
             }`}
           >
             <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
-            Local computer
+            Desktop Connector
           </button>
         </div>
 
-        {mode === 'local' && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-[#F7F8FA] p-3.5">
-            <p className="text-xs font-medium text-slate-700">
-              Run once on your computer to pair it with your phone:
-            </p>
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#0B1120] px-3 py-2 font-mono text-xs text-emerald-300">
-              <span translate="no" className="truncate">
-                {command}
-              </span>
+        {mode === 'cloud' ? (
+          <div className="mt-4 space-y-2.5 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs leading-relaxed text-[#9ba0a9]">
+            <p className="font-semibold text-[#e6e7eb]">No computer required</p>
+            <ol className="list-decimal space-y-1.5 pl-4">
+              <li>Install <code translate="no" className="text-[#a8c7fa]">pocket-ide.apk</code> and sign in with GitHub.</li>
+              <li>Pick any repository in <strong className="text-[#e6e7eb]">New Chat</strong>.</li>
+              <li>Approve adding the GitHub Actions workflow once and tap <strong className="text-[#e6e7eb]">Sign in with Google</strong> for <code translate="no" className="text-[#a8c7fa]">agy acp --login</code>.</li>
+            </ol>
+          </div>
+        ) : (
+          <div className="mt-4 space-y-3 rounded-xl border border-[#33363d] bg-[#121317] p-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#e6e7eb]">
+                Desktop Antigravity Connector (Node 22+)
+              </p>
+              <a
+                href={REPO_LINKS.connectorArchive}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#a8c7fa] hover:underline"
+              >
+                <Download className="h-3 w-3" aria-hidden="true" />
+                Download .zip
+              </a>
+            </div>
+            <div className="rounded-lg border border-[#33363d] bg-[#0c0d10] p-3 font-mono text-[11px] text-[#c9d1d9]">
+              <pre translate="no" className="thin-scroll overflow-x-auto leading-relaxed">
+                <code>{CONNECTOR_STEPS.map((s) => s.command).join('\n')}</code>
+              </pre>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <a
+                href={REPO_LINKS.connectorDir}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-[#9ba0a9] hover:text-[#e6e7eb]"
+              >
+                View connector/README.md
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
               <button
                 type="button"
                 onClick={copyCommand}
-                aria-label={copied ? 'Command copied' : 'Copy pairing command'}
-                className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-100 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+                aria-live="polite"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#33363d] bg-[#26282e] px-3 py-1.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
               >
                 {copied ? (
-                  <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-[#6dd58c]" aria-hidden="true" />
                 ) : (
-                  <Copy className="h-3 w-3" aria-hidden="true" />
+                  <Copy className="h-3.5 w-3.5 text-[#a8c7fa]" aria-hidden="true" />
                 )}
-                {copied ? 'Copied' : 'Copy'}
+                {copied ? 'Copied setup commands' : 'Copy all commands'}
               </button>
             </div>
           </div>
-        )}
-
-        {submitted ? (
-          <div
-            aria-live="polite"
-            className="mt-5 rounded-xl border border-[#0D9488]/30 bg-[#0D9488]/10 p-5 text-center"
-          >
-            <p className="text-sm font-bold text-[#0F766E]">Invite reserved</p>
-            <p className="mt-1.5 text-sm text-slate-800">
-              Saved your{' '}
-              <span className="font-semibold">
-                {mode === 'cloud' ? 'Cloud Server' : 'Local Computer Bridge'}
-              </span>{' '}
-              invite for <span translate="no" className="font-mono font-medium">{email}</span>.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSubmitted(false);
-                setEmail('');
-                onClose();
-              }}
-              className="mt-4 w-full rounded-lg bg-[#0F172A] py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-3">
-            <div>
-              <label htmlFor="pocket-email" className="block text-xs font-medium text-slate-700">
-                Email address
-              </label>
-              <input
-                id="pocket-email"
-                name="email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                spellCheck={false}
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com…"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus-visible:border-[#0B5FFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]/25"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full rounded-lg bg-[#0B5FFF] py-3 text-xs font-semibold text-white transition-colors hover:bg-[#094ED6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] focus-visible:ring-offset-2"
-            >
-              {mode === 'cloud' ? 'Reserve cloud workspace' : 'Send pairing instructions'}
-            </button>
-          </form>
         )}
       </div>
     </div>

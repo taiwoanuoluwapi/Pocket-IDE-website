@@ -1,12 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0B5FFF" />
-  <rect x="15" y="14" width="34" height="36" rx="9" fill="#FFFFFF" />
+  <defs>
+    <linearGradient id="pocket-chevron" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B6EFD" />
+      <stop offset="55%" stop-color="#3B93FF" />
+      <stop offset="100%" stop-color="#A8C7FA" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#EAF3FF" />
+  <circle cx="32" cy="34" r="22" stroke="#90C2FF" stroke-width="1.2" />
+  <circle cx="32" cy="34" r="14" stroke="#90C2FF" stroke-width="1" stroke-dasharray="3 3" />
+  <line x1="8" y1="49" x2="56" y2="49" stroke="#7EB8FF" stroke-width="1.2" />
   <path
-    d="M24 26L30 31.5L24 37"
-    stroke="#0F172A"
-    stroke-width="3.2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M16.5 47.5L28 18.5C28.8 16.5 30.1 15.5 32 15.5C33.9 15.5 35.2 16.5 36 18.5L47.5 47.5C48.1 49 47 50.5 45.4 50.5C44.2 50.5 43.2 49.8 42.6 48.7L32 28.5L21.4 48.7C20.8 49.8 19.8 50.5 18.6 50.5C17 50.5 15.9 49 16.5 47.5Z"
+    fill="url(#pocket-chevron)"
   />
-  <path d="M33 37H41" stroke="#0B5FFF" stroke-width="3.2" stroke-linecap="round" />
+  <circle cx="32" cy="27" r="2.2" fill="#EAF3FF" stroke="#3B93FF" stroke-width="1" />
 </svg>

@@ -1,6 +1,36 @@
 export type ComputeTarget = 'cloud' | 'local';
 export type PhoneTab = 'agent' | 'diff' | 'preview';
 
+export const REPO_LINKS = {
+  repo: 'https://github.com/taiwoanuoluwapi/pocket-ide',
+  latestApk: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/latest/download/pocket-ide.apk',
+  build2Apk: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/download/build-2/pocket-ide.apk',
+  latestRelease: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/latest',
+  allReleases: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases',
+  connectorDir: 'https://github.com/taiwoanuoluwapi/pocket-ide/tree/main/connector',
+  connectorArchive: 'https://github.com/taiwoanuoluwapi/pocket-ide/archive/refs/heads/main.zip',
+  antigravityCliInstall: 'curl -fsSL https://antigravity.google/cli/install.sh | bash',
+};
+
+export const CONNECTOR_STEPS = [
+  {
+    title: 'Install official Antigravity CLI',
+    command: 'curl -fsSL https://antigravity.google/cli/install.sh | bash && agy',
+  },
+  {
+    title: 'Clone Pocket IDE & install Connector (v0.2.9)',
+    command: 'git clone https://github.com/taiwoanuoluwapi/pocket-ide && cd pocket-ide/connector && npm install',
+  },
+  {
+    title: 'Verify ACP handshake & share a project folder',
+    command: 'node bin/pocket-connector.mjs doctor && node bin/pocket-connector.mjs add-folder ~/projects/my-app',
+  },
+  {
+    title: 'Start Connector & scan QR code from your phone',
+    command: 'node bin/pocket-connector.mjs start',
+  },
+];
+
 export interface DemoTask {
   id: string;
   label: string;
@@ -21,18 +51,18 @@ export interface DemoTask {
 export const DEMO_TASKS: DemoTask[] = [
   {
     id: 'new-cloud-app',
-    label: 'New cloud project',
+    label: 'Cloud Antigravity',
     target: 'cloud',
-    hostLabel: 'cloud-pod-iad1',
-    hostSpec: '4 vCPU, 8 GB RAM',
+    hostLabel: 'github-actions-runner',
+    hostSpec: 'agy acp, no laptop needed',
     prompt:
-      'Build a booking storefront from the sketch I attached, connect SQLite and Stripe, and deploy a preview URL.',
+      'Build a booking storefront from the sketch I attached, run the production build, and commit to main.',
     attachment: 'sketch-booking-ui.jpg',
     steps: [
-      { title: 'Started cloud server', meta: '3.4s on Ubuntu 24.04' },
-      { title: 'Saved photo to public/sketch.jpg', meta: 'Referenced in hero' },
-      { title: 'Built 9 components and API routes', meta: 'vite build passed' },
-      { title: 'Published live preview', meta: 'HTTP 200 OK' },
+      { title: 'Started cloud session in GitHub Actions', meta: 'Authenticated via agy acp --login' },
+      { title: 'Copied photo to public/sketch.jpg', meta: 'Referenced in landing page' },
+      { title: 'Edited 6 project files & verified build', meta: 'npm run build passed' },
+      { title: 'Committed and pushed to main', meta: 'Unsaved work auto-backed up' },
     ],
     diffFile: 'src/routes/checkout.ts',
     diffLines: [
@@ -45,26 +75,26 @@ export const DEMO_TASKS: DemoTask[] = [
     ],
     previewTitle: 'Atelier Booking',
     previewUrl: 'atelier-book.vercel.app',
-    previewStatus: 'Cloud build ready in 3.4s',
+    previewStatus: 'Built in Cloud Mode',
     previewMetrics: [
       { label: 'Bundle', value: '68 kB' },
-      { label: 'Tests', value: '18 / 18' },
-      { label: 'State', value: 'Live' },
+      { label: 'Checks', value: 'Passed' },
+      { label: 'Branch', value: 'main' },
     ],
   },
   {
     id: 'local-hotfix',
-    label: 'Fix local repo',
+    label: 'Desktop Connector',
     target: 'local',
-    hostLabel: 'macbook-studio.local',
-    hostSpec: 'Encrypted tunnel, 16ms',
+    hostLabel: 'my-workstation',
+    hostSpec: 'pocket-connector v0.2.9, E2EE',
     prompt:
-      'Connect to my home computer, fix the failing auth refresh test in ~/dev/core-api, and open a pull request.',
+      'Fix the failing auth refresh test in ~/projects/core-api and prepare a pull request branch.',
     steps: [
-      { title: 'Connected to home workstation', meta: '16ms tunnel to ~/dev/core-api' },
-      { title: 'Found JWT expiry race condition', meta: 'auth.spec.ts line 84' },
-      { title: 'Added token rotation lock', meta: '42 of 42 tests passing' },
-      { title: 'Opened pull request #114', meta: 'Branch fix/jwt-lock' },
+      { title: 'Paired over NaCl encrypted relay', meta: 'wss://pocket-relay-vyl2.onrender.com' },
+      { title: 'Scoped to shared folder via guard.mjs', meta: 'Credentials stay isolated' },
+      { title: 'Patched token rotation lock via agy acp', meta: '42 of 42 tests passing' },
+      { title: 'Committed to fix/jwt-lock branch', meta: 'Ready to push in Source Control' },
     ],
     diffFile: 'src/auth/refreshToken.ts',
     diffLines: [
@@ -77,26 +107,26 @@ export const DEMO_TASKS: DemoTask[] = [
     ],
     previewTitle: 'core-api PR #114',
     previewUrl: 'localhost:8787',
-    previewStatus: 'Local test suite passed',
+    previewStatus: 'Desktop Connector active',
     previewMetrics: [
-      { label: 'Host', value: 'Home Mac' },
-      { label: 'Suite', value: '42 Pass' },
-      { label: 'Tunnel', value: 'Encrypted' },
+      { label: 'Crypto', value: 'NaCl' },
+      { label: 'Tests', value: '42 Pass' },
+      { label: 'Agent', value: 'agy acp' },
     ],
   },
   {
-    id: 'pocket-antigravity',
-    label: 'Antigravity refactor',
+    id: 'pocket-editor',
+    label: 'Source & Preview',
     target: 'cloud',
-    hostLabel: 'antigravity-runner',
-    hostSpec: 'Node 22, multi-agent',
+    hostLabel: 'pocket-ide-workspace',
+    hostSpec: 'CodeMirror 6 + HTML Preview',
     prompt:
-      'Audit our mobile checkout flow, extract reusable form fields, and verify mobile performance.',
+      'Review the modified Tailwind layout in Source Control, inspect mobile preview, and publish a pull request.',
     steps: [
-      { title: 'Mapped 14 checkout components', meta: 'Workspace scan' },
-      { title: 'Unified field labels and validation', meta: 'Removed 310 lines' },
-      { title: 'Verified TypeScript and production bundle', meta: '0 errors' },
-      { title: 'Published review build', meta: '99 mobile score' },
+      { title: 'Inspected diff in Source Control', meta: '4 modified files' },
+      { title: 'Checked HTML preview & console', meta: 'Phone & desktop viewports' },
+      { title: 'Edited copy in CodeMirror 6', meta: 'Syntax highlighted' },
+      { title: 'Created new branch & pull request', meta: 'Pushed to GitHub' },
     ],
     diffFile: 'src/components/FieldGroup.tsx',
     diffLines: [
@@ -109,11 +139,11 @@ export const DEMO_TASKS: DemoTask[] = [
     ],
     previewTitle: 'Checkout v2.4',
     previewUrl: 'checkout-v2.vercel.app',
-    previewStatus: 'Antigravity refactor verified',
+    previewStatus: 'Preview verified on phone',
     previewMetrics: [
-      { label: 'Lines', value: '-310' },
-      { label: 'Types', value: 'Strict' },
-      { label: 'Score', value: '99 / 100' },
+      { label: 'Files', value: '4' },
+      { label: 'Console', value: '0 Err' },
+      { label: 'PR', value: 'Opened' },
     ],
   },
 ];
@@ -127,28 +157,28 @@ export interface ComparisonRow {
 export const COMPUTE_COMPARISON: ComparisonRow[] = [
   {
     capability: 'Hardware required',
-    cloud: 'Only your phone; no computer needed',
-    local: 'Your Mac, Windows, or Linux computer at home or work',
+    cloud: 'Only your phone; runs inside a GitHub Actions machine on your own account',
+    local: 'Your Windows, macOS, or Linux computer running Pocket IDE Connector',
   },
   {
-    capability: 'Startup time',
-    cloud: 'Fresh isolated server ready in about 4 seconds',
-    local: 'Instant connection to your running workstation',
+    capability: 'Antigravity sign-in',
+    cloud: 'One-tap Google sign-in via official agy acp --login; deleted when session ends',
+    local: 'Uses your existing official agy CLI login locally; credentials never leave disk',
   },
   {
-    capability: 'Starting new projects away',
-    cloud: 'Create new GitHub repositories and stacks from scratch anytime',
-    local: 'Start new local folders or continue existing repositories',
+    capability: 'Folder & file guard',
+    cloud: 'Clones and edits the selected GitHub repository cleanly',
+    local: 'guard.mjs restricts access strictly to folders you added (~/.gemini and ~/.ssh blocked)',
   },
   {
-    capability: 'Files and secrets',
-    cloud: 'Clean sandbox with scoped project environment variables',
-    local: 'Direct access to your local disk, Docker containers, and .env files',
+    capability: 'Transport & privacy',
+    cloud: 'End-to-end encrypted relay (tweetnacl) over wss://pocket-relay-vyl2.onrender.com',
+    local: 'End-to-end encrypted relay; relay server sees only ciphertext',
   },
   {
-    capability: 'Antigravity support',
-    cloud: 'Full multi-file edits, builds, test suites, and Vercel deploys',
-    local: 'Full multi-file edits, local tests, and localhost port forwarding',
+    capability: 'Unsaved work protection',
+    cloud: 'Automatically pushes unsaved changes to a pocket/unsaved-… branch on timeout',
+    local: 'All edits stay directly on your computer disk ready to commit or PR',
   },
 ];
 
@@ -166,53 +196,53 @@ export const SCENARIO_STORIES: ScenarioStory[] = [
   {
     id: 'no-laptop-builder',
     situation: 'No laptop owned',
-    title: 'Ship real web and API projects with only a phone.',
+    title: 'Build and push real repositories with only your phone.',
     narrative:
-      'You do not need expensive hardware to write, compile, and deploy software. Pair your phone with a Pocket IDE cloud server so Antigravity can build repositories, run full test suites, and publish live URLs.',
-    engine: 'Cloud server',
+      'Pick any GitHub project in Pocket IDE and launch Cloud Mode. It boots an ephemeral runner inside your own GitHub account with the official Antigravity CLI, edits your code, and lets you commit or open pull requests from your phone.',
+    engine: 'Cloud Mode (GitHub Actions + agy acp)',
     prompt:
-      'Create a waitlist API with Postgres and a Vite frontend, run type checks, and push to a new GitHub repository.',
-    outcome: '14 files created, strict type checks passed, deployed in 3 minutes 40 seconds.',
+      'Build the landing page from my attached wireframe, run npm run build, and push to a new branch.',
+    outcome: '14 files edited, build verified, pull request ready from mobile Source Control.',
   },
   {
     id: 'desk-away',
-    situation: 'Away from your desk',
-    title: 'Reach into your local computer from anywhere.',
+    situation: 'Away from your desktop',
+    title: 'Drive Antigravity on your home computer from anywhere.',
     narrative:
-      'A teammate reports a broken test while you are out without your laptop. Open Pocket IDE, select your paired workstation, and let Antigravity inspect local files, run Docker tests, and open a pull request.',
-    engine: 'Local computer',
+      'Leave Pocket IDE Connector running next to the official agy CLI on your Windows, Mac, or Linux machine. From your phone, send tasks, approve file edits, and keep full control over which folders are shared.',
+    engine: 'Connector Mode (pocket-connector v0.2.9)',
     prompt:
-      'Inspect the failing checkout test on my workstation, fix the race condition, and open a pull request.',
-    outcome: '16ms encrypted tunnel, 42 of 42 tests passing, pull request #114 opened.',
+      'Run the test suite in my shared API folder, fix the webhook bug, and prepare a commit.',
+    outcome: 'NaCl encrypted relay, strict folder guard active, 42 of 42 tests green.',
   },
   {
     id: 'on-the-move',
-    situation: 'Starting fresh on the road',
-    title: 'Turn a phone sketch into a deployed site in minutes.',
+    situation: 'Attachments & multi-file builds',
+    title: 'Send photos, PDFs, Office docs, or zip archives straight into your project.',
     narrative:
-      'When an idea hits away from home, snap a photo of a wireframe, boot a cloud server in seconds, and let Antigravity turn your attachment into a live, shareable project.',
-    engine: 'Cloud server with photo input',
+      'Attach multiple files at once—images, PDFs, audio, video, Word/Excel/PowerPoint files, or zips—plus browse files with CodeMirror 6 and preview HTML sites with phone and desktop views.',
+    engine: 'Pocket IDE Phone App (Android & iOS)',
     prompt:
-      'Turn this attached layout photo into a responsive landing page and deploy a preview URL.',
-    outcome: 'Photo copied to public/, production bundle built, live HTTP 200 preview.',
+      'Use these attached screenshots and spec PDF to update the onboarding screen and preview it.',
+    outcome: 'Assets saved into project, preview tested with mobile console.',
   },
 ];
 
 export const FAQ_ROWS = [
   {
-    q: 'Can I get real, production-grade builds without owning a laptop?',
-    a: 'Yes. In Cloud Server mode, your phone acts as the control surface while package installation, compilation, test runners, and Antigravity agents execute on dedicated Linux servers.',
+    q: 'How does Cloud Mode work without a laptop?',
+    a: 'When you pick a GitHub repository in Pocket IDE, the app adds a workflow (after asking once) that starts a GitHub Actions machine in your own GitHub account. It installs the official Antigravity CLI (`agy acp`), pairs over an encrypted relay with your phone, and automatically saves any unsaved edits to a `pocket/unsaved-…` branch when the session ends.',
   },
   {
-    q: 'How does connecting to my local computer stay private?',
-    a: 'You run a lightweight pairing daemon once on your computer. Traffic flows over an end-to-end encrypted peer tunnel, with no open SSH ports or router configuration.',
+    q: 'How does Pocket IDE Connector protect my computer and Antigravity login?',
+    a: 'The connector runs the official, unmodified Antigravity CLI locally via the Agent Client Protocol (ACP). `src/guard.mjs` blocks access to `~/.gemini`, Antigravity credential folders, `~/.ssh`, and anything outside the project folders you explicitly share.',
   },
   {
-    q: 'How is Pocket IDE different from a mobile SSH client?',
-    a: 'Mobile SSH forces tiny terminal typing on glass keyboards. Pocket IDE gives you a portrait-friendly Antigravity workflow: plain-language prompts, readable diffs, photo attachments into your repository, and one-tap preview URLs.',
+    q: 'Do I pay for another AI subscription or proxy?',
+    a: 'No. Pocket IDE uses your own Antigravity plan (via the official CLI) or your GitHub Actions minutes in Cloud Mode. There is no backend model proxy and your keys stay in Keychain/Keystore on your phone.',
   },
   {
-    q: 'Can I start a brand-new project while away from home?',
-    a: 'Yes. Pick Cloud Server, name your project, and Pocket IDE provisions a clean workspace with Git, Node, Python, and Antigravity in a few seconds.',
+    q: 'How do I install Pocket IDE on my phone and desktop?',
+    a: 'Download the latest Android APK directly from the GitHub Releases link above (built via EAS and signed with the project key), or build for iOS from the repository with Expo EAS. On your Windows, macOS, or Linux desktop, clone the `connector` folder and run `pocket-connector start` to scan the pairing QR code.',
   },
 ];

@@ -12,170 +12,170 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
   return (
     <section
       id="architecture"
-      className="scroll-mt-20 border-t border-slate-200 bg-white py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[#33363d] bg-[#1b1c21] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              One pocket workspace, two ways to run your builds
+            <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
+              Two ways to run Antigravity from your phone
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Choose a cloud server when you have no laptop with you, or connect to your own local
-              computer whenever you want your desk setup on the road.
+            <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
+              Run Antigravity in your own GitHub Actions cloud runner when you have no laptop, or
+              pair with Pocket IDE Connector on your computer.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Compute route"
-            className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1"
+            className="inline-flex rounded-xl border border-[#33363d] bg-[#121317] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={route === 'cloud'}
               onClick={() => setRoute('cloud')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] ${
                 route === 'cloud'
-                  ? 'bg-[#0B5FFF] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#a8c7fa] text-[#062e6f]'
+                  : 'text-[#9ba0a9] hover:text-[#e6e7eb]'
               }`}
             >
               <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
-              Cloud server
+              Cloud Mode
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={route === 'local'}
               onClick={() => setRoute('local')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c] ${
                 route === 'local'
-                  ? 'bg-[#0D9488] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#6dd58c] text-[#173823]'
+                  : 'text-[#9ba0a9] hover:text-[#e6e7eb]'
               }`}
             >
               <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
-              Local computer
+              Connector Mode
             </button>
           </div>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-slate-200 bg-[#F7F8FA] p-5 sm:p-8">
+        <div className="mt-10 rounded-2xl border border-[#33363d] bg-[#121317] p-5 sm:p-8">
           <div className="grid items-stretch gap-4 lg:grid-cols-11">
-            <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 lg:col-span-3">
+            <div className="flex flex-col justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] p-5 lg:col-span-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-500">Your phone</span>
-                <Smartphone className="h-4 w-4 text-slate-700" aria-hidden="true" />
+                <span className="text-xs font-semibold text-[#a8c7fa]">Phone app</span>
+                <Smartphone className="h-4 w-4 text-[#a8c7fa]" aria-hidden="true" />
               </div>
               <div className="mt-5">
-                <h3 className="text-base font-bold text-slate-900">Control from anywhere</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  Write prompts, attach photos from your gallery, inspect diffs, and approve live
-                  deployments.
+                <h3 className="text-base font-bold text-[#e6e7eb]">Pocket IDE (Android &amp; iOS)</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#9ba0a9]">
+                  Send tasks, attach files, approve edits, and review diffs over an end-to-end
+                  encrypted relay.
                 </p>
               </div>
-              <p className="mt-5 border-t border-slate-100 pt-3 text-xs text-slate-500">
-                iOS, Android, and mobile web
+              <p className="mt-5 border-t border-[#33363d] pt-3 text-xs text-[#9ba0a9]">
+                Tokens stay in Keychain / Keystore
               </p>
             </div>
 
             <div className="hidden items-center justify-center lg:flex" aria-hidden="true">
-              <ArrowRight className="h-4 w-4 text-slate-400" />
+              <ArrowRight className="h-4 w-4 text-[#9ba0a9]" />
             </div>
 
             <div className="flex flex-col gap-3 lg:col-span-4">
               <button
                 type="button"
                 onClick={() => setRoute('cloud')}
-                className={`flex-1 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] ${
+                className={`flex-1 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] ${
                   route === 'cloud'
-                    ? 'border-[#0B5FFF] bg-[#0B5FFF]/[0.06]'
-                    : 'border-slate-200 bg-white opacity-65 hover:opacity-100'
+                    ? 'border-[#a8c7fa] bg-[#1f3155]'
+                    : 'border-[#33363d] bg-[#1b1c21] opacity-70 hover:opacity-100'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                  <span className="flex items-center gap-2 text-sm font-bold text-[#e6e7eb]">
                     <Cloud
-                      className={`h-4 w-4 ${route === 'cloud' ? 'text-[#0B5FFF]' : 'text-slate-500'}`}
+                      className={`h-4 w-4 ${route === 'cloud' ? 'text-[#a8c7fa]' : 'text-[#9ba0a9]'}`}
                       aria-hidden="true"
                     />
-                    Cloud-based server
+                    Antigravity in the cloud
                   </span>
-                  <span className="text-xs font-medium text-slate-500">No laptop needed</span>
+                  <span className="text-xs font-medium text-[#a8c7fa]">No computer needed</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  Starts an isolated Linux workspace in about 4 seconds so you can start new
-                  repositories from scratch while away.
+                <p className="mt-2 text-xs leading-relaxed text-[#e6e7eb]/85">
+                  Starts an ephemeral GitHub Actions runner in your own GitHub account with the
+                  official Antigravity CLI (<code translate="no">agy acp</code>).
                 </p>
               </button>
 
               <button
                 type="button"
                 onClick={() => setRoute('local')}
-                className={`flex-1 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+                className={`flex-1 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c] ${
                   route === 'local'
-                    ? 'border-[#0D9488] bg-[#0D9488]/[0.07]'
-                    : 'border-slate-200 bg-white opacity-65 hover:opacity-100'
+                    ? 'border-[#6dd58c] bg-[#173823]/75'
+                    : 'border-[#33363d] bg-[#1b1c21] opacity-70 hover:opacity-100'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                  <span className="flex items-center gap-2 text-sm font-bold text-[#e6e7eb]">
                     <Laptop
-                      className={`h-4 w-4 ${route === 'local' ? 'text-[#0D9488]' : 'text-slate-500'}`}
+                      className={`h-4 w-4 ${route === 'local' ? 'text-[#6dd58c]' : 'text-[#9ba0a9]'}`}
                       aria-hidden="true"
                     />
-                    Your local computer
+                    Pocket IDE Connector on PC
                   </span>
-                  <span className="text-xs font-medium text-slate-500">Encrypted tunnel</span>
+                  <span className="text-xs font-medium text-[#6dd58c]">Mac, Win, Linux</span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  Reaches directly into your home or office machine to use local repositories, `.env`
-                  secrets, Docker, and local tests.
+                <p className="mt-2 text-xs leading-relaxed text-[#e6e7eb]/85">
+                  Runs next to your local <code translate="no">agy</code> CLI, pairs via QR code,
+                  and restricts access strictly to shared project folders.
                 </p>
               </button>
             </div>
 
             <div className="hidden items-center justify-center lg:flex" aria-hidden="true">
-              <ArrowRight className="h-4 w-4 text-slate-400" />
+              <ArrowRight className="h-4 w-4 text-[#9ba0a9]" />
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2">
+            <div className="flex flex-col justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] p-5 lg:col-span-2">
               <div className="flex items-center justify-between">
-                <span translate="no" className="text-xs font-semibold text-slate-500">
-                  Antigravity
+                <span translate="no" className="text-xs font-semibold text-[#a8c7fa]">
+                  Official ACP
                 </span>
-                <Sparkles className="h-4 w-4 text-[#0B5FFF]" aria-hidden="true" />
+                <Sparkles className="h-4 w-4 text-[#a8c7fa]" aria-hidden="true" />
               </div>
               <div className="mt-5">
-                <h3 className="text-base font-bold text-slate-900">Build and ship</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  Multi-file edits, real test runs, GitHub commits, and live URLs.
+                <h3 className="text-base font-bold text-[#e6e7eb]">Commit &amp; PR</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#9ba0a9]">
+                  Review changed files, commit to branches, open PRs, and preview HTML builds.
                 </p>
               </div>
-              <p className="mt-5 flex items-center gap-1.5 border-t border-slate-100 pt-3 font-mono text-[11px] font-medium text-[#0D9488]">
+              <p className="mt-5 flex items-center gap-1.5 border-t border-[#33363d] pt-3 font-mono text-[11px] font-medium text-[#6dd58c]">
                 <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-                Live deployment
+                Zero proxy
               </p>
             </div>
           </div>
 
           <div
             aria-live="polite"
-            className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center"
+            className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-[#33363d] pt-5 sm:flex-row sm:items-center"
           >
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-[#e6e7eb]">
               {route === 'cloud'
-                ? 'Active path: Phone sends tasks to an instant cloud server where Antigravity builds and publishes your project.'
-                : 'Active path: Phone pairs over an encrypted tunnel to your own computer so Antigravity edits and tests local repositories.'}
+                ? 'Active path: Phone launches a cloud runner in your GitHub account, signs in to agy acp --login, and auto-saves work to pocket/unsaved-… on idle.'
+                : 'Active path: Phone pairs via QR code with pocket-connector on your computer over encrypted WebSockets (wss://pocket-relay-vyl2.onrender.com).'}
             </p>
             <button
               type="button"
               onClick={() => onOpenModal(route)}
-              className="shrink-0 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF]"
+              className="shrink-0 rounded-lg bg-[#a8c7fa] px-4 py-2 text-xs font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
             >
-              {route === 'cloud' ? 'Launch cloud workspace' : 'Pair local computer'}
+              {route === 'cloud' ? 'Get Cloud Mode setup' : 'Get Desktop Connector'}
             </button>
           </div>
         </div>

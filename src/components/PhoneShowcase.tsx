@@ -40,7 +40,7 @@ export function PhoneShowcase() {
       <div
         role="tablist"
         aria-label="Choose example workflow"
-        className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm"
+        className="mb-3 grid grid-cols-3 gap-1 rounded-xl border border-[#33363d] bg-[#1b1c21] p-1"
       >
         {DEMO_TASKS.map((item, index) => {
           const active = index === taskIdx;
@@ -51,10 +51,10 @@ export function PhoneShowcase() {
               role="tab"
               aria-selected={active}
               onClick={() => setTaskIdx(index)}
-              className={`rounded-lg px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B5FFF] ${
+              className={`rounded-lg px-2 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] ${
                 active
-                  ? 'bg-[#0F172A] text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-[#a8c7fa] font-semibold text-[#062e6f]'
+                  : 'text-[#9ba0a9] hover:bg-[#26282e] hover:text-[#e6e7eb]'
               }`}
             >
               {item.label}
@@ -63,27 +63,27 @@ export function PhoneShowcase() {
         })}
       </div>
 
-      {/* Pocket IDE Handheld Device Frame (intentionally dark OLED screen for crisp code readability) */}
-      <div className="rounded-[2.4rem] border border-slate-300 bg-[#1E293B] p-2.5 shadow-[0_28px_64px_-20px_rgba(15,23,42,0.35)]">
-        <div className="overflow-hidden rounded-[1.9rem] border border-slate-700/80 bg-[#0B1120] text-slate-100">
-          {/* Status bar */}
-          <div className="flex items-center justify-between border-b border-slate-800 px-5 py-2.5 font-mono text-[11px] text-slate-400 tabular-nums">
+      {/* Pocket IDE Handheld Device Mockup using actual src/theme.ts surfaces */}
+      <div className="rounded-[2.4rem] border border-[#33363d] bg-[#26282e] p-2.5 shadow-[0_28px_72px_-20px_rgba(0,0,0,0.75)]">
+        <div className="overflow-hidden rounded-[1.9rem] border border-[#33363d] bg-[#121317] text-[#e6e7eb]">
+          {/* Phone status bar */}
+          <div className="flex items-center justify-between border-b border-[#33363d] px-5 py-2.5 font-mono text-[11px] text-[#9ba0a9] tabular-nums">
             <span>09:41</span>
-            <span translate="no" className="flex items-center gap-1.5 font-medium text-slate-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <span translate="no" className="flex items-center gap-1.5 font-medium text-[#e6e7eb]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#6dd58c]" aria-hidden="true" />
               Pocket IDE
             </span>
             <span>5G</span>
           </div>
 
-          {/* Connected Target Host */}
-          <div className="flex items-center justify-between border-b border-slate-800 bg-[#0F172A] px-4 py-2.5">
+          {/* Connected Runner / Connector Bar */}
+          <div className="flex items-center justify-between border-b border-[#33363d] bg-[#1b1c21] px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
               <div
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
                   task.target === 'cloud'
-                    ? 'border-[#0B5FFF]/40 bg-[#0B5FFF]/15 text-[#60A5FA]'
-                    : 'border-[#0D9488]/40 bg-[#0D9488]/15 text-[#2DD4BF]'
+                    ? 'border-[#a8c7fa]/40 bg-[#1f3155] text-[#a8c7fa]'
+                    : 'border-[#6dd58c]/40 bg-[#173823] text-[#6dd58c]'
                 }`}
               >
                 {task.target === 'cloud' ? (
@@ -93,10 +93,10 @@ export function PhoneShowcase() {
                 )}
               </div>
               <div className="min-w-0">
-                <p translate="no" className="truncate font-mono text-xs font-semibold text-white">
+                <p translate="no" className="truncate font-mono text-xs font-semibold text-[#e6e7eb]">
                   {task.hostLabel}
                 </p>
-                <p className="truncate font-mono text-[10px] text-slate-400 tabular-nums">
+                <p className="truncate font-mono text-[10px] text-[#9ba0a9] tabular-nums">
                   {task.hostSpec}
                 </p>
               </div>
@@ -106,7 +106,7 @@ export function PhoneShowcase() {
               type="button"
               onClick={replayBuild}
               aria-label="Replay build steps"
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition-colors hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#33363d] bg-[#26282e] px-2.5 py-1 text-[11px] font-medium text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               Replay
@@ -117,7 +117,7 @@ export function PhoneShowcase() {
           <div
             role="tablist"
             aria-label="Device view"
-            className="grid grid-cols-3 border-b border-slate-800 bg-[#0B1120] text-xs"
+            className="grid grid-cols-3 border-b border-[#33363d] bg-[#121317] text-xs"
           >
             {(
               [
@@ -134,10 +134,10 @@ export function PhoneShowcase() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveTab(id)}
-                  className={`flex items-center justify-center gap-1.5 border-b-2 py-2.5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#60A5FA] ${
+                  className={`flex items-center justify-center gap-1.5 border-b-2 py-2.5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#a8c7fa] ${
                     selected
-                      ? 'border-[#3B82F6] bg-slate-900/60 text-white'
-                      : 'border-transparent text-slate-400 hover:text-slate-200'
+                      ? 'border-[#a8c7fa] bg-[#1f3155]/45 text-[#a8c7fa]'
+                      : 'border-transparent text-[#9ba0a9] hover:text-[#e6e7eb]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -147,19 +147,19 @@ export function PhoneShowcase() {
             })}
           </div>
 
-          {/* Screen Viewport */}
+          {/* Screen Body */}
           <div className="thin-scroll h-[380px] overflow-y-auto p-4">
             {activeTab === 'agent' && (
               <div className="space-y-3">
-                <div className="rounded-xl border border-slate-800 bg-[#111827] p-3">
-                  <p className="text-[11px] font-medium text-slate-400">Your request</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-100">{task.prompt}</p>
+                <div className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-3">
+                  <p className="text-[11px] font-medium text-[#9ba0a9]">Chat prompt</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#e6e7eb]">{task.prompt}</p>
                   {task.attachment && (
                     <div
                       translate="no"
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 font-mono text-[10px] text-slate-300"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-[#a8c7fa]/30 bg-[#1f3155] px-2 py-1 font-mono text-[10px] text-[#a8c7fa]"
                     >
-                      <Paperclip className="h-3 w-3 text-[#60A5FA]" aria-hidden="true" />
+                      <Paperclip className="h-3 w-3" aria-hidden="true" />
                       {task.attachment}
                     </div>
                   )}
@@ -167,13 +167,13 @@ export function PhoneShowcase() {
 
                 <div
                   aria-live="polite"
-                  className="rounded-xl border border-slate-800 bg-[#0F172A] p-3"
+                  className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-3"
                 >
                   <div className="mb-2.5 flex items-center justify-between text-[11px]">
-                    <span translate="no" className="font-medium text-slate-300">
-                      Antigravity progress
+                    <span translate="no" className="font-medium text-[#e6e7eb]">
+                      Antigravity steps
                     </span>
-                    <span className="font-mono text-[#34D399] tabular-nums">
+                    <span className="font-mono text-[#6dd58c] tabular-nums">
                       {Math.min(visibleSteps, task.steps.length)} / {task.steps.length}
                     </span>
                   </div>
@@ -185,20 +185,20 @@ export function PhoneShowcase() {
                           key={step.title}
                           className={`flex items-start gap-2.5 rounded-lg border px-2.5 py-2 transition-opacity duration-300 ${
                             done
-                              ? 'border-slate-800 bg-[#162033] opacity-100'
-                              : 'border-slate-900 bg-transparent opacity-35'
+                              ? 'border-[#33363d] bg-[#26282e] opacity-100'
+                              : 'border-[#1b1c21] bg-transparent opacity-35'
                           }`}
                         >
                           <span
                             className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
-                              done ? 'bg-[#10B981] text-[#06281E]' : 'border border-slate-700'
+                              done ? 'bg-[#6dd58c] text-[#173823]' : 'border border-[#33363d]'
                             }`}
                           >
                             {done && <Check className="h-2.5 w-2.5 stroke-[3]" aria-hidden="true" />}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[11px] font-medium text-slate-100">{step.title}</p>
-                            <p className="font-mono text-[10px] text-slate-400 tabular-nums">
+                            <p className="text-[11px] font-medium text-[#e6e7eb]">{step.title}</p>
+                            <p className="font-mono text-[10px] text-[#9ba0a9] tabular-nums">
                               {step.meta}
                             </p>
                           </div>
@@ -211,15 +211,15 @@ export function PhoneShowcase() {
                 <button
                   type="button"
                   onClick={() => setActiveTab('preview')}
-                  className="flex w-full items-center justify-between rounded-xl border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-2.5 text-left transition-colors hover:bg-[#10B981]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399]"
+                  className="flex w-full items-center justify-between rounded-xl border border-[#6dd58c]/35 bg-[#173823] px-3.5 py-2.5 text-left transition-colors hover:bg-[#1e462d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c]"
                 >
                   <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-[#34D399]">Build ready</p>
-                    <p translate="no" className="truncate font-mono text-xs font-semibold text-white">
+                    <p className="text-[11px] font-medium text-[#6dd58c]">Ready to review</p>
+                    <p translate="no" className="truncate font-mono text-xs font-semibold text-[#e6e7eb]">
                       {task.previewUrl}
                     </p>
                   </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-white">
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#6dd58c]">
                     Open preview
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </span>
@@ -229,39 +229,39 @@ export function PhoneShowcase() {
 
             {activeTab === 'diff' && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#111827] px-3 py-2 font-mono text-[11px]">
-                  <span translate="no" className="truncate text-slate-200">
+                <div className="flex items-center justify-between rounded-lg border border-[#33363d] bg-[#1b1c21] px-3 py-2 font-mono text-[11px]">
+                  <span translate="no" className="truncate text-[#e6e7eb]">
                     {task.diffFile}
                   </span>
-                  <span className="text-[#34D399] tabular-nums">+3 -1</span>
+                  <span className="text-[#6dd58c] tabular-nums">+3 -1</span>
                 </div>
                 <div
                   translate="no"
-                  className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0F172A] p-3 font-mono text-[11px] leading-relaxed"
+                  className="overflow-x-auto rounded-xl border border-[#33363d] bg-[#0c0d10] p-3 font-mono text-[11px] leading-relaxed"
                 >
                   {task.diffLines.map((line, i) => (
                     <div
                       key={`${line.text}-${i}`}
                       className={`rounded px-1.5 py-0.5 ${
                         line.type === 'add'
-                          ? 'bg-emerald-500/15 text-emerald-300'
+                          ? 'bg-[#173823] text-[#6dd58c]'
                           : line.type === 'del'
-                            ? 'bg-rose-500/15 text-rose-300'
-                            : 'text-slate-400'
+                            ? 'bg-[#3d2020] text-[#f2b8b5]'
+                            : 'text-[#c9d1d9]'
                       }`}
                     >
                       {line.text}
                     </div>
                   ))}
                 </div>
-                <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#111827] px-3.5 py-2.5">
-                  <span className="text-[11px] text-slate-400">Formatted for mobile review</span>
+                <div className="flex items-center justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] px-3.5 py-2.5">
+                  <span className="text-[11px] text-[#9ba0a9]">Source Control review</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('preview')}
-                    className="rounded-md bg-[#0B5FFF] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]"
+                    className="rounded-md bg-[#a8c7fa] px-3 py-1 text-[11px] font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
                   >
-                    Commit and deploy
+                    Commit &amp; push
                   </button>
                 </div>
               </div>
@@ -269,27 +269,27 @@ export function PhoneShowcase() {
 
             {activeTab === 'preview' && (
               <div className="space-y-3">
-                <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#111827] px-3 py-2 font-mono text-[11px]">
-                  <span translate="no" className="truncate text-slate-300">
+                <div className="flex items-center justify-between rounded-lg border border-[#33363d] bg-[#1b1c21] px-3 py-2 font-mono text-[11px]">
+                  <span translate="no" className="truncate text-[#c9d1d9]">
                     https://{task.previewUrl}
                   </span>
-                  <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-emerald-300 tabular-nums">
+                  <span className="rounded bg-[#173823] px-1.5 py-0.5 text-[#6dd58c] tabular-nums">
                     200 OK
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-4 text-slate-900">
+                <div className="rounded-xl border border-[#33363d] bg-white p-4 text-[#121317]">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-slate-500">
+                    <span className="text-[11px] font-medium text-[#475569]">
                       {task.previewStatus}
                     </span>
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                    <span className="h-2 w-2 rounded-full bg-[#173823]" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-1.5 text-lg font-bold tracking-tight text-slate-900">
+                  <h3 className="mt-1.5 text-lg font-bold tracking-tight text-[#121317]">
                     {task.previewTitle}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-600">
-                    Built and verified remotely from your phone.
+                  <p className="mt-1 text-xs text-[#475569]">
+                    Phone and desktop preview with live console.
                   </p>
 
                   <div className="mt-4 grid grid-cols-3 gap-2 tabular-nums">
@@ -299,7 +299,7 @@ export function PhoneShowcase() {
                         className="rounded-lg border border-slate-200 bg-slate-50 p-2 text-center"
                       >
                         <p className="text-[10px] text-slate-500">{metric.label}</p>
-                        <p className="mt-0.5 font-mono text-xs font-semibold text-slate-900">
+                        <p className="mt-0.5 font-mono text-xs font-semibold text-[#121317]">
                           {metric.value}
                         </p>
                       </div>
@@ -307,19 +307,18 @@ export function PhoneShowcase() {
                   </div>
                 </div>
 
-                <p className="rounded-xl border border-slate-800 bg-[#111827] p-3 text-[11px] text-slate-400">
-                  Switch to Agent or Diff above to inspect the exact edits behind this preview.
+                <p className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-3 text-[11px] text-[#9ba0a9]">
+                  Switch to Agent or Diff above to inspect the edits behind this build.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Prompt Bar */}
-          <div className="border-t border-slate-800 bg-[#0F172A] px-4 py-3">
-            <div className="flex items-center justify-between rounded-lg border border-slate-700/80 bg-[#0B1120] px-3 py-2">
-              <span className="text-[11px] text-slate-400">Ask Antigravity to build…</span>
-              <span className="rounded bg-[#0B5FFF] px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                Run
+          <div className="border-t border-[#33363d] bg-[#1b1c21] px-4 py-3">
+            <div className="flex items-center justify-between rounded-lg border border-[#33363d] bg-[#121317] px-3 py-2">
+              <span className="text-[11px] text-[#9ba0a9]">Ask Antigravity to build…</span>
+              <span className="rounded bg-[#a8c7fa] px-2.5 py-0.5 text-[10px] font-semibold text-[#062e6f]">
+                Send
               </span>
             </div>
           </div>
