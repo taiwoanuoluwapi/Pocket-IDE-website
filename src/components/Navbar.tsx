@@ -9,7 +9,7 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: 'How it connects', href: '#architecture' },
   { label: 'Inside the app', href: '#antigravity' },
-  { label: 'Cloud & local', href: '#compare' },
+  { label: 'MCP & apps', href: '#integrations' },
   { label: 'Downloads', href: '#downloads' },
   { label: 'FAQ', href: '#faq' },
 ];

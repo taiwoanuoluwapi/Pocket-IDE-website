@@ -17,7 +17,8 @@ export function WorkflowScenarios() {
             Built for days when you do not have a laptop
           </h2>
           <p className="mt-3 text-base text-[#9ba0a9]">
-            Select a scenario to see how Pocket IDE drives real builds from your phone.
+            Select a scenario to see how Pocket IDE drives real builds and cross-app workflows from
+            your phone.
           </p>
         </div>
 
@@ -25,7 +26,7 @@ export function WorkflowScenarios() {
           <div
             role="tablist"
             aria-label="Builder scenarios"
-            className="divide-y divide-[#33363d] overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317] lg:col-span-5"
+            className="min-w-0 divide-y divide-[#33363d] overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317] lg:col-span-5"
           >
             {SCENARIO_STORIES.map((story) => {
               const active = story.id === current.id;
@@ -40,7 +41,7 @@ export function WorkflowScenarios() {
                     active ? 'bg-[#1f3155]' : 'hover:bg-[#1b1c21]'
                   }`}
                 >
-                  <div>
+                  <div className="min-w-0">
                     <p
                       className={`text-base font-bold ${
                         active ? 'text-[#a8c7fa]' : 'text-[#e6e7eb]'
@@ -64,9 +65,9 @@ export function WorkflowScenarios() {
           <div
             role="tabpanel"
             aria-live="polite"
-            className="flex flex-col justify-between rounded-2xl border border-[#33363d] bg-[#121317] p-6 sm:p-8 lg:col-span-7"
+            className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317] p-5 sm:p-8 lg:col-span-7"
           >
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-semibold text-[#a8c7fa]">{current.engine}</p>
               <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#e6e7eb] sm:text-3xl">
                 {current.title}
@@ -83,9 +84,9 @@ export function WorkflowScenarios() {
                   “{current.prompt}”
                 </p>
               </div>
-              <p className="flex items-center gap-2 font-mono text-xs font-medium text-[#6dd58c] tabular-nums">
-                <Terminal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{current.outcome}</span>
+              <p className="flex items-start gap-2 font-mono text-xs font-medium text-[#6dd58c] tabular-nums sm:items-center">
+                <Terminal className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" aria-hidden="true" />
+                <span className="min-w-0 break-words">{current.outcome}</span>
               </p>
             </div>
           </div>

@@ -29,20 +29,20 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
           <div
             role="tablist"
             aria-label="Compute route"
-            className="inline-flex rounded-xl border border-[#33363d] bg-[#121317] p-1"
+            className="inline-flex self-start rounded-xl border border-[#33363d] bg-[#121317] p-1 md:self-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={route === 'cloud'}
               onClick={() => setRoute('cloud')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] ${
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] ${
                 route === 'cloud'
                   ? 'bg-[#a8c7fa] text-[#062e6f]'
                   : 'text-[#9ba0a9] hover:text-[#e6e7eb]'
               }`}
             >
-              <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
+              <Cloud className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Cloud Mode
             </button>
             <button
@@ -50,21 +50,21 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
               role="tab"
               aria-selected={route === 'local'}
               onClick={() => setRoute('local')}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c] ${
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6dd58c] ${
                 route === 'local'
                   ? 'bg-[#6dd58c] text-[#173823]'
                   : 'text-[#9ba0a9] hover:text-[#e6e7eb]'
               }`}
             >
-              <Laptop className="h-3.5 w-3.5" aria-hidden="true" />
+              <Laptop className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Connector Mode
             </button>
           </div>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-[#33363d] bg-[#121317] p-5 sm:p-8">
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317] p-4 sm:p-8">
           <div className="grid items-stretch gap-4 lg:grid-cols-11">
-            <div className="flex flex-col justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] p-5 lg:col-span-3">
+            <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] p-5 lg:col-span-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#a8c7fa]">Phone app</span>
                 <Smartphone className="h-4 w-4 text-[#a8c7fa]" aria-hidden="true" />
@@ -72,8 +72,8 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
               <div className="mt-5">
                 <h3 className="text-base font-bold text-[#e6e7eb]">Pocket IDE (Android &amp; iOS)</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#9ba0a9]">
-                  Send tasks, attach files, approve edits, and review diffs over an end-to-end
-                  encrypted relay.
+                  Send tasks, attach files, approve edits, and connect MCP tools over an encrypted
+                  relay.
                 </p>
               </div>
               <p className="mt-5 border-t border-[#33363d] pt-3 text-xs text-[#9ba0a9]">
@@ -85,7 +85,7 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
               <ArrowRight className="h-4 w-4 text-[#9ba0a9]" />
             </div>
 
-            <div className="flex flex-col gap-3 lg:col-span-4">
+            <div className="flex min-w-0 flex-col gap-3 lg:col-span-4">
               <button
                 type="button"
                 onClick={() => setRoute('cloud')}
@@ -95,10 +95,10 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
                     : 'border-[#33363d] bg-[#1b1c21] opacity-70 hover:opacity-100'
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="flex items-center gap-2 text-sm font-bold text-[#e6e7eb]">
                     <Cloud
-                      className={`h-4 w-4 ${route === 'cloud' ? 'text-[#a8c7fa]' : 'text-[#9ba0a9]'}`}
+                      className={`h-4 w-4 shrink-0 ${route === 'cloud' ? 'text-[#a8c7fa]' : 'text-[#9ba0a9]'}`}
                       aria-hidden="true"
                     />
                     Antigravity in the cloud
@@ -120,10 +120,10 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
                     : 'border-[#33363d] bg-[#1b1c21] opacity-70 hover:opacity-100'
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="flex items-center gap-2 text-sm font-bold text-[#e6e7eb]">
                     <Laptop
-                      className={`h-4 w-4 ${route === 'local' ? 'text-[#6dd58c]' : 'text-[#9ba0a9]'}`}
+                      className={`h-4 w-4 shrink-0 ${route === 'local' ? 'text-[#6dd58c]' : 'text-[#9ba0a9]'}`}
                       aria-hidden="true"
                     />
                     Pocket IDE Connector on PC
@@ -141,7 +141,7 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
               <ArrowRight className="h-4 w-4 text-[#9ba0a9]" />
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] p-5 lg:col-span-2">
+            <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#33363d] bg-[#1b1c21] p-5 lg:col-span-2">
               <div className="flex items-center justify-between">
                 <span translate="no" className="text-xs font-semibold text-[#a8c7fa]">
                   Official ACP
@@ -155,7 +155,7 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
                 </p>
               </div>
               <p className="mt-5 flex items-center gap-1.5 border-t border-[#33363d] pt-3 font-mono text-[11px] font-medium text-[#6dd58c]">
-                <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                <GitBranch className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Zero proxy
               </p>
             </div>
@@ -165,7 +165,7 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
             aria-live="polite"
             className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-[#33363d] pt-5 sm:flex-row sm:items-center"
           >
-            <p className="text-sm text-[#e6e7eb]">
+            <p className="min-w-0 break-words text-sm text-[#e6e7eb]">
               {route === 'cloud'
                 ? 'Active path: Phone launches a cloud runner in your GitHub account, signs in to agy acp --login, and auto-saves work to pocket/unsaved-… on idle.'
                 : 'Active path: Phone pairs via QR code with pocket-connector on your computer over encrypted WebSockets (wss://pocket-relay-vyl2.onrender.com).'}
@@ -173,7 +173,7 @@ export function ArchitectureFlow({ onOpenModal }: ArchitectureFlowProps) {
             <button
               type="button"
               onClick={() => onOpenModal(route)}
-              className="shrink-0 rounded-lg bg-[#a8c7fa] px-4 py-2 text-xs font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+              className="w-full shrink-0 rounded-lg bg-[#a8c7fa] px-4 py-2.5 text-xs font-semibold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto sm:py-2"
             >
               {route === 'cloud' ? 'Get Cloud Mode setup' : 'Get Desktop Connector'}
             </button>

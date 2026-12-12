@@ -19,6 +19,12 @@ export function Footer() {
             How it connects
           </a>
           <a
+            href="#integrations"
+            className="rounded transition-colors hover:text-[#e6e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+          >
+            MCP &amp; apps
+          </a>
+          <a
             href="#downloads"
             className="rounded transition-colors hover:text-[#e6e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
           >

@@ -36,7 +36,7 @@ export function PhoneShowcase() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[404px]">
+    <div className="mx-auto w-full max-w-[404px] min-w-0">
       <div
         role="tablist"
         aria-label="Choose example workflow"
