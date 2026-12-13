@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { billingReady, loadEntitlement, watchUser, type Entitlement, type User } from '../lib/firebase';
+import { billingReady, loadEntitlement, watchUser, type Entitlement, type User } from '../lib/billing';
 
 /** The signed-in person and their Premium status. `user` is undefined while loading. */
 export function useAccount() {
@@ -7,7 +7,7 @@ export function useAccount() {
   const [ent, setEnt] = useState<Entitlement | null>(null);
 
   const refresh = useCallback(async (u: User | null) => {
-    setEnt(u ? await loadEntitlement(u.uid).catch(() => ({ premium: false, active: false })) : null);
+    setEnt(u ? await loadEntitlement().catch(() => ({ premium: false, active: false })) : null);
   }, []);
 
   useEffect(

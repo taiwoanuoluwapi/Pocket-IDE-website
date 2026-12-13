@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, Github, Loader2, LogOut, Sparkles } from 'lucide-react';
-import { billingReady, errorText, manageBilling, signIn, signOut } from '../lib/firebase';
+import { billingReady, errorText, manageBilling, signIn, signOut } from '../lib/billing';
 import { SUPPORT_URL } from '../lib/site';
 import { Card, Notice, PageShell, formatDate, primaryButton, secondaryButton } from './PageShell';
 import { useAccount } from './useAccount';

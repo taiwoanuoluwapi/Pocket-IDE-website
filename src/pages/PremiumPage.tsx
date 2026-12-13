@@ -10,7 +10,7 @@ import {
   signIn,
   startCheckout,
   type PlanPrice,
-} from '../lib/firebase';
+} from '../lib/billing';
 import { PREMIUM_FEATURES, PRICE, SUPPORT_URL, type Period } from '../lib/site';
 import { Card, Notice, PageShell, formatDate, primaryButton, secondaryButton } from './PageShell';
 import { useAccount } from './useAccount';
