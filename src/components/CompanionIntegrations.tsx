@@ -97,6 +97,17 @@ export function CompanionIntegrations() {
           </div>
         </div>
 
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317]">
+          <img
+            src="/images/connected-apps-hub.jpg"
+            alt="Pocket IDE phone hub connected to Notion, Gmail, Vercel, and Supabase"
+            width={1408}
+            height={768}
+            loading="lazy"
+            className="mx-auto aspect-video max-h-[460px] w-full object-contain"
+          />
+        </div>
+
         <div
           role="tablist"
           aria-label="Filter integrations by category"

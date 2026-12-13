@@ -37,21 +37,22 @@ export function BentoCapabilities() {
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-2.5 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs sm:grid-cols-3 sm:items-center">
-              <div className="min-w-0 rounded-xl border border-[#33363d] bg-[#1b1c21] p-3">
-                <p className="text-[11px] text-[#9ba0a9]">From your phone</p>
-                <p className="mt-1 truncate font-semibold text-[#e6e7eb]">
-                  Sketch, photo, or PDF
-                </p>
-              </div>
-              <div className="text-center text-xs font-medium text-[#a8c7fa]">
-                Built by Antigravity
-              </div>
-              <div className="min-w-0 rounded-xl border border-[#6dd58c]/35 bg-[#173823] p-3">
-                <p className="text-[11px] text-[#6dd58c]">Ready to view</p>
-                <p className="mt-1 truncate font-semibold text-[#e6e7eb]">
+            <div className="mt-6 overflow-hidden rounded-xl border border-[#33363d] bg-[#121317]">
+              <img
+                src="/images/sketch-to-live-site.jpg"
+                alt="Illustration showing a hand-drawn page sketch turning into a live mobile website with Pocket IDE"
+                width={1408}
+                height={768}
+                loading="lazy"
+                className="aspect-video w-full object-cover"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#33363d] px-4 py-3 text-xs">
+                <span className="font-medium text-[#e6e7eb]">Sketch, photo, or PDF</span>
+                <span className="text-[#a8c7fa]">Built by Antigravity</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#6dd58c]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#6dd58c]" aria-hidden="true" />
                   Live website &amp; assets
-                </p>
+                </span>
               </div>
             </div>
           </article>

@@ -65,29 +65,46 @@ export function WorkflowScenarios() {
           <div
             role="tabpanel"
             aria-live="polite"
-            className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317] p-5 sm:p-8 lg:col-span-7"
+            className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317] lg:col-span-7"
           >
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-[#a8c7fa]">{current.engine}</p>
-              <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#e6e7eb] sm:text-3xl">
-                {current.title}
-              </h3>
-              <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#9ba0a9] sm:text-base">
-                {current.narrative}
-              </p>
+            <div className="relative overflow-hidden border-b border-[#33363d]">
+              <img
+                src="/images/build-on-the-go.jpg"
+                alt="Founder using Pocket IDE on a smartphone at a café without a laptop"
+                width={1280}
+                height={960}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover object-[center_28%]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#121317] to-transparent"
+              />
             </div>
 
-            <div className="mt-8 space-y-3 border-t border-[#33363d] pt-6">
-              <div className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-4">
-                <p className="text-xs font-medium text-[#9ba0a9]">Sent from your phone</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#e6e7eb]">
-                  “{current.prompt}”
+            <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[#a8c7fa]">{current.engine}</p>
+                <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#e6e7eb] sm:text-3xl">
+                  {current.title}
+                </h3>
+                <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#9ba0a9] sm:text-base">
+                  {current.narrative}
                 </p>
               </div>
-              <p className="flex items-start gap-2 text-xs font-medium text-[#6dd58c] sm:items-center">
-                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" aria-hidden="true" />
-                <span className="min-w-0 break-words">{current.outcome}</span>
-              </p>
+
+              <div className="mt-8 space-y-3 border-t border-[#33363d] pt-6">
+                <div className="rounded-xl border border-[#33363d] bg-[#1b1c21] p-4">
+                  <p className="text-xs font-medium text-[#9ba0a9]">Sent from your phone</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#e6e7eb]">
+                    “{current.prompt}”
+                  </p>
+                </div>
+                <p className="flex items-start gap-2 text-xs font-medium text-[#6dd58c] sm:items-center">
+                  <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{current.outcome}</span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
