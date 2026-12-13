@@ -3,15 +3,16 @@ import { Menu, X, Download } from 'lucide-react';
 import { REPO_LINKS, type ComputeTarget } from '../data/landingData';
 
 interface NavbarProps {
-  onOpenModal: (defaultMode?: ComputeTarget) => void;
+  /** Opens the connector guide. Pages without it link to the downloads section instead. */
+  onOpenModal?: (defaultMode?: ComputeTarget) => void;
 }
 
 const NAV_ITEMS = [
-  { label: 'How it works', href: '#architecture' },
-  { label: 'What you build', href: '#antigravity' },
-  { label: 'Connected apps', href: '#integrations' },
-  { label: 'Downloads', href: '#downloads' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'How it works', href: '/#architecture' },
+  { label: 'Connected apps', href: '/#integrations' },
+  { label: 'Downloads', href: '/#downloads' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
 export function Navbar({ onOpenModal }: NavbarProps) {
@@ -28,7 +29,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
 
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <a
-          href="#"
+          href="/"
           className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121317]"
         >
           <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-[#a8c7fa]/40 bg-[#EAF3FF] shadow-xs">
@@ -61,7 +62,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
         <div className="hidden items-center gap-2.5 md:flex">
           <button
             type="button"
-            onClick={() => onOpenModal('local')}
+            onClick={() => (onOpenModal ? onOpenModal('local') : (location.href = '/#downloads'))}
             className="rounded-lg border border-[#33363d] bg-[#1b1c21] px-3.5 py-2 text-sm font-medium text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 hover:bg-[#26282e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
           >
             Desktop connector
@@ -109,7 +110,8 @@ export function Navbar({ onOpenModal }: NavbarProps) {
               type="button"
               onClick={() => {
                 setOpen(false);
-                onOpenModal('local');
+                if (onOpenModal) onOpenModal('local');
+                else location.href = '/#downloads';
               }}
               className="rounded-lg border border-[#33363d] bg-[#26282e] py-2.5 text-sm font-medium text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
             >

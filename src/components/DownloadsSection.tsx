@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Download,
+  Sparkles,
   ExternalLink,
   Laptop,
   Smartphone,
@@ -77,11 +78,11 @@ export function DownloadsSection() {
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <a
-                    href={REPO_LINKS.build2Apk}
+                    href="/#pricing"
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#33363d] bg-[#26282e] px-3 py-2.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
                   >
-                    <Download className="h-3.5 w-3.5 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
-                    Direct build-2 APK
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
+                    Free &amp; Premium plans
                   </a>
                   <a
                     href={REPO_LINKS.allReleases}

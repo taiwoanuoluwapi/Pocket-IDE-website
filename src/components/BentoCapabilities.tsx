@@ -39,11 +39,12 @@ export function BentoCapabilities() {
 
             <div className="mt-6 overflow-hidden rounded-xl border border-[#33363d] bg-[#121317]">
               <img
-                src="/images/sketch-to-live-site.jpg"
+                src="/images/sketch-to-live-site.webp"
                 alt="Illustration showing a hand-drawn page sketch turning into a live mobile website with Pocket IDE"
-                width={1408}
-                height={768}
+                width={1000}
+                height={562}
                 loading="lazy"
+                decoding="async"
                 className="aspect-video w-full object-cover"
               />
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#33363d] px-4 py-3 text-xs">

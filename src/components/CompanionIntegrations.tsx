@@ -99,11 +99,12 @@ export function CompanionIntegrations() {
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317]">
           <img
-            src="/images/connected-apps-hub.jpg"
+            src="/images/connected-apps-hub.webp"
             alt="Pocket IDE phone hub connected to Notion, Gmail, Vercel, and Supabase"
-            width={1408}
-            height={768}
+            width={1000}
+            height={562}
             loading="lazy"
+            decoding="async"
             className="mx-auto aspect-video max-h-[460px] w-full object-contain"
           />
         </div>

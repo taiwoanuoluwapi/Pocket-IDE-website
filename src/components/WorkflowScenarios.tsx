@@ -69,11 +69,12 @@ export function WorkflowScenarios() {
           >
             <div className="relative overflow-hidden border-b border-[#33363d]">
               <img
-                src="/images/build-on-the-go.jpg"
+                src="/images/build-on-the-go.webp"
                 alt="Founder using Pocket IDE on a smartphone at a café without a laptop"
-                width={1280}
-                height={960}
+                width={1000}
+                height={750}
                 loading="lazy"
+                decoding="async"
                 className="aspect-[16/9] w-full object-cover object-[center_28%]"
               />
               <div

@@ -4,7 +4,6 @@ export type PhoneTab = 'chat' | 'pages' | 'preview';
 export const REPO_LINKS = {
   repo: 'https://github.com/taiwoanuoluwapi/pocket-ide',
   latestApk: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/latest/download/pocket-ide.apk',
-  build2Apk: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/download/build-2/pocket-ide.apk',
   latestRelease: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/latest',
   allReleases: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases',
   connectorDir: 'https://github.com/taiwoanuoluwapi/pocket-ide/tree/main/connector',
@@ -362,7 +361,7 @@ export const FAQ_ROWS = [
   },
   {
     q: 'How does connecting my favorite apps like Notion, Gmail, Vercel, or Supabase work?',
-    a: 'Inside Pocket IDE, open Integrations and sign in with one tap (or paste a quick key). Your AI companion inside Antigravity can then read your notes, check tasks, update data, and publish live websites while keeping your sign-in details locked safely on your phone.',
+    a: 'Inside Pocket IDE, open Integrations and sign in with one tap. Your AI companion inside Antigravity can then read your notes, check tasks, update data, and publish live websites while keeping your sign-in details locked safely on your phone.',
   },
   {
     q: 'What if I already have a computer at home and want to use it on the go?',
@@ -370,6 +369,18 @@ export const FAQ_ROWS = [
   },
   {
     q: 'How do I get Pocket IDE on my phone?',
-    a: 'Tap Download Android APK above to install the latest release right on your Android phone, or grab the source from our repository to build for iPhone and iPad.',
+    a: 'Tap Download Android APK above to install the latest release on your Android phone. Updates then arrive inside the app.',
+  },
+  {
+    q: 'Is Pocket IDE free?',
+    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, a handful of connected apps and skills). Premium is $4.99 a month or $39.99 a year and removes the limits, adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
+  },
+  {
+    q: 'Does Premium include Antigravity?',
+    a: 'No. Pocket IDE works with your own Antigravity account and plan. Premium pays for Pocket IDE features only; it does not include, share or resell an Antigravity or Google subscription.',
+  },
+  {
+    q: 'How do I cancel Premium, and can I get a refund?',
+    a: 'Open your account page on this website and choose Manage subscription to update your card or cancel. Premium stays on until the end of the time you already paid for. If something went wrong with a payment, contact us within 14 days and we will refund it. See the Terms for details.',
   },
 ];

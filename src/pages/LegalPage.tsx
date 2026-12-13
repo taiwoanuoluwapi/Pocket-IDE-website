@@ -1,0 +1,99 @@
+import type { ReactNode } from 'react';
+import { SUPPORT_URL } from '../lib/site';
+import { PageShell } from './PageShell';
+
+const UPDATED = '13 December 2026';
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-10">
+      <h2 className="text-xl font-bold tracking-tight">{title}</h2>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#c4c7cf]">{children}</div>
+    </section>
+  );
+}
+
+const contact = (
+  <a href={SUPPORT_URL} className="text-[#a8c7fa] underline">
+    contact us
+  </a>
+);
+
+export function TermsPage() {
+  return (
+    <PageShell title="Terms & refunds">
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Terms &amp; refunds</h1>
+      <p className="mt-2 text-sm text-[#9ba0a9]">Last updated {UPDATED}</p>
+
+      <Section title="What Pocket IDE is">
+        <p>
+          Pocket IDE is an app that lets you work with your own Antigravity account from your phone. It is not affiliated with or
+          endorsed by Google. You need your own Antigravity sign-in; Pocket IDE does not sell, share or include Antigravity, Gemini or
+          any Google plan.
+        </p>
+      </Section>
+
+      <Section title="Premium">
+        <p>
+          Premium costs $4.99 a month or $39.99 a year (or the local-currency amount shown at checkout). It removes the Free plan&apos;s
+          limits and adds Premium features in the app. Payment is taken by Paystack and renews automatically at the end of each period
+          until you cancel.
+        </p>
+        <p>
+          You can cancel at any time from your <a href="/account" className="text-[#a8c7fa] underline">account page</a> (Manage
+          subscription). Premium then stays on until the end of the time you have paid for, and you won&apos;t be charged again.
+        </p>
+      </Section>
+
+      <Section title="Refunds">
+        <p>
+          If Premium isn&apos;t right for you, {contact} within 14 days of a payment and we will refund that payment in full. After 14
+          days, payments aren&apos;t refunded, but you can cancel so the next one isn&apos;t taken.
+        </p>
+      </Section>
+
+      <Section title="Using Pocket IDE">
+        <p>
+          You are responsible for the code, repositories and accounts you connect, and for following the terms of the services you use
+          through Pocket IDE (including Antigravity, GitHub and any connected apps). We may change features or these terms; if a change
+          affects what you pay for, we will tell you before your next payment.
+        </p>
+        <p>Pocket IDE is provided as it is, without warranties, to the extent the law allows.</p>
+      </Section>
+    </PageShell>
+  );
+}
+
+export function PrivacyPage() {
+  return (
+    <PageShell title="Privacy">
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Privacy</h1>
+      <p className="mt-2 text-sm text-[#9ba0a9]">Last updated {UPDATED}</p>
+
+      <Section title="What we keep">
+        <p>
+          When you sign in with GitHub we receive your GitHub user id, name and email address. For Premium we keep your plan, when it
+          renews or ends, the email used for receipts and Paystack&apos;s reference for your subscription. This is stored in Google
+          Firebase.
+        </p>
+      </Section>
+
+      <Section title="Payments">
+        <p>Card details go straight to Paystack, which processes the payment. We never see or store your card number.</p>
+      </Section>
+
+      <Section title="Your code and chats">
+        <p>
+          Chats between the app and your machine travel end to end encrypted through our relay, which cannot read them. Your code lives
+          in your own GitHub repositories and machines. Your Antigravity sign-in stays on your machine and is never sent to us.
+        </p>
+      </Section>
+
+      <Section title="Your choices">
+        <p>
+          You can sign out at any time. To have your account data deleted, {contact}; an active subscription is cancelled first.
+        </p>
+      </Section>
+    </PageShell>
+  );
+}

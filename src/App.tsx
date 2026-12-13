@@ -8,6 +8,7 @@ import { CompanionIntegrations } from './components/CompanionIntegrations';
 import { ComputeModes } from './components/ComputeModes';
 import { DownloadsSection } from './components/DownloadsSection';
 import { WorkflowScenarios } from './components/WorkflowScenarios';
+import { PricingSection } from './components/PricingSection';
 import { FaqSection } from './components/FaqSection';
 import { EarlyAccessModal } from './components/EarlyAccessModal';
 import { Footer } from './components/Footer';
@@ -101,6 +102,7 @@ export function App() {
         <ComputeModes onOpenModal={openModal} />
         <DownloadsSection />
         <WorkflowScenarios />
+        <PricingSection />
         <FaqSection />
 
         <section className="border-t border-[#33363d] bg-[#1b1c21] py-20 sm:py-24">
