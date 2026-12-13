@@ -78,18 +78,32 @@ export interface Entitlement {
   premium: boolean;
   plan?: Period;
   expiresAt?: Date;
+  paidUntil?: Date;
   cancelled?: boolean;
   active: boolean;
+  /** Days of paid time left. */
+  daysLeft?: number;
+  /** Paid time ends within the plan's reminder days. */
+  endingSoon: boolean;
+  /** The last renewal charge failed. */
+  paymentFailed: boolean;
 }
 
 export async function loadEntitlement(): Promise<Entitlement> {
-  const d = await call<{ premium: boolean; plan: Period | null; expiresAt: string | null; cancelled: boolean; active: boolean }>({ action: 'status' });
+  const d = await call<{
+    premium: boolean; plan: Period | null; paidUntil: string | null; expiresAt: string | null; cancelled: boolean; active: boolean;
+    daysLeft: number | null; endingSoon: boolean; paymentFailed: boolean;
+  }>({ action: 'status' });
   return {
     premium: !!d.premium,
     plan: d.plan ?? undefined,
     expiresAt: d.expiresAt ? new Date(d.expiresAt) : undefined,
+    paidUntil: d.paidUntil ? new Date(d.paidUntil) : undefined,
     cancelled: !!d.cancelled,
     active: !!d.active,
+    daysLeft: d.daysLeft ?? undefined,
+    endingSoon: !!d.endingSoon,
+    paymentFailed: !!d.paymentFailed,
   };
 }
 
@@ -98,7 +112,14 @@ export interface PlanPrice {
   currency: string;
 }
 
-export const getPlans = () => call<Record<Period, PlanPrice>>({ action: 'plans' });
+/** Live prices of the plans on sale. A plan Paystack can't find right now is missing. */
+export const getPlans = () => call<Partial<Record<Period, PlanPrice>>>({ action: 'plans' });
+
+/** The price to show: live, else the fallback, else null (not known yet). */
+export function priceLabel(plans: Partial<Record<Period, PlanPrice>> | null, period: Period, fallback: string | null) {
+  const p = plans?.[period];
+  return p ? formatPrice(p) : fallback;
+}
 export const startCheckout = (input: { period: Period; email?: string }) =>
   call<{ url: string; reference: string }>({ action: 'checkout', ...input });
 export const confirmCheckout = (input: { reference: string }) =>

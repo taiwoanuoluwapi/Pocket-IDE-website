@@ -5,13 +5,13 @@ import {
   billingReady,
   confirmCheckout,
   errorText,
-  formatPrice,
   getPlans,
+  priceLabel,
   signIn,
   startCheckout,
   type PlanPrice,
 } from '../lib/billing';
-import { PREMIUM_FEATURES, PRICE, SUPPORT_URL, type Period } from '../lib/site';
+import { PREMIUM_FEATURES, PRICE, SUPPORT_URL, isPeriod, type Period } from '../lib/site';
 import { Card, Notice, PageShell, formatDate, primaryButton, secondaryButton } from './PageShell';
 import { useAccount } from './useAccount';
 
@@ -19,8 +19,11 @@ const params = new URLSearchParams(location.search);
 const returnedRef = params.get('reference') ?? params.get('trxref');
 
 export function PremiumPage() {
-  const [period, setPeriod] = useState<Period>(params.get('period') === 'monthly' ? 'monthly' : 'yearly');
-  const [plans, setPlans] = useState<Record<Period, PlanPrice> | null>(null);
+  const [period, setPeriod] = useState<Period>(() => {
+    const p = params.get('period');
+    return isPeriod(p) ? p : 'yearly';
+  });
+  const [plans, setPlans] = useState<Partial<Record<Period, PlanPrice>> | null>(null);
   const { user, ent, reload } = useAccount();
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,7 +54,7 @@ export function PremiumPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
-  const price = plans?.[period] ? formatPrice(plans[period]) : PRICE[period].label;
+  const price = priceLabel(plans, period, PRICE[period].label);
 
   async function pay() {
     setError('');
@@ -115,7 +118,7 @@ export function PremiumPage() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <p className="flex items-baseline gap-1.5">
-                <span className="text-4xl font-extrabold tracking-tight tabular-nums">{price}</span>
+                <span className="text-4xl font-extrabold tracking-tight tabular-nums">{price ?? '…'}</span>
                 <span className="text-sm text-[#9ba0a9]">/ {PRICE[period].per}</span>
               </p>
               <PeriodToggle value={period} onChange={setPeriod} />

@@ -373,7 +373,7 @@ export const FAQ_ROWS = [
   },
   {
     q: 'Is Pocket IDE free?',
-    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, a handful of connected apps and skills). Premium is ₦7,000 a month or ₦70,000 a year and removes the limits, adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
+    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, a handful of connected apps and skills). Premium is billed weekly, monthly (₦7,000) or yearly (₦70,000) and removes the limits, adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
   },
   {
     q: 'Does Premium include Antigravity?',

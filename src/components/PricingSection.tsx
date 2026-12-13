@@ -1,12 +1,18 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Check, Download, Sparkles } from 'lucide-react';
 import { REPO_LINKS } from '../data/landingData';
+import { billingReady, getPlans, priceLabel, type PlanPrice } from '../lib/billing';
 import { FREE_FEATURES, PREMIUM_FEATURES, PRICE, type Period } from '../lib/site';
 import { PeriodToggle } from './PeriodToggle';
 
 export function PricingSection() {
   const [period, setPeriod] = useState<Period>('yearly');
+  const [plans, setPlans] = useState<Partial<Record<Period, PlanPrice>> | null>(null);
+  useEffect(() => {
+    if (billingReady) getPlans().then(setPlans).catch(() => {});
+  }, []);
   const price = PRICE[period];
+  const label = priceLabel(plans, period, price.label) ?? '…';
 
   return (
     <section id="pricing" className="scroll-mt-20 border-t border-[#33363d] bg-[#121317] py-20 sm:py-24">
@@ -41,9 +47,9 @@ export function PricingSection() {
           <PlanCard
             highlight
             name="Premium"
-            price={price.label}
+            price={label}
             per={price.per}
-            note={'note' in price ? price.note : 'cancel anytime'}
+            note={price.note ?? 'cancel anytime'}
             features={PREMIUM_FEATURES}
             cta={
               <a

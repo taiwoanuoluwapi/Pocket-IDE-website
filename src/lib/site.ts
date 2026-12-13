@@ -6,12 +6,21 @@ export const SUPPORT_URL = SUPPORT_EMAIL
   ? `mailto:${SUPPORT_EMAIL}`
   : 'https://github.com/taiwoanuoluwapi/pocket-ide/issues';
 
-export const PRICE = {
-  monthly: { label: '₦7,000', per: 'month' },
-  yearly: { label: '₦70,000', per: 'year', note: 'about ₦5,833 a month, save 17%' },
-} as const;
+export type Period = 'weekly' | 'monthly' | 'yearly';
 
-export type Period = keyof typeof PRICE;
+export const PERIODS: readonly Period[] = ['weekly', 'monthly', 'yearly'];
+
+/**
+ * Prices shown before the live prices load. Weekly has no fallback: its price
+ * comes from its Paystack payment page through the billing server.
+ */
+export const PRICE: Record<Period, { label: string | null; per: string; name: string; note?: string }> = {
+  weekly: { label: null, per: 'week', name: 'Weekly' },
+  monthly: { label: '₦7,000', per: 'month', name: 'Monthly' },
+  yearly: { label: '₦70,000', per: 'year', name: 'Yearly', note: 'about ₦5,833 a month, save 17%' },
+};
+
+export const isPeriod = (p: unknown): p is Period => PERIODS.includes(p as Period);
 
 export const FREE_FEATURES = [
   'Chat with Antigravity from your phone',

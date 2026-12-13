@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ExternalLink, Github, Loader2, LogOut, Sparkles } from 'lucide-react';
 import { billingReady, errorText, manageBilling, signIn, signOut } from '../lib/billing';
-import { SUPPORT_URL } from '../lib/site';
+import { PRICE, SUPPORT_URL } from '../lib/site';
 import { Card, Notice, PageShell, formatDate, primaryButton, secondaryButton } from './PageShell';
 import { useAccount } from './useAccount';
 
@@ -28,7 +28,18 @@ export function AccountPage() {
       : 'You are on the Free plan.'
     : ent.cancelled
       ? `Premium is cancelled and stays on until ${formatDate(ent.expiresAt!)}.`
-      : `Premium ${ent.plan === 'monthly' ? 'monthly' : 'yearly'}. Renews around ${formatDate(ent.expiresAt!)}.`;
+      : `Premium ${ent.plan ? PRICE[ent.plan].name.toLowerCase() : ''}. Renews on ${formatDate(ent.paidUntil ?? ent.expiresAt!)}.`;
+
+  const days = ent?.daysLeft === 1 ? '1 day' : `${ent?.daysLeft ?? 0} days`;
+  const notice = !ent?.active
+    ? null
+    : ent.paymentFailed
+      ? { tone: 'error' as const, text: 'Your last renewal payment failed. Update your card in Manage subscription to keep Premium.' }
+      : ent.endingSoon && ent.cancelled
+        ? { tone: 'info' as const, text: `Premium ends in ${days}. Renew to keep your Premium features.` }
+        : ent.endingSoon
+          ? { tone: 'info' as const, text: `Premium renews in ${days}.` }
+          : null;
 
   return (
     <PageShell title="Account" narrow>
@@ -58,6 +69,11 @@ export function AccountPage() {
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#9ba0a9] uppercase">Plan</p>
               <p className="mt-1 text-sm leading-relaxed">{ent ? status : 'Loading…'}</p>
+              {notice && (
+                <div className="mt-3">
+                  <Notice tone={notice.tone}>{notice.text}</Notice>
+                </div>
+              )}
             </div>
             <div className="flex flex-col gap-2.5 border-t border-[#33363d] pt-6">
               {ent?.active ? (

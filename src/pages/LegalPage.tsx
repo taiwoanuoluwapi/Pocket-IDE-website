@@ -35,7 +35,7 @@ export function TermsPage() {
 
       <Section title="Premium">
         <p>
-          Premium costs ₦7,000 a month or ₦70,000 a year (the amount shown at checkout is what you pay). It removes the Free plan&apos;s
+          Premium is billed weekly, monthly (₦7,000) or yearly (₦70,000) (the amount shown at checkout is what you pay). It removes the Free plan&apos;s
           limits and adds Premium features in the app. Payment is taken by Paystack and renews automatically at the end of each period
           until you cancel.
         </p>
