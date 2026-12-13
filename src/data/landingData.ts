@@ -373,14 +373,14 @@ export const FAQ_ROWS = [
   },
   {
     q: 'Is Pocket IDE free?',
-    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, a handful of connected apps and skills). Premium is $4.99 a month or $39.99 a year and removes the limits, adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
+    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, a handful of connected apps and skills). Premium is ₦7,000 a month or ₦70,000 a year and removes the limits, adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
   },
   {
     q: 'Does Premium include Antigravity?',
     a: 'No. Pocket IDE works with your own Antigravity account and plan. Premium pays for Pocket IDE features only; it does not include, share or resell an Antigravity or Google subscription.',
   },
   {
-    q: 'How do I cancel Premium, and can I get a refund?',
-    a: 'Open your account page on this website and choose Manage subscription to update your card or cancel. Premium stays on until the end of the time you already paid for. If something went wrong with a payment, contact us within 14 days and we will refund it. See the Terms for details.',
+    q: 'How do I cancel Premium, and are payments refundable?',
+    a: 'Open your account page on this website and choose Manage subscription to update your card or cancel. Premium stays on until the end of the time you already paid for. Payments are not refunded, but you can cancel at any time so you aren\'t charged again. See the Terms for details.',
   },
 ];

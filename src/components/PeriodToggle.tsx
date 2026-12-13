@@ -18,7 +18,7 @@ export function PeriodToggle({ value, onChange }: { value: Period; onChange: (p:
           >
             {p === 'monthly' ? 'Monthly' : 'Yearly'}
             {p === 'yearly' && (
-              <span className={`ml-1.5 text-xs font-bold ${on ? 'text-[#062e6f]/80' : 'text-[#6dd58c]'}`}>−33%</span>
+              <span className={`ml-1.5 text-xs font-bold ${on ? 'text-[#062e6f]/80' : 'text-[#6dd58c]'}`}>−17%</span>
             )}
           </button>
         );

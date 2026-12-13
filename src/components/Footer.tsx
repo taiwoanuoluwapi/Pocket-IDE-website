@@ -47,7 +47,7 @@ export function Footer() {
             Account
           </a>
           <a href="/terms" className="rounded transition-colors hover:text-[#e6e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]">
-            Terms &amp; refunds
+            Terms
           </a>
           <a href="/privacy" className="rounded transition-colors hover:text-[#e6e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]">
             Privacy

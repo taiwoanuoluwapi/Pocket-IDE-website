@@ -21,8 +21,8 @@ const contact = (
 
 export function TermsPage() {
   return (
-    <PageShell title="Terms & refunds">
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Terms &amp; refunds</h1>
+    <PageShell title="Terms">
+      <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Terms</h1>
       <p className="mt-2 text-sm text-[#9ba0a9]">Last updated {UPDATED}</p>
 
       <Section title="What Pocket IDE is">
@@ -35,7 +35,7 @@ export function TermsPage() {
 
       <Section title="Premium">
         <p>
-          Premium costs $4.99 a month or $39.99 a year (or the local-currency amount shown at checkout). It removes the Free plan&apos;s
+          Premium costs ₦7,000 a month or ₦70,000 a year (the amount shown at checkout is what you pay). It removes the Free plan&apos;s
           limits and adds Premium features in the app. Payment is taken by Paystack and renews automatically at the end of each period
           until you cancel.
         </p>
@@ -45,10 +45,11 @@ export function TermsPage() {
         </p>
       </Section>
 
-      <Section title="Refunds">
+      <Section title="No refunds">
         <p>
-          If Premium isn&apos;t right for you, {contact} within 14 days of a payment and we will refund that payment in full. After 14
-          days, payments aren&apos;t refunded, but you can cancel so the next one isn&apos;t taken.
+          All payments are final and are not refunded, including for a period you only partly used. You can cancel at any time so the
+          next payment isn&apos;t taken, and Premium stays on until the end of the period you paid for. If you were charged twice or
+          charged by mistake, {contact} and we will sort it out.
         </p>
       </Section>
 

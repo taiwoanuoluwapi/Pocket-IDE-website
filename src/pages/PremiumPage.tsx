@@ -160,8 +160,8 @@ export function PremiumPage() {
                 </button>
                 <p className="flex items-start gap-2 text-xs leading-relaxed text-[#9ba0a9]">
                   <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Card payment is handled by Paystack; we never see your card. Renews every {PRICE[period].per} until you cancel. See{' '}
-                  <a href="/terms" className="underline hover:text-[#e6e7eb]">terms &amp; refunds</a>.
+                  Card payment is handled by Paystack; we never see your card. Renews every {PRICE[period].per} until you cancel. Payments are non-refundable; see the{' '}
+                  <a href="/terms" className="underline hover:text-[#e6e7eb]">terms</a>.
                 </p>
               </div>
             )}

@@ -1,14 +1,14 @@
 /** Shared website settings. */
 
-/** Where people reach us about payments and refunds. Set VITE_SUPPORT_EMAIL on Vercel. */
+/** Where people reach us about payments. Set VITE_SUPPORT_EMAIL on Vercel. */
 export const SUPPORT_EMAIL: string = import.meta.env.VITE_SUPPORT_EMAIL ?? '';
 export const SUPPORT_URL = SUPPORT_EMAIL
   ? `mailto:${SUPPORT_EMAIL}`
   : 'https://github.com/taiwoanuoluwapi/pocket-ide/issues';
 
 export const PRICE = {
-  monthly: { label: '$4.99', per: 'month' },
-  yearly: { label: '$39.99', per: 'year', note: 'about $3.33 a month, save 33%' },
+  monthly: { label: '₦7,000', per: 'month' },
+  yearly: { label: '₦70,000', per: 'year', note: 'about ₦5,833 a month, save 17%' },
 } as const;
 
 export type Period = keyof typeof PRICE;
