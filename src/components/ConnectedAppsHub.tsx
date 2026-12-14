@@ -24,18 +24,18 @@ const WIDE = {
     { id: 'vercel', sub: 'Deploys & links', x: 700, y: 414, side: 'right' },
   ] as Card[],
   dots: [
-    { id: 'googlecalendar', x: 356, y: 62, size: 40, delay: 0 },
+    { id: 'calendly', x: 356, y: 62, size: 40, delay: 0 },
     { id: 'figma', x: 438, y: 26, size: 34, delay: 1.2 },
     { id: 'github', x: 562, y: 26, size: 36, delay: 0.6 },
     { id: 'asana', x: 644, y: 62, size: 38, delay: 1.8 },
     { id: 'stripe', x: 356, y: 518, size: 38, delay: 0.9 },
-    { id: 'googledrive', x: 438, y: 554, size: 34, delay: 2.1 },
+    { id: 'discord', x: 438, y: 554, size: 34, delay: 2.1 },
     { id: 'canva', x: 562, y: 554, size: 36, delay: 0.3 },
     { id: 'trello', x: 644, y: 518, size: 38, delay: 1.5 },
     { id: 'hubspot', x: 350, y: 200, size: 30, delay: 2.4 },
     { id: 'airtable', x: 650, y: 200, size: 30, delay: 0.7 },
     { id: 'jira', x: 350, y: 380, size: 30, delay: 1.1 },
-    { id: 'googlesheets', x: 650, y: 380, size: 30, delay: 2.7 },
+    { id: 'todoist', x: 650, y: 380, size: 30, delay: 2.7 },
   ] as Dot[],
 };
 
@@ -53,14 +53,14 @@ const TALL = {
     { id: 'vercel', x: 338, y: 462 },
   ] as { id: BrandId; x: number; y: number }[],
   dots: [
-    { id: 'googlecalendar', x: 34, y: 228, size: 34, delay: 0 },
+    { id: 'calendly', x: 34, y: 228, size: 34, delay: 0 },
     { id: 'figma', x: 34, y: 318, size: 30, delay: 1.2 },
     { id: 'github', x: 366, y: 228, size: 34, delay: 0.6 },
     { id: 'stripe', x: 366, y: 318, size: 30, delay: 1.8 },
     { id: 'asana', x: 118, y: 160, size: 26, delay: 0.9 },
     { id: 'canva', x: 282, y: 160, size: 26, delay: 2.1 },
     { id: 'trello', x: 118, y: 398, size: 26, delay: 0.3 },
-    { id: 'googledrive', x: 282, y: 398, size: 26, delay: 1.5 },
+    { id: 'discord', x: 282, y: 398, size: 26, delay: 1.5 },
   ] as Dot[],
 };
 

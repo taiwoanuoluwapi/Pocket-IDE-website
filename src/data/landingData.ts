@@ -75,14 +75,6 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
     exampleAction: 'Take my Notion launch notes and turn them into a clean pricing page.',
   },
   {
-    id: 'googlecalendar',
-    name: 'Google Calendar',
-    category: 'Productivity',
-    connectionType: MCP,
-    summary: 'Plan builds around your day and let Antigravity check what is due before it starts.',
-    exampleAction: 'What is on my calendar tomorrow? Ship the landing page fixes before the 2pm demo.',
-  },
-  {
     id: 'linkedin',
     name: 'LinkedIn',
     category: 'Team & social',
