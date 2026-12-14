@@ -16,7 +16,7 @@ const WIDE = {
   cx: 500,
   cy: 290,
   cards: [
-    { id: 'gmail', sub: 'Inbox & replies', x: 50, y: 92, side: 'left' },
+    { id: 'linear', sub: 'Issues & projects', x: 50, y: 92, side: 'left' },
     { id: 'notion', sub: 'Notes & docs', x: 10, y: 253, side: 'left' },
     { id: 'linkedin', sub: 'Posts & profile', x: 50, y: 414, side: 'left' },
     { id: 'supabase', sub: 'Database & auth', x: 700, y: 92, side: 'right' },
@@ -27,7 +27,7 @@ const WIDE = {
     { id: 'googlecalendar', x: 356, y: 62, size: 40, delay: 0 },
     { id: 'figma', x: 438, y: 26, size: 34, delay: 1.2 },
     { id: 'github', x: 562, y: 26, size: 36, delay: 0.6 },
-    { id: 'linear', x: 644, y: 62, size: 38, delay: 1.8 },
+    { id: 'asana', x: 644, y: 62, size: 38, delay: 1.8 },
     { id: 'stripe', x: 356, y: 518, size: 38, delay: 0.9 },
     { id: 'googledrive', x: 438, y: 554, size: 34, delay: 2.1 },
     { id: 'canva', x: 562, y: 554, size: 36, delay: 0.3 },
@@ -45,7 +45,7 @@ const TALL = {
   cx: 200,
   cy: 280,
   tiles: [
-    { id: 'gmail', x: 62, y: 96 },
+    { id: 'linear', x: 62, y: 96 },
     { id: 'notion', x: 200, y: 66 },
     { id: 'supabase', x: 338, y: 96 },
     { id: 'linkedin', x: 62, y: 462 },
@@ -57,7 +57,7 @@ const TALL = {
     { id: 'figma', x: 34, y: 318, size: 30, delay: 1.2 },
     { id: 'github', x: 366, y: 228, size: 34, delay: 0.6 },
     { id: 'stripe', x: 366, y: 318, size: 30, delay: 1.8 },
-    { id: 'linear', x: 118, y: 160, size: 26, delay: 0.9 },
+    { id: 'asana', x: 118, y: 160, size: 26, delay: 0.9 },
     { id: 'canva', x: 282, y: 160, size: 26, delay: 2.1 },
     { id: 'trello', x: 118, y: 398, size: 26, delay: 0.3 },
     { id: 'googledrive', x: 282, y: 398, size: 26, delay: 1.5 },
@@ -164,7 +164,7 @@ export function ConnectedAppsHub() {
   return (
     <figure className="relative m-0">
       <svg viewBox={`0 0 ${W.w} ${W.h}`} className="hidden h-auto w-full sm:block" role="img"
-        aria-label="Pocket IDE running Antigravity, connected to Gmail, Notion, LinkedIn, Supabase, Slack, Vercel and more apps">
+        aria-label="Pocket IDE running Antigravity, connected to Linear, Notion, LinkedIn, Supabase, Slack, Vercel and more apps">
         <Defs p="hw" />
         <Rings cx={W.cx} cy={W.cy} radii={[150, 215, 285, 365, 450]} />
         {W.cards.map((c, i) => {
@@ -189,7 +189,7 @@ export function ConnectedAppsHub() {
       </svg>
 
       <svg viewBox={`0 0 ${T.w} ${T.h}`} className="h-auto w-full sm:hidden" role="img"
-        aria-label="Pocket IDE running Antigravity, connected to Gmail, Notion, Supabase, LinkedIn, Slack, Vercel and more apps">
+        aria-label="Pocket IDE running Antigravity, connected to Linear, Notion, Supabase, LinkedIn, Slack, Vercel and more apps">
         <Defs p="ht" />
         <Rings cx={T.cx} cy={T.cy} radii={[120, 175, 240]} />
         {T.tiles.map((t, i) => {

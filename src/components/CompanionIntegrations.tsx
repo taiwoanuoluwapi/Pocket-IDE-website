@@ -57,8 +57,8 @@ export function CompanionIntegrations() {
               <span translate="no" className="text-[#a8c7fa]">Antigravity</span>
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-              Stay on top of your productivity. Connect Gmail, Notion, Supabase, LinkedIn, Slack and
-              any MCP server, and Antigravity reads your inbox, notes and data, builds what you asked
+              Stay on top of your productivity. Connect Notion, Supabase, Linear, Slack, LinkedIn and
+              any MCP server, and Antigravity reads your notes, tasks and data, builds what you asked
               for, and posts the update—all from one chat on your phone.
             </p>
           </div>

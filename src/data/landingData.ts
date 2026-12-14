@@ -67,14 +67,6 @@ const MCP = 'Add its MCP server';
 
 export const ECOSYSTEM_APPS: EcosystemApp[] = [
   {
-    id: 'gmail',
-    name: 'Gmail',
-    category: 'Productivity',
-    connectionType: MCP,
-    summary: 'Pull client feedback and requests out of your inbox and turn them into real changes.',
-    exampleAction: 'Read the latest email from Ada about the booking page and make the changes she asked for.',
-  },
-  {
     id: 'notion',
     name: 'Notion',
     category: 'Productivity',
@@ -267,9 +259,9 @@ export const DEMO_TASKS: DemoTask[] = [
     label: 'AI Companion',
     target: 'cloud',
     modeTitle: 'Connected apps',
-    modeSubtitle: 'Notion + Gmail + Vercel',
+    modeSubtitle: 'Notion + Linear + Vercel',
     prompt:
-      'Use the client PDF I attached and our Gmail feedback to refresh the homepage and update our task.',
+      'Use the client PDF I attached and our Notion feedback notes to refresh the homepage and update our task.',
     steps: [
       { title: 'Read your attached feedback PDF', meta: 'Pulled key changes' },
       { title: 'Updated headlines, buttons, and layout', meta: 'Matched your brand blue' },
@@ -311,7 +303,7 @@ export const COMPUTE_COMPARISON: ComparisonRow[] = [
   },
   {
     capability: 'Your favourite tools',
-    cloud: 'Connects your AI companion to Notion, Gmail, Supabase, Vercel, and more',
+    cloud: 'Connects your AI companion to Notion, Supabase, Vercel, Linear, and more',
     local: 'Brings your connected apps together with the tools on your desktop',
   },
   {
@@ -362,12 +354,12 @@ export const SCENARIO_STORIES: ScenarioStory[] = [
   {
     id: 'on-the-move',
     situation: 'All your apps together',
-    title: 'Move smoothly between your notes, emails, files, and live site.',
+    title: 'Move smoothly between your notes, tasks, files, and live site.',
     narrative:
-      'Attach photos, PDFs, or voice notes straight from your phone, pull context from Notion or Gmail, and publish updates to Vercel or Supabase without switching between ten desktop windows.',
+      'Attach photos, PDFs, or voice notes straight from your phone, pull context from Notion or Linear, and publish updates to Vercel or Supabase without switching between ten desktop windows.',
     engine: 'AI Companion + Connected Apps',
     prompt:
-      'Use these attached screenshots and our Gmail feedback to refresh the page and share the preview.',
+      'Use these attached screenshots and the feedback in our Slack channel to refresh the page and share the preview.',
     outcome: 'Images added, page refreshed, live preview shared with the team.',
   },
 ];
@@ -378,8 +370,8 @@ export const FAQ_ROWS = [
     a: 'No. Pocket IDE is built so beginners, founders, and experienced builders alike can describe what they want in plain language right from their phone—with cloud workspaces doing the heavy lifting.',
   },
   {
-    q: 'How does connecting apps like Gmail, Notion, Supabase or LinkedIn work?',
-    a: 'Inside Pocket IDE, open Integrations. Notion, Supabase, Vercel, Linear, Stripe, Sentry and Neon are one tap: you sign in on their own page. For anything else with an MCP server (Gmail, Slack, LinkedIn, Figma, your own tools), paste its address and sign in if it asks. Antigravity can then read your notes, check tasks, update data and publish live websites, while your sign-ins stay locked on your phone. The free plan connects one app at a time; Premium connects as many as you like.',
+    q: 'How does connecting apps like Notion, Supabase, Slack or LinkedIn work?',
+    a: 'Inside Pocket IDE, open Integrations. Notion, Supabase, Vercel, Linear, Stripe, Sentry and Neon are one tap: you sign in on their own page. For anything else with an MCP server (Slack, LinkedIn, Figma, your own tools), paste its address and sign in if it asks. Antigravity can then read your notes, check tasks, update data and publish live websites, while your sign-ins stay locked on your phone. The free plan connects one app at a time; Premium connects as many as you like.',
   },
   {
     q: 'What if I already have a computer at home and want to use it on the go?',

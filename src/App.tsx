@@ -53,7 +53,7 @@ export function App() {
                   Antigravity
                 </span>{' '}
                 to your phone—turn sketches and ideas into working websites and apps, bring along your favourite
-                apps like Gmail, Notion, Supabase and LinkedIn, and launch from anywhere.
+                apps like Notion, Supabase, Slack and LinkedIn, and launch from anywhere.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
