@@ -26,13 +26,14 @@ export const FREE_FEATURES = [
   'Chat with Antigravity from your phone',
   'Cloud machine or your own computer',
   '1 running machine at a time',
-  '3 connected apps and MCP servers',
+  '1 connected app or MCP server',
   '5 skills per project',
   'Live preview links',
 ];
 
 export const PREMIUM_FEATURES = [
   'Everything in Free, with no limits',
+  'Unlimited connected apps and MCP servers',
   'Premium home with Projects and Artifacts',
   'Artifacts kept in your own private GitHub repo',
   'Several chats working in the background',

@@ -1,63 +1,34 @@
 import { useState } from 'react';
-import {
-  Blocks,
-  KeyRound,
-  Lock,
-  Sparkles,
-  Database,
-  Mail,
-  FileText,
-  Triangle,
-  GitBranch,
-  Bug,
-  CreditCard,
-  Zap,
-  Flame,
-  BookOpen,
-  Plug,
-} from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Diamond, KeyRound, Lock, Plug, Sparkles } from 'lucide-react';
 import {
   ECOSYSTEM_APPS,
   type EcosystemApp,
   type IntegrationCategory,
 } from '../data/landingData';
+import { BrandLogo } from './BrandLogo';
+import { ConnectedAppsHub } from './ConnectedAppsHub';
 
 const CATEGORIES: IntegrationCategory[] = [
   'All',
-  'Docs & Email',
-  'Hosting & Code',
-  'Data & Storage',
-  'Tasks & Payments',
+  'Productivity',
+  'Team & social',
+  'Build & ship',
+  'Data & payments',
 ];
 
-function BrandIcon({ id, color }: { id: string; color: string }) {
-  const props = { className: 'h-4 w-4 shrink-0', style: { color }, 'aria-hidden': true as const };
-  switch (id) {
-    case 'notion':
-      return <FileText {...props} />;
-    case 'gmail':
-      return <Mail {...props} />;
-    case 'vercel':
-      return <Triangle {...props} />;
-    case 'supabase':
-      return <Database {...props} />;
-    case 'github':
-      return <GitBranch {...props} />;
-    case 'linear':
-      return <Blocks {...props} />;
-    case 'stripe':
-      return <CreditCard {...props} />;
-    case 'sentry':
-      return <Bug {...props} />;
-    case 'neon':
-      return <Zap {...props} />;
-    case 'firebase':
-      return <Flame {...props} />;
-    case 'context7':
-      return <BookOpen {...props} />;
-    default:
-      return <Plug {...props} />;
+function AppLogo({ id, size }: { id: EcosystemApp['id']; size: number }) {
+  if (id === 'context7' || id === 'custom-mcp') {
+    const Glyph = id === 'context7' ? BookOpen : Plug;
+    return (
+      <span
+        className="inline-flex shrink-0 items-center justify-center rounded-[28%] border border-[#a8c7fa]/30 bg-[#1f3155]"
+        style={{ width: size, height: size }}
+      >
+        <Glyph className="text-[#a8c7fa]" style={{ width: size * 0.5, height: size * 0.5 }} aria-hidden="true" />
+      </span>
+    );
   }
+  return <BrandLogo id={id} size={size} />;
 }
 
 export function CompanionIntegrations() {
@@ -79,15 +50,16 @@ export function CompanionIntegrations() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#a8c7fa]/30 bg-[#1f3155] px-3.5 py-1 text-xs font-semibold text-[#a8c7fa]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Your full AI companion
+              Connected apps &amp; MCPs
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-              Connect your favourite apps and tools in one place
+              Bring your favourite apps with you to{' '}
+              <span translate="no" className="text-[#a8c7fa]">Antigravity</span>
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#9ba0a9]">
-              Enjoy seamless connectivity right inside Antigravity. Link Notion, Gmail, Vercel,
-              Supabase, and your team’s MCP apps so your phone works like a complete studio—helping
-              you build and collaborate faster.
+              Stay on top of your productivity. Connect Gmail, Notion, Supabase, LinkedIn, Slack and
+              any MCP server, and Antigravity reads your inbox, notes and data, builds what you asked
+              for, and posts the update—all from one chat on your phone.
             </p>
           </div>
 
@@ -97,16 +69,37 @@ export function CompanionIntegrations() {
           </div>
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[#33363d] bg-[#121317]">
-          <img
-            src="/images/connected-apps-hub.webp"
-            alt="Pocket IDE phone hub connected to Notion, Gmail, Vercel, and Supabase"
-            width={1000}
-            height={562}
-            loading="lazy"
-            decoding="async"
-            className="mx-auto aspect-video max-h-[460px] w-full object-contain"
-          />
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#33363d] bg-[radial-gradient(ellipse_at_center,#1a2132_0%,#121317_70%)] px-2 py-4 sm:px-6 sm:py-6">
+          <ConnectedAppsHub />
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="flex min-w-0 items-start gap-3 rounded-xl border border-[#33363d] bg-[#121317] p-4">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#26282e]">
+              <Check className="h-4 w-4 text-[#6dd58c]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-[#e6e7eb]">Free: your favourite app</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#9ba0a9]">
+                Connect one app or MCP server at a time. Swap it whenever you like.
+              </p>
+            </div>
+          </div>
+          <a
+            href="/premium"
+            className="group flex min-w-0 items-start gap-3 rounded-xl border border-[#f5c451]/40 bg-[#2a2415] p-4 transition-colors hover:border-[#f5c451]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c451]"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f5c451]/15">
+              <Diamond className="h-4 w-4 text-[#f5c451]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-[#e6e7eb]">Premium: all of them, at once</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#9ba0a9]">
+                Unlimited connected apps and MCP servers, working together in every chat.
+              </p>
+            </div>
+            <ArrowRight className="mt-2.5 h-4 w-4 shrink-0 text-[#f5c451] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </div>
 
         <div
@@ -137,7 +130,7 @@ export function CompanionIntegrations() {
 
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
               {filteredApps.map((app) => {
                 const isSelected = selectedApp.id === app.id;
                 return (
@@ -152,10 +145,8 @@ export function CompanionIntegrations() {
                     }`}
                   >
                     <div className="flex w-full items-center justify-between gap-2">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#33363d] bg-[#1b1c21]">
-                        <BrandIcon id={app.id} color={app.badgeColor} />
-                      </span>
-                      <span className="truncate rounded bg-[#26282e] px-2 py-0.5 text-[10px] font-medium text-[#9ba0a9]">
+                      <AppLogo id={app.id} size={34} />
+                      <span className="hidden truncate rounded bg-[#26282e] px-2 py-0.5 text-[10px] font-medium text-[#9ba0a9] sm:inline">
                         {app.connectionType}
                       </span>
                     </div>
@@ -165,7 +156,7 @@ export function CompanionIntegrations() {
                     >
                       {app.name}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9ba0a9]">
+                    <p className="mt-1 hidden text-xs leading-relaxed text-[#9ba0a9] sm:line-clamp-2">
                       {app.summary}
                     </p>
                   </button>
@@ -181,9 +172,7 @@ export function CompanionIntegrations() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#a8c7fa]/30 bg-[#1f3155]">
-                    <BrandIcon id={selectedApp.id} color={selectedApp.badgeColor} />
-                  </span>
+                  <AppLogo id={selectedApp.id} size={40} />
                   <div className="min-w-0">
                     <h3 translate="no" className="truncate text-lg font-bold text-[#e6e7eb]">
                       {selectedApp.name}
@@ -208,8 +197,9 @@ export function CompanionIntegrations() {
             </div>
 
             <div className="mt-6 border-t border-[#33363d] pt-4 text-xs leading-relaxed text-[#9ba0a9]">
-              Works seamlessly whether you are building in the cloud or connected to your home
-              computer—helping you get more done from one mobile chat.
+              Works the same whether you build in the cloud or on your own computer. Your
+              sign-ins stay locked on your phone and are sent, end-to-end encrypted, only to the
+              machine running your chat.
             </div>
           </div>
         </div>

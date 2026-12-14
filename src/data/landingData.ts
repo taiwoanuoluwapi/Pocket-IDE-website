@@ -1,3 +1,5 @@
+import type { BrandId } from './brands';
+
 export type ComputeTarget = 'cloud' | 'local';
 export type PhoneTab = 'chat' | 'pages' | 'preview';
 
@@ -44,129 +46,145 @@ export const CONNECTOR_COMMANDS = [
 
 export type IntegrationCategory =
   | 'All'
-  | 'Docs & Email'
-  | 'Hosting & Code'
-  | 'Data & Storage'
-  | 'Tasks & Payments';
+  | 'Productivity'
+  | 'Team & social'
+  | 'Build & ship'
+  | 'Data & payments';
 
 export interface EcosystemApp {
-  id: string;
+  /** A brand in data/brands.ts, or one of the two non-brand entries. */
+  id: BrandId | 'context7' | 'custom-mcp';
   name: string;
   category: Exclude<IntegrationCategory, 'All'>;
   connectionType: string;
   summary: string;
   exampleAction: string;
-  badgeColor: string;
 }
+
+/** How each app connects. Built-in sign-ins are listed in the app; the rest are added by their MCP server address. */
+const SIGN_IN = 'One-tap sign-in';
+const MCP = 'Add its MCP server';
 
 export const ECOSYSTEM_APPS: EcosystemApp[] = [
   {
+    id: 'gmail',
+    name: 'Gmail',
+    category: 'Productivity',
+    connectionType: MCP,
+    summary: 'Pull client feedback and requests out of your inbox and turn them into real changes.',
+    exampleAction: 'Read the latest email from Ada about the booking page and make the changes she asked for.',
+  },
+  {
     id: 'notion',
     name: 'Notion',
-    category: 'Docs & Email',
-    connectionType: 'One-tap sign-in',
-    summary: 'Turn your Notion notes, product ideas, and checklists straight into working pages.',
+    category: 'Productivity',
+    connectionType: SIGN_IN,
+    summary: 'Turn your Notion notes, product ideas and checklists straight into working pages.',
     exampleAction: 'Take my Notion launch notes and turn them into a clean pricing page.',
-    badgeColor: '#e6e7eb',
   },
   {
-    id: 'gmail',
-    name: 'Gmail & Google Drive',
-    category: 'Docs & Email',
-    connectionType: 'Google account',
-    summary: 'Bring client feedback, docs, and attachments into your phone chat effortlessly.',
-    exampleAction: 'Use the feedback notes and PDF I attached to update the welcome screen.',
-    badgeColor: '#f2b8b5',
+    id: 'googlecalendar',
+    name: 'Google Calendar',
+    category: 'Productivity',
+    connectionType: MCP,
+    summary: 'Plan builds around your day and let Antigravity check what is due before it starts.',
+    exampleAction: 'What is on my calendar tomorrow? Ship the landing page fixes before the 2pm demo.',
   },
   {
-    id: 'vercel',
-    name: 'Vercel',
-    category: 'Hosting & Code',
-    connectionType: 'Auto-publish',
-    summary: 'Put your website online automatically with a shareable link every time you save.',
-    exampleAction: 'Publish my updated storefront and give me the live link to test on my phone.',
-    badgeColor: '#e6e7eb',
+    id: 'linkedin',
+    name: 'LinkedIn',
+    category: 'Team & social',
+    connectionType: MCP,
+    summary: 'Share what you shipped the moment it is live, written from what actually changed.',
+    exampleAction: 'Draft a short LinkedIn post announcing today’s release, with the live link.',
   },
   {
-    id: 'supabase',
-    name: 'Supabase',
-    category: 'Data & Storage',
-    connectionType: 'Guided connect',
-    summary: 'Save user sign-ups, bookings, and app data without managing any server yourself.',
-    exampleAction: 'Add a waitlist sign-up form and store entries safely in Supabase.',
-    badgeColor: '#6dd58c',
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    category: 'Hosting & Code',
-    connectionType: 'Built-in sync',
-    summary: 'Keep every version of your project backed up safely so you never lose your work.',
-    exampleAction: 'Save today’s changes to my project history with a clear summary.',
-    badgeColor: '#a8c7fa',
+    id: 'slack',
+    name: 'Slack',
+    category: 'Team & social',
+    connectionType: MCP,
+    summary: 'Pick up requests from your team channels and post updates when the work is done.',
+    exampleAction: 'Check #product for the latest bug report, fix it, and reply in the thread.',
   },
   {
     id: 'linear',
     name: 'Linear',
-    category: 'Tasks & Payments',
-    connectionType: 'One-tap sign-in',
+    category: 'Team & social',
+    connectionType: SIGN_IN,
     summary: 'Pick tasks from your team board, finish the build, and keep everyone updated.',
     exampleAction: 'Check our open onboarding task in Linear and build the updated form.',
-    badgeColor: '#a8c7fa',
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    category: 'Data & payments',
+    connectionType: SIGN_IN,
+    summary: 'Save sign-ups, bookings and app data without managing any server yourself.',
+    exampleAction: 'Add a waitlist sign-up form and store entries safely in Supabase.',
   },
   {
     id: 'stripe',
     name: 'Stripe',
-    category: 'Tasks & Payments',
-    connectionType: 'One-tap sign-in',
-    summary: 'Add checkout pages, pricing tiers, and test payments to launch your product.',
+    category: 'Data & payments',
+    connectionType: SIGN_IN,
+    summary: 'Add checkout pages, pricing tiers and test payments to launch your product.',
     exampleAction: 'Create a simple Pro plan checkout page and test it before going live.',
-    badgeColor: '#a8c7fa',
-  },
-  {
-    id: 'sentry',
-    name: 'Sentry',
-    category: 'Tasks & Payments',
-    connectionType: 'One-tap sign-in',
-    summary: 'Spot any broken button or error on your live site and fix it in minutes.',
-    exampleAction: 'Check why visitors saw an error on checkout and fix it right away.',
-    badgeColor: '#f5c451',
   },
   {
     id: 'neon',
     name: 'Neon',
-    category: 'Data & Storage',
-    connectionType: 'One-tap sign-in',
-    summary: 'Store your app’s data in fast cloud databases ready for your next big idea.',
-    exampleAction: 'Set up a clean database space to test our new booking calendar.',
-    badgeColor: '#6dd58c',
+    category: 'Data & payments',
+    connectionType: SIGN_IN,
+    summary: 'Store your app’s data in fast cloud Postgres, with a branch for every experiment.',
+    exampleAction: 'Set up a clean database branch to test our new booking calendar.',
   },
   {
-    id: 'firebase',
-    name: 'Firebase',
-    category: 'Data & Storage',
-    connectionType: 'Quick key setup',
-    summary: 'Power logins, user profiles, and live data updates for mobile and web apps.',
-    exampleAction: 'Check our sign-in flow and make sure user profiles save properly.',
-    badgeColor: '#f5c451',
+    id: 'vercel',
+    name: 'Vercel',
+    category: 'Build & ship',
+    connectionType: SIGN_IN,
+    summary: 'Put your website online with a shareable link, and check deploys and logs.',
+    exampleAction: 'Publish my updated storefront and give me the live link to test on my phone.',
   },
   {
-    id: 'context7',
-    name: 'Live Docs Helper',
-    category: 'Docs & Email',
-    connectionType: 'Always ready',
-    summary: 'Helps your AI companion use the newest guides so everything works smoothly.',
-    exampleAction: 'Use the newest mobile layout guide when building my homepage.',
-    badgeColor: '#6dd58c',
+    id: 'github',
+    name: 'GitHub',
+    category: 'Build & ship',
+    connectionType: 'Built in',
+    summary: 'Every project lives in your own GitHub repo, so every version is backed up.',
+    exampleAction: 'Save today’s changes to my project history with a clear summary.',
+  },
+  {
+    id: 'sentry',
+    name: 'Sentry',
+    category: 'Build & ship',
+    connectionType: SIGN_IN,
+    summary: 'Spot broken buttons and errors on your live site and fix them in minutes.',
+    exampleAction: 'Check why visitors saw an error on checkout and fix it right away.',
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    category: 'Build & ship',
+    connectionType: MCP,
+    summary: 'Build screens from your Figma frames, with the real colours, spacing and type.',
+    exampleAction: 'Build the sign-up screen from my Figma file, matching the design exactly.',
   },
   {
     id: 'custom-mcp',
-    name: 'Your Own Apps & MCPs',
-    category: 'Hosting & Code',
-    connectionType: 'Connect any tool',
-    summary: 'Plug in other tools and MCP apps your team uses so everything works together.',
-    exampleAction: 'Connect my custom workspace tool so my phone companion stays in sync.',
-    badgeColor: '#a8c7fa',
+    name: 'Any MCP server',
+    category: 'Build & ship',
+    connectionType: 'Paste an address',
+    summary: 'Got a tool with an MCP server? Paste its address, sign in if it asks, and it just works.',
+    exampleAction: 'Use our internal analytics MCP to check last week’s sign-ups, then update the dashboard.',
+  },
+  {
+    id: 'context7',
+    name: 'Live docs helper',
+    category: 'Build & ship',
+    connectionType: 'Free on every plan',
+    summary: 'Antigravity reads the newest library docs, so the code it writes is up to date.',
+    exampleAction: 'Use the newest Expo docs when you add push notifications.',
   },
 ];
 
@@ -360,8 +378,8 @@ export const FAQ_ROWS = [
     a: 'No. Pocket IDE is built so beginners, founders, and experienced builders alike can describe what they want in plain language right from their phone—with cloud workspaces doing the heavy lifting.',
   },
   {
-    q: 'How does connecting my favorite apps like Notion, Gmail, Vercel, or Supabase work?',
-    a: 'Inside Pocket IDE, open Integrations and sign in with one tap. Your AI companion inside Antigravity can then read your notes, check tasks, update data, and publish live websites while keeping your sign-in details locked safely on your phone.',
+    q: 'How does connecting apps like Gmail, Notion, Supabase or LinkedIn work?',
+    a: 'Inside Pocket IDE, open Integrations. Notion, Supabase, Vercel, Linear, Stripe, Sentry and Neon are one tap: you sign in on their own page. For anything else with an MCP server (Gmail, Slack, LinkedIn, Figma, your own tools), paste its address and sign in if it asks. Antigravity can then read your notes, check tasks, update data and publish live websites, while your sign-ins stay locked on your phone. The free plan connects one app at a time; Premium connects as many as you like.',
   },
   {
     q: 'What if I already have a computer at home and want to use it on the go?',
@@ -373,7 +391,7 @@ export const FAQ_ROWS = [
   },
   {
     q: 'Is Pocket IDE free?',
-    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, a handful of connected apps and skills). Premium is billed weekly, monthly (₦7,000) or yearly (₦70,000) and removes the limits, adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
+    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, one connected app or MCP server, five skills per project). Premium is billed weekly, monthly (₦7,000) or yearly (₦70,000) and removes the limits (connect as many apps and MCP servers as you like), adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
   },
   {
     q: 'Does Premium include Antigravity?',
