@@ -130,7 +130,7 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
             <ol className="list-decimal space-y-1.5 pl-4">
               <li>Install the Pocket IDE app on your phone and sign in.</li>
               <li>
-                Start a new project or pick an existing one, then connect Notion, Gmail, Vercel, or
+                Start a new project or pick an existing one, then connect Notion, Linear, Vercel, or
                 Supabase under <strong className="text-[#e6e7eb]">Integrations</strong>.
               </li>
               <li>

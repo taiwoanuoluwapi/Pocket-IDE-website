@@ -63,3 +63,20 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Connected-apps illustration */
+@keyframes hub-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes hub-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes hub-breathe {
+  0%, 100% { stroke-opacity: 0.85; }
+  50% { stroke-opacity: 0.4; }
+}
+.hub-flow { animation: hub-flow 3.2s linear infinite; }
+.hub-float { animation: hub-float 5s ease-in-out infinite; }
+.hub-breathe { animation: hub-breathe 3.6s ease-in-out infinite; }

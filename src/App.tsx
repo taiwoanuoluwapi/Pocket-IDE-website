@@ -52,8 +52,8 @@ export function App() {
                 <span translate="no" className="font-semibold text-[#e6e7eb]">
                   Antigravity
                 </span>{' '}
-                to your phone—turn sketches and ideas into working websites and apps, connect tools
-                like Notion, Gmail, Vercel, and Supabase, and launch from anywhere.
+                to your phone—turn sketches and ideas into working websites and apps, bring along your favourite
+                apps like Notion, Supabase, Slack and LinkedIn, and launch from anywhere.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
