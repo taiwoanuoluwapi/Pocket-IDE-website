@@ -49,7 +49,7 @@ export function PricingSection() {
             name="Premium"
             price={label}
             per={price.per}
-            note={price.note ?? 'cancel anytime'}
+            note={price.note ?? 'renewal can be turned off'}
             features={PREMIUM_FEATURES}
             cta={
               <a

@@ -36,19 +36,21 @@ export function TermsPage() {
       <Section title="Premium">
         <p>
           Premium is billed weekly, monthly (₦7,000) or yearly (₦70,000) (the amount shown at checkout is what you pay). It removes the Free plan&apos;s
-          limits and adds Premium features in the app. Payment is taken by Paystack and renews automatically at the end of each period
-          until you cancel.
+          limits and adds Premium features in the app. Each payment is a single payment through Paystack, by card, bank transfer, USSD
+          or any other method Paystack offers, and buys one period of Premium. If you pay by card, Paystack keeps the card so that
+          Premium renews automatically at the end of each period; if you pay another way, we remind you before Premium ends.
         </p>
         <p>
-          You can cancel at any time from your <a href="/account" className="text-[#a8c7fa] underline">account page</a> (Manage
-          subscription). Premium then stays on until the end of the time you have paid for, and you won&apos;t be charged again.
+          You can turn automatic renewal off, or remove your saved card, at any time from your{' '}
+          <a href="/account" className="text-[#a8c7fa] underline">account page</a>. Premium then stays on until the end of the time
+          you have paid for, and your card won&apos;t be charged again. Renewing early adds a full period to the time you have left.
         </p>
       </Section>
 
       <Section title="No refunds">
         <p>
-          All payments are final and are not refunded, including for a period you only partly used. You can cancel at any time so the
-          next payment isn&apos;t taken, and Premium stays on until the end of the period you paid for. If you were charged twice or
+          All payments are final and are not refunded, including for a period you only partly used. You can turn automatic renewal
+          off at any time so the next payment isn&apos;t taken, and Premium stays on until the end of the period you paid for. If you were charged twice or
           charged by mistake, {contact} and we will sort it out.
         </p>
       </Section>
@@ -74,7 +76,8 @@ export function PrivacyPage() {
       <Section title="What we keep">
         <p>
           When you sign in with GitHub we receive your GitHub user id, username, name and public email address. For Premium we keep
-          your plan, when it renews or ends, the email used for receipts and Paystack&apos;s reference for your subscription.
+          your plan, when it renews or ends, the email used for receipts and Paystack&apos;s payment references. If you pay by card we also keep Paystack&apos;s
+          reusable code for that card, its brand, last four digits and expiry date, so it can be charged when Premium renews.
         </p>
         <p className="mt-3">
           To count how many people use Pocket IDE, the app tells us once a day that your GitHub account opened it. We keep your GitHub
@@ -86,7 +89,11 @@ export function PrivacyPage() {
       </Section>
 
       <Section title="Payments">
-        <p>Card details go straight to Paystack, which processes the payment. We never see or store your card number.</p>
+        <p>
+          Card details go straight to Paystack, which processes the payment. We never see or store your full card number; we only
+          keep the code Paystack gives us to charge the same card again when Premium renews, which you can remove from your account
+          page.
+        </p>
       </Section>
 
       <Section title="Your code and chats">
@@ -98,7 +105,7 @@ export function PrivacyPage() {
 
       <Section title="Your choices">
         <p>
-          You can sign out at any time. To have your account data deleted, {contact}; an active subscription is cancelled first.
+          You can sign out at any time. To have your account data deleted, {contact}; any saved card is removed and automatic renewal stops first.
         </p>
       </Section>
     </PageShell>

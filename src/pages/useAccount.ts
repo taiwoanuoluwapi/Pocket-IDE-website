@@ -7,7 +7,7 @@ export function useAccount() {
   const [ent, setEnt] = useState<Entitlement | null>(null);
 
   const refresh = useCallback(async (u: User | null) => {
-    setEnt(u ? await loadEntitlement().catch(() => ({ premium: false, active: false, endingSoon: false, paymentFailed: false })) : null);
+    setEnt(u ? await loadEntitlement().catch(() => ({ premium: false, active: false, endingSoon: false, paymentFailed: false, autoRenew: false, card: null })) : null);
   }, []);
 
   useEffect(

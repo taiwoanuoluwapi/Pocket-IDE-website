@@ -382,7 +382,7 @@ export const FAQ_ROWS = [
     a: 'No. Pocket IDE works with your own Antigravity account and plan. Premium pays for Pocket IDE features only; it does not include, share or resell an Antigravity or Google subscription.',
   },
   {
-    q: 'How do I cancel Premium, and are payments refundable?',
-    a: 'Open your account page on this website and choose Manage subscription to update your card or cancel. Premium stays on until the end of the time you already paid for. Payments are not refunded, but you can cancel at any time so you aren\'t charged again. See the Terms for details.',
+    q: 'How do I pay, and can I stop renewing?',
+    a: 'Pay once with card, bank transfer, USSD or any other method Paystack offers. If you pay by card, Premium renews by itself; turn that off or remove the card on your account page at any time. Paid another way? We remind you before Premium ends so you can renew. Premium stays on until the end of the time you paid for, and payments are not refunded. See the Terms for details.',
   },
 ];

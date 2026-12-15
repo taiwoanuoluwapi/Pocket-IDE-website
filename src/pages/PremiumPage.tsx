@@ -111,7 +111,7 @@ export function PremiumPage() {
               Premium within a minute.
             </Notice>
             <a href="/account" className={secondaryButton}>
-              Manage your subscription
+              Manage Premium
             </a>
           </div>
         ) : (
@@ -163,7 +163,9 @@ export function PremiumPage() {
                 </button>
                 <p className="flex items-start gap-2 text-xs leading-relaxed text-[#9ba0a9]">
                   <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Card payment is handled by Paystack; we never see your card. Renews every {PRICE[period].per} until you cancel. Payments are non-refundable; see the{' '}
+                  Pay once with card, bank transfer, USSD or any method Paystack offers; we never see your card. Pay by card and
+                  Premium renews every {PRICE[period].per} by itself (turn it off any time); otherwise we remind you before it ends.
+                  Payments are non-refundable; see the{' '}
                   <a href="/terms" className="underline hover:text-[#e6e7eb]">terms</a>.
                 </p>
               </div>

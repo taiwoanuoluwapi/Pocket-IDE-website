@@ -87,12 +87,24 @@ export interface Entitlement {
   endingSoon: boolean;
   /** The last renewal charge failed. */
   paymentFailed: boolean;
+  /** Renews by charging the saved card. */
+  autoRenew: boolean;
+  /** The saved card, if any. Only these display details ever reach the browser. */
+  card: SavedCard | null;
+}
+
+export interface SavedCard {
+  brand: string;
+  last4: string;
+  expMonth: string;
+  expYear: string;
 }
 
 export async function loadEntitlement(): Promise<Entitlement> {
   const d = await call<{
     premium: boolean; plan: Period | null; paidUntil: string | null; expiresAt: string | null; cancelled: boolean; active: boolean;
     daysLeft: number | null; endingSoon: boolean; paymentFailed: boolean;
+    autoRenew?: boolean; card?: SavedCard | null;
   }>({ action: 'status' });
   return {
     premium: !!d.premium,
@@ -104,6 +116,8 @@ export async function loadEntitlement(): Promise<Entitlement> {
     daysLeft: d.daysLeft ?? undefined,
     endingSoon: !!d.endingSoon,
     paymentFailed: !!d.paymentFailed,
+    autoRenew: !!d.autoRenew,
+    card: d.card ?? null,
   };
 }
 
@@ -120,11 +134,13 @@ export function priceLabel(plans: Partial<Record<Period, PlanPrice>> | null, per
   const p = plans?.[period];
   return p ? formatPrice(p) : fallback;
 }
-export const startCheckout = (input: { period: Period; email?: string }) =>
+/** One payment for one period, by any method Paystack offers. `renew` adds time to Premium that is still on. */
+export const startCheckout = (input: { period: Period; email?: string; renew?: boolean }) =>
   call<{ url: string; reference: string }>({ action: 'checkout', ...input });
 export const confirmCheckout = (input: { reference: string }) =>
   call<{ premium: boolean; status?: string }>({ action: 'confirm', ...input });
-export const manageBilling = () => call<{ url: string }>({ action: 'manage' });
+export const setAutoRenew = (on: boolean) => call<{ autoRenew: boolean }>({ action: 'auto_renew', on });
+export const removeCard = () => call<{ ok: boolean }>({ action: 'remove_card' });
 
 /** "$4.99", "₦7,500" — Paystack amounts are in the smallest unit. */
 export function formatPrice(p: PlanPrice) {
