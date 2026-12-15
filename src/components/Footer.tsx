@@ -33,7 +33,7 @@ export function Footer() {
             GitHub Releases
           </a>
           <a
-            href={REPO_LINKS.connectorDir}
+            href={REPO_LINKS.connectorPage}
             target="_blank"
             rel="noreferrer"
             className="rounded transition-colors hover:text-[#e6e7eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"

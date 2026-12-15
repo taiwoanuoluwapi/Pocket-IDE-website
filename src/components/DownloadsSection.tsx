@@ -100,17 +100,7 @@ export function DownloadsSection() {
             <div className="mt-6 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs leading-relaxed text-[#9ba0a9]">
               <p className="font-semibold text-[#e6e7eb]">Using an iPhone or iPad?</p>
               <p className="mt-1 break-words">
-                You can build the iOS app directly from{' '}
-                <a
-                  href={REPO_LINKS.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  translate="no"
-                  className="break-all font-medium text-[#a8c7fa] underline decoration-[#a8c7fa]/40 underline-offset-2 hover:text-[#bdd6fc]"
-                >
-                  our repository
-                </a>{' '}
-                or run it on the web while away from a desk.
+                Pocket IDE is on Android for now.
               </p>
             </div>
           </article>
@@ -136,14 +126,14 @@ export function DownloadsSection() {
 
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a
-                  href={REPO_LINKS.connectorArchive}
+                  href={REPO_LINKS.connectorPage}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#a8c7fa] px-4 py-2.5 text-xs font-bold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Download Desktop Connector
                 </a>
                 <a
-                  href={REPO_LINKS.connectorDir}
+                  href={REPO_LINKS.connectorPage}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#33363d] bg-[#26282e] px-4 py-2.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto"

@@ -4,7 +4,7 @@
 export const SUPPORT_EMAIL: string = import.meta.env.VITE_SUPPORT_EMAIL ?? '';
 export const SUPPORT_URL = SUPPORT_EMAIL
   ? `mailto:${SUPPORT_EMAIL}`
-  : 'https://github.com/taiwoanuoluwapi/pocket-ide/issues';
+  : 'https://github.com/taiwoanuoluwapi/pocket-ide-releases/issues';
 
 export type Period = 'weekly' | 'monthly' | 'yearly';
 

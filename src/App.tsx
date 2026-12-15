@@ -126,7 +126,7 @@ export function App() {
                   Download Android APK
                 </a>
                 <a
-                  href={REPO_LINKS.connectorArchive}
+                  href={REPO_LINKS.connectorPage}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#a8c7fa]/40 bg-[#121317] px-6 py-3.5 text-sm font-semibold text-[#e6e7eb] transition-colors hover:bg-[#1b1c21] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] sm:w-auto"
                 >
                   Download Desktop Connector
