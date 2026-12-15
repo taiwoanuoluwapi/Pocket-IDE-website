@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { SUPPORT_URL } from '../lib/site';
 import { PageShell } from './PageShell';
 
-const UPDATED = '13 December 2026';
+const UPDATED = '15 December 2026';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -73,10 +73,16 @@ export function PrivacyPage() {
 
       <Section title="What we keep">
         <p>
-          When you sign in with GitHub we receive your GitHub user id, name and email address. For Premium we keep your plan, when it
-          renews or ends, the email used for receipts and Paystack&apos;s reference for your subscription. This is stored in Google
-          Firebase.
+          When you sign in with GitHub we receive your GitHub user id, username, name and public email address. For Premium we keep
+          your plan, when it renews or ends, the email used for receipts and Paystack&apos;s reference for your subscription.
         </p>
+        <p className="mt-3">
+          To count how many people use Pocket IDE, the app tells us once a day that your GitHub account opened it. We keep your GitHub
+          user id and username, your public email address if you have one, the kind of phone (Android or iPhone), the app version, and
+          the days you opened the app. We use this only to count users and see which versions are in use; we don&apos;t sell it or use
+          it for ads.
+        </p>
+        <p className="mt-3">This is stored with Supabase, our database provider.</p>
       </Section>
 
       <Section title="Payments">
