@@ -146,11 +146,11 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
                 Pair your Mac, Windows, or Linux computer
               </p>
               <a
-                href={REPO_LINKS.connectorArchive}
+                href={REPO_LINKS.connectorPage}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#a8c7fa] hover:underline"
               >
                 <Download className="h-3 w-3 shrink-0" aria-hidden="true" />
-                Download .zip
+                Download
               </a>
             </div>
 
@@ -174,7 +174,7 @@ export function EarlyAccessModal({ open, defaultMode, onClose }: EarlyAccessModa
                 {showCommands ? 'Hide terminal commands' : 'Show terminal commands'}
               </button>
               <a
-                href={REPO_LINKS.connectorDir}
+                href={REPO_LINKS.connectorPage}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-xs text-[#9ba0a9] hover:text-[#e6e7eb]"

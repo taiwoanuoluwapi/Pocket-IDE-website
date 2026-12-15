@@ -3,13 +3,17 @@ import type { BrandId } from './brands';
 export type ComputeTarget = 'cloud' | 'local';
 export type PhoneTab = 'chat' | 'pages' | 'preview';
 
+/** Downloads live in a public releases-only repo: the app's own repo is private. */
+const RELEASES = 'https://github.com/taiwoanuoluwapi/pocket-ide-releases/releases';
+
 export const REPO_LINKS = {
-  repo: 'https://github.com/taiwoanuoluwapi/pocket-ide',
-  latestApk: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/latest/download/pocket-ide.apk',
-  latestRelease: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases/latest',
-  allReleases: 'https://github.com/taiwoanuoluwapi/pocket-ide/releases',
-  connectorDir: 'https://github.com/taiwoanuoluwapi/pocket-ide/tree/main/connector',
-  connectorArchive: 'https://github.com/taiwoanuoluwapi/pocket-ide/archive/refs/heads/main.zip',
+  latestApk: `${RELEASES}/latest/download/pocket-ide.apk`,
+  latestRelease: `${RELEASES}/latest`,
+  allReleases: RELEASES,
+  /** The desktop connector's installers for Windows, Mac and Linux, with setup steps. */
+  connectorPage: `${RELEASES}/tag/desktop`,
+  /** The one-file connector, for people who'd rather run it with Node. */
+  connectorFile: `${RELEASES}/download/connector/pocket-connector.mjs`,
 };
 
 export const CONNECTOR_FRIENDLY_STEPS = [
@@ -33,14 +37,12 @@ export const CONNECTOR_COMMANDS = [
     command: 'curl -fsSL https://antigravity.google/cli/install.sh | bash && agy',
   },
   {
-    title: 'Download & install Connector',
-    command:
-      'git clone https://github.com/taiwoanuoluwapi/pocket-ide && cd pocket-ide/connector && npm install',
+    title: 'Download the Connector (one file, needs Node.js 20+)',
+    command: `curl -fsSLo ~/pocket-connector.mjs ${REPO_LINKS.connectorFile}`,
   },
   {
-    title: 'Share a project folder & start',
-    command:
-      'node bin/pocket-connector.mjs add-folder ~/projects/my-app && node bin/pocket-connector.mjs start',
+    title: 'Start it in your project folder',
+    command: 'cd ~/projects/my-app && node ~/pocket-connector.mjs',
   },
 ];
 
