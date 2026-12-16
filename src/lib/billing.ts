@@ -64,11 +64,14 @@ export async function signOut() {
   await sb().auth.signOut();
 }
 
-async function call<O>(body: Record<string, unknown>): Promise<O> {
+const call = <O>(body: Record<string, unknown>) => callFunction<O>('billing', body);
+
+/** Calls one of Pocket IDE's server functions, as the signed-in person when there is one. */
+export async function callFunction<O>(fn: 'billing' | 'affiliate', body: Record<string, unknown>): Promise<O> {
   const { data } = await sb().auth.getSession();
   const headers: Record<string, string> = { 'Content-Type': 'application/json', apikey: key! };
   if (data.session) headers.Authorization = `Bearer ${data.session.access_token}`;
-  const res = await fetch(`${url}/functions/v1/billing`, { method: 'POST', headers, body: JSON.stringify(body) });
+  const res = await fetch(`${url}/functions/v1/${fn}`, { method: 'POST', headers, body: JSON.stringify(body) });
   const out = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(out?.error || 'Something went wrong. Please try again.');
   return out as O;
