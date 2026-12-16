@@ -60,6 +60,12 @@ export async function signIn() {
   if (error) throw error;
 }
 
+/** Partners without GitHub: emails a one-time sign-in link that comes back to this page. */
+export async function sendSignInLink(email: string) {
+  const { error } = await sb().auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.href.split('#')[0], shouldCreateUser: true } });
+  if (error) throw error;
+}
+
 export async function signOut() {
   await sb().auth.signOut();
 }
