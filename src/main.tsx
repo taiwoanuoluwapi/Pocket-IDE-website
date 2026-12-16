@@ -10,8 +10,18 @@ const pages: Record<string, ReturnType<typeof lazy>> = {
   '/privacy': lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.PrivacyPage }))),
 };
 
+const InvitePage = lazy(() => import('./pages/InvitePage').then((m) => ({ default: m.InvitePage })));
+const AffiliatePage = lazy(() => import('./pages/AffiliatePage').then((m) => ({ default: m.AffiliatePage })));
+
 const path = location.pathname.replace(/\/+$/, '') || '/';
-const Page = pages[path];
+// Invite links (/r/CODE) and referral stats (/affiliates, /affiliates/CODE).
+const invite = path.match(/^\/r\/([^/]+)$/i);
+const affiliate = path.match(/^\/affiliates(?:\/([^/]+))?$/i);
+const Page = invite
+  ? () => <InvitePage rawCode={decodeURIComponent(invite[1])} />
+  : affiliate
+    ? () => <AffiliatePage rawCode={affiliate[1] ? decodeURIComponent(affiliate[1]) : undefined} />
+    : pages[path];
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
