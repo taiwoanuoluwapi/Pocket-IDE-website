@@ -92,7 +92,7 @@ function CodeStatsView({ code }: { code: string }) {
 
           <Card>
             <h2 className="text-base font-semibold">Sign-ups per week</h2>
-            <p className="mt-1 text-xs text-[#9ba0a9]">The last 12 weeks</p>
+            <p className="mt-1 text-xs text-[#9ba0a9]">{stats.signups ? 'The last 12 weeks' : 'No sign-ups yet. Each new one shows here.'}</p>
             <div className="mt-5 flex h-36 items-end gap-1.5" role="img" aria-label={`Sign-ups per week: ${stats.weekly.map((w) => w.signups).join(', ')}`}>
               {stats.weekly.map((w) => (
                 <div key={w.week} className="flex flex-1 flex-col items-center gap-1">
@@ -110,13 +110,11 @@ function CodeStatsView({ code }: { code: string }) {
           <Card>
             <h2 className="text-base font-semibold">Invite link</h2>
             <p className="mt-1 text-sm text-[#9ba0a9]">Anyone who joins through this link is counted for {stats.code}.</p>
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3">
-              <span className="flex-1 truncate font-mono text-sm">{inviteLink(stats.code)}</span>
-              <button type="button" onClick={copy} className={`${primaryButton} w-auto shrink-0 px-4 py-2`}>
-                {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-            </div>
+            <p className="mt-4 break-all rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3 font-mono text-sm">{inviteLink(stats.code)}</p>
+            <button type="button" onClick={copy} className={`${primaryButton} mt-3`}>
+              {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+              {copied ? 'Copied' : 'Copy invite link'}
+            </button>
           </Card>
         </div>
       )}
