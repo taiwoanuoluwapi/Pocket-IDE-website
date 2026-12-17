@@ -45,3 +45,44 @@ const KEY = 'pocketide:ref';
 /** The last invite this browser opened, so it's still there after the GitHub sign-in round trip. */
 export const rememberInvite = (code: string) => { try { localStorage.setItem(KEY, code); } catch { /* private mode */ } };
 export const rememberedInvite = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+
+// ---------- Dashboard (signed in) ----------
+
+export interface PayoutDetails {
+  bankName: string;
+  account: string | null;
+  accountName: string | null;
+  verified: boolean;
+  holdUntil: string | null;
+}
+
+export interface MyCode {
+  code: string;
+  kind: 'partner' | 'user';
+  displayName: string;
+  status: 'active' | 'paused' | 'retired';
+  stats: CodeStats | null;
+  payout: PayoutDetails | null;
+}
+
+export interface Dashboard {
+  me: { login: string | null; email: string | null; github: boolean };
+  canCreate: boolean;
+  codes: MyCode[];
+  claimable: { code: string; displayName: string }[];
+  /** True once Novac keys are set and bank accounts are checked by name. */
+  bankCheck: boolean;
+}
+
+export interface Bank {
+  name: string;
+  code: string | null;
+}
+
+export const loadDashboard = () => callFunction<Dashboard>('affiliate', { action: 'dashboard' });
+export const claimOwnership = (code: string) => callFunction<Dashboard>('affiliate', { action: 'claim_owner', code });
+export const createCode = (code: string) => callFunction<Dashboard>('affiliate', { action: 'create_code', code });
+export const setPaused = (code: string, paused: boolean) => callFunction<Dashboard>('affiliate', { action: 'set_status', code, paused });
+export const loadBanks = () => callFunction<{ checked: boolean; banks: Bank[] }>('affiliate', { action: 'banks' });
+export const savePayout = (input: { code: string; bankName: string; bankCode: string | null; accountNumber: string }) =>
+  callFunction<PayoutDetails>('affiliate', { action: 'save_payout', ...input });

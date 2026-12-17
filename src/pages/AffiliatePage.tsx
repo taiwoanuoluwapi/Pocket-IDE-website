@@ -32,6 +32,7 @@ function Lookup({ bad }: { bad: boolean }) {
           <button type="submit" className={primaryButton}><Search className="h-4 w-4" aria-hidden />See stats</button>
         </form>
       </Card>
+      <a href="/affiliates/dashboard" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-[#a8c7fa] hover:underline">Have a code? Open your referral dashboard</a>
     </PageShell>
   );
 }
