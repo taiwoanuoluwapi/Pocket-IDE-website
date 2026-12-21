@@ -10,11 +10,13 @@ import {
   ShieldCheck,
   ChevronDown,
   ChevronUp,
+  Globe,
 } from 'lucide-react';
 import {
   CONNECTOR_COMMANDS,
   CONNECTOR_FRIENDLY_STEPS,
   REPO_LINKS,
+  WEB_APP_URL,
 } from '../data/landingData';
 
 export function DownloadsSection() {
@@ -73,7 +75,7 @@ export function DownloadsSection() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#a8c7fa] px-4 py-3.5 text-center text-sm font-bold text-[#062e6f] transition-colors hover:bg-[#bdd6fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1b1c21]"
                 >
                   <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Download Android APK</span>
+                  <span>Download for Android</span>
                 </a>
 
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -97,11 +99,23 @@ export function DownloadsSection() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-[#33363d] bg-[#121317] p-4 text-xs leading-relaxed text-[#9ba0a9]">
-              <p className="font-semibold text-[#e6e7eb]">Using an iPhone or iPad?</p>
-              <p className="mt-1 break-words">
-                Pocket IDE is on Android for now.
+            <div className="mt-6 rounded-xl border border-[#33363d] bg-[#121317] p-4">
+              <p className="flex items-center gap-2 text-sm font-semibold text-[#e6e7eb]">
+                <Globe className="h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
+                On an iPhone or iPad?
               </p>
+              <p className="mt-1 break-words text-xs leading-relaxed text-[#9ba0a9]">
+                Use the web app in Safari. It works like the Android app, with nothing to install.
+              </p>
+              <a
+                href={WEB_APP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#33363d] bg-[#26282e] px-4 py-2.5 text-xs font-semibold text-[#e6e7eb] transition-colors hover:border-[#a8c7fa]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+              >
+                Open the web app
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#9ba0a9]" aria-hidden="true" />
+              </a>
             </div>
           </article>
 

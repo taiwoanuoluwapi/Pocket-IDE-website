@@ -6,6 +6,9 @@ export type PhoneTab = 'chat' | 'pages' | 'preview';
 /** Downloads live in a public releases-only repo: the app's own repo is private. */
 const RELEASES = 'https://github.com/taiwoanuoluwapi/pocket-ide-releases/releases';
 
+/** The browser version of the app, for iPhone and iPad until there's an iOS build. */
+export const WEB_APP_URL = 'https://app.getpocketide.xyz';
+
 export const REPO_LINKS = {
   latestApk: `${RELEASES}/latest/download/pocket-ide.apk`,
   latestRelease: `${RELEASES}/latest`,
