@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { REPO_LINKS, type ComputeTarget } from '../data/landingData';
+import { FESTIVE } from '../lib/season';
+import { SantaHat } from './festive/SantaHat';
 
 interface NavbarProps {
   /** Opens the connector guide. Pages without it link to the downloads section instead. */
@@ -32,6 +34,8 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           href="/"
           className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121317]"
         >
+          <span className="relative">
+          {FESTIVE && <SantaHat className="absolute -top-4 -left-3 z-10 h-7 w-8 -rotate-[18deg]" />}
           <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-[#a8c7fa]/40 bg-[#EAF3FF] shadow-xs">
             <svg viewBox="0 0 64 64" className="h-7 w-7" fill="none" aria-hidden="true">
               <circle cx="32" cy="34" r="22" stroke="#90C2FF" strokeWidth="1.5" />
@@ -41,6 +45,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
                 fill="#1D7AFC"
               />
             </svg>
+          </span>
           </span>
           <span translate="no" className="text-base font-bold tracking-tight text-[#e6e7eb]">
             Pocket IDE

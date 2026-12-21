@@ -2,6 +2,8 @@ import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { App } from './App';
+import { Snowfall } from './components/festive/Snowfall';
+import { FESTIVE } from './lib/season';
 
 const pages: Record<string, ReturnType<typeof lazy>> = {
   '/premium': lazy(() => import('./pages/PremiumPage').then((m) => ({ default: m.PremiumPage }))),
@@ -35,5 +37,6 @@ createRoot(document.getElementById('root')!).render(
     ) : (
       <App />
     )}
+    {FESTIVE && <Snowfall />}
   </StrictMode>,
 );

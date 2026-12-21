@@ -21,7 +21,7 @@ const returnedRef = params.get('reference') ?? params.get('trxref');
 export function PremiumPage() {
   const [period, setPeriod] = useState<Period>(() => {
     const p = params.get('period');
-    return isPeriod(p) ? p : 'yearly';
+    return isPeriod(p) ? p : 'weekly';
   });
   const [plans, setPlans] = useState<Partial<Record<Period, PlanPrice>> | null>(null);
   const { user, ent, reload } = useAccount();

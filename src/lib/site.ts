@@ -11,11 +11,10 @@ export type Period = 'weekly' | 'monthly' | 'yearly';
 export const PERIODS: readonly Period[] = ['weekly', 'monthly', 'yearly'];
 
 /**
- * Prices shown before the live prices load. Weekly has no fallback: its price
- * comes from its Paystack payment page through the billing server.
+ * Prices shown before the live prices load from the billing server.
  */
 export const PRICE: Record<Period, { label: string | null; per: string; name: string; note?: string }> = {
-  weekly: { label: null, per: 'week', name: 'Weekly' },
+  weekly: { label: '₦2,500', per: 'week', name: 'Weekly' },
   monthly: { label: '₦7,000', per: 'month', name: 'Monthly' },
   yearly: { label: '₦70,000', per: 'year', name: 'Yearly', note: 'about ₦5,833 a month, save 17%' },
 };

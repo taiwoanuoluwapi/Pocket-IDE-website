@@ -13,6 +13,7 @@ import { FaqSection } from './components/FaqSection';
 import { EarlyAccessModal } from './components/EarlyAccessModal';
 import { Footer } from './components/Footer';
 import { REPO_LINKS, type ComputeTarget } from './data/landingData';
+import { FESTIVE } from './lib/season';
 
 export function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -37,8 +38,14 @@ export function App() {
                 rel="noreferrer"
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#a8c7fa]/30 bg-[#1f3155] px-3.5 py-1.5 text-xs font-medium text-[#a8c7fa] transition-colors hover:border-[#a8c7fa]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
               >
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#6dd58c]" aria-hidden="true" />
-                <span className="truncate">Pocket IDE mobile release available now</span>
+                {FESTIVE ? (
+                  <span className="shrink-0 text-sm leading-none" aria-hidden="true">🎄</span>
+                ) : (
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#6dd58c]" aria-hidden="true" />
+                )}
+                <span className="truncate">
+                  {FESTIVE ? 'Season’s greetings · Keep building this Christmas' : 'Pocket IDE mobile release available now'}
+                </span>
                 <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
 
@@ -110,11 +117,12 @@ export function App() {
             <div className="flex flex-col justify-between gap-8 rounded-2xl border border-[#a8c7fa]/30 bg-[#1f3155] p-6 sm:p-12 lg:flex-row lg:items-center">
               <div className="min-w-0 max-w-xl">
                 <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
-                  Never pause a working session. Keep building on the go.
+                  {FESTIVE ? 'Away for the holidays? You can still build this Christmas.' : 'Never pause a working session. Keep building on the go.'}
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#e6e7eb]/85 sm:text-base">
-                  Build and ship products from anywhere in the world using just your phone—with your
-                  AI companion inside Antigravity and all your favourite tools connected.
+                  {FESTIVE
+                    ? 'From the dinner table to the family trip—ship that idea from your phone, with your AI companion inside Antigravity and all your favourite tools connected. Merry Christmas from Pocket IDE.'
+                    : 'Build and ship products from anywhere in the world using just your phone—with your AI companion inside Antigravity and all your favourite tools connected.'}
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">

@@ -4,9 +4,10 @@ import { REPO_LINKS } from '../data/landingData';
 import { billingReady, getPlans, priceLabel, type PlanPrice } from '../lib/billing';
 import { FREE_FEATURES, PREMIUM_FEATURES, PRICE, type Period } from '../lib/site';
 import { PeriodToggle } from './PeriodToggle';
+import { FESTIVE } from '../lib/season';
 
 export function PricingSection() {
-  const [period, setPeriod] = useState<Period>('yearly');
+  const [period, setPeriod] = useState<Period>('weekly');
   const [plans, setPlans] = useState<Partial<Record<Period, PlanPrice>> | null>(null);
   useEffect(() => {
     if (billingReady) getPlans().then(setPlans).catch(() => {});
@@ -19,7 +20,12 @@ export function PricingSection() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
-            <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">Free to start. Premium when you&apos;re ready.</h2>
+            {FESTIVE && (
+              <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#f28b82]/30 bg-[#3a1d1d] px-3 py-1 text-xs font-semibold text-[#f6aea9]">
+                <span aria-hidden="true">🎁</span> Holiday season · No break from building
+              </p>
+            )}
+            <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">{FESTIVE ? 'Unwrap more this Christmas. Free to start.' : <>Free to start. Premium when you&apos;re ready.</>}</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9ba0a9] sm:text-base">
               Pocket IDE works with your own Antigravity account. Premium pays for Pocket IDE features; it doesn&apos;t include an
               Antigravity or Google plan.
