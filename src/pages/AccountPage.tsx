@@ -100,8 +100,8 @@ export function AccountPage() {
                 <p className={label}>Payment</p>
                 {card ? (
                   <div className="mt-2 space-y-3">
-                    <div className="flex items-center gap-3 rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3">
-                      <CreditCard className="h-5 w-5 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
+                    <div className="flex items-center gap-3 rounded-xl border border-[#2f313b] bg-[#0e0f13] px-4 py-3">
+                      <CreditCard className="h-5 w-5 shrink-0 text-[#cdbdff]" aria-hidden="true" />
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold capitalize">
                           {card.brand} •••• {card.last4}
@@ -132,13 +132,13 @@ export function AccountPage() {
                             await reload();
                           })
                         }
-                        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1b1c21] disabled:opacity-60 ${
-                          renewOn ? 'bg-[#a8c7fa]' : 'bg-[#33363d]'
+                        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cdbdff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#17181e] disabled:opacity-60 ${
+                          renewOn ? 'bg-[#cdbdff]' : 'bg-[#2f313b]'
                         }`}
                       >
                         <span
                           className={`inline-block h-5 w-5 rounded-full transition-transform ${
-                            renewOn ? 'translate-x-6 bg-[#062e6f]' : 'translate-x-1 bg-[#9ba0a9]'
+                            renewOn ? 'translate-x-6 bg-[#2a1a66]' : 'translate-x-1 bg-[#9ba0a9]'
                           }`}
                         />
                       </button>
@@ -152,7 +152,7 @@ export function AccountPage() {
               </div>
             )}
 
-            <div className="flex flex-col gap-2.5 border-t border-[#33363d] pt-6">
+            <div className="flex flex-col gap-2.5 border-t border-[#2f313b] pt-6">
               {ent?.active ? (
                 <button type="button" disabled={!!busy} onClick={() => run('renew', renew)} className={primaryButton}>
                   {spin('renew') || <RefreshCw className="h-4 w-4" aria-hidden="true" />}

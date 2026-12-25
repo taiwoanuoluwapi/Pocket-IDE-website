@@ -8,7 +8,7 @@ import {
 } from '../lib/affiliate';
 
 const input =
-  'w-full rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3 text-[#e6e7eb] placeholder:text-[#9ba0a9] focus:border-[#a8c7fa] focus:outline-none';
+  'w-full rounded-xl border border-[#2f313b] bg-[#0e0f13] px-4 py-3 text-[#e6e7eb] placeholder:text-[#9ba0a9] focus:border-[#cdbdff] focus:outline-none';
 
 /**
  * /affiliates/dashboard: where code owners see their codes and numbers, make
@@ -38,7 +38,7 @@ export function AffiliateDashboardPage() {
             <p className="mt-2 text-sm text-[#9ba0a9]">Your codes, who joined with them, and where your rewards are paid.</p>
           </div>
           {user ? (
-            <button type="button" onClick={() => void signOut()} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#9ba0a9] hover:bg-[#26282e]">
+            <button type="button" onClick={() => void signOut()} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#9ba0a9] hover:bg-[#22232b]">
               <LogOut className="h-4 w-4" aria-hidden />Sign out
             </button>
           ) : null}
@@ -47,7 +47,7 @@ export function AffiliateDashboardPage() {
         {!billingReady ? (
           <Notice tone="error">The referral dashboard is not set up yet.</Notice>
         ) : user === undefined ? (
-          <div className="h-48 animate-pulse rounded-2xl bg-[#1b1c21]" aria-label="Loading" />
+          <div className="h-48 animate-pulse rounded-2xl bg-[#17181e]" aria-label="Loading" />
         ) : !user ? (
           <SignIn />
         ) : error ? (
@@ -56,7 +56,7 @@ export function AffiliateDashboardPage() {
             <button type="button" onClick={refresh} className={`${secondaryButton} mt-4`}>Try again</button>
           </Card>
         ) : !dash ? (
-          <div className="h-64 animate-pulse rounded-2xl bg-[#1b1c21]" aria-label="Loading" />
+          <div className="h-64 animate-pulse rounded-2xl bg-[#17181e]" aria-label="Loading" />
         ) : (
           <Signed dash={dash} setDash={setDash} />
         )}
@@ -113,7 +113,7 @@ function Signed({ dash, setDash }: { dash: Dashboard; setDash: (d: Dashboard) =>
 
       {dash.claimable.map((c) => (
         <Card key={c.code}>
-          <p className="text-sm font-semibold text-[#a8c7fa]">A partner code is waiting for you</p>
+          <p className="text-sm font-semibold text-[#cdbdff]">A partner code is waiting for you</p>
           <h2 className="mt-1 text-xl font-semibold">{c.displayName} · <span className="font-mono">{c.code}</span></h2>
           <p className="mt-2 text-sm text-[#9ba0a9]">Pocket IDE set this code up for {who}. Claim it to see its numbers and add payout details.</p>
           <button type="button" onClick={() => void claim(c.code)} className={`${primaryButton} mt-4`}><ShieldCheck className="h-4 w-4" aria-hidden />Claim {c.code}</button>
@@ -168,7 +168,7 @@ function CodeCard({ code, bankCheck, setDash }: { code: MyCode; bankCheck: boole
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="font-mono text-sm font-semibold tracking-wider text-[#a8c7fa]">{code.code}</p>
+          <p className="font-mono text-sm font-semibold tracking-wider text-[#cdbdff]">{code.code}</p>
           <h2 className="mt-1 text-xl font-semibold">{code.displayName}</h2>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${paused ? 'bg-[#3a3016] text-[#e8c66a]' : 'bg-[#173823] text-[#6dd58c]'}`}>
@@ -178,14 +178,14 @@ function CodeCard({ code, bankCheck, setDash }: { code: MyCode; bankCheck: boole
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {numbers.map(([label, n]) => (
-          <div key={label} className="rounded-xl border border-[#33363d] bg-[#121317] p-3">
+          <div key={label} className="rounded-xl border border-[#2f313b] bg-[#0e0f13] p-3">
             <p className="text-2xl font-semibold tabular-nums">{n.toLocaleString()}</p>
             <p className="mt-1 text-xs text-[#9ba0a9]">{label}</p>
           </div>
         ))}
       </div>
 
-      <p className="mt-5 break-all rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3 font-mono text-sm">{inviteLink(code.code)}</p>
+      <p className="mt-5 break-all rounded-xl border border-[#2f313b] bg-[#0e0f13] px-4 py-3 font-mono text-sm">{inviteLink(code.code)}</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         <button type="button" onClick={copy} className={primaryButton}>
           {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}{copied ? 'Copied' : 'Copy invite link'}
@@ -230,8 +230,8 @@ function PayoutForm({ code, bankCheck }: { code: MyCode; bankCheck: boolean }) {
   };
 
   return (
-    <div className="mt-6 border-t border-[#33363d] pt-5">
-      <h3 className="flex items-center gap-2 text-base font-semibold"><Landmark className="h-4 w-4 text-[#a8c7fa]" aria-hidden />Payout account</h3>
+    <div className="mt-6 border-t border-[#2f313b] pt-5">
+      <h3 className="flex items-center gap-2 text-base font-semibold"><Landmark className="h-4 w-4 text-[#cdbdff]" aria-hidden />Payout account</h3>
       {saved && !editing ? (
         <div className="mt-3 space-y-3">
           <p className="text-sm">{saved.bankName} · <span className="font-mono">{saved.account}</span>{saved.accountName ? ` · ${saved.accountName}` : ''}</p>

@@ -62,7 +62,7 @@ export function InvitePage({ rawCode }: { rawCode: string }) {
       {error ? (
         <Notice tone="error">{error}</Notice>
       ) : !check ? (
-        <div className="h-64 animate-pulse rounded-2xl bg-[#1b1c21]" aria-label="Loading" />
+        <div className="h-64 animate-pulse rounded-2xl bg-[#17181e]" aria-label="Loading" />
       ) : !check.valid || !code ? (
         <Card>
           <h1 className="text-2xl font-semibold">We don't know that invite</h1>
@@ -72,16 +72,16 @@ export function InvitePage({ rawCode }: { rawCode: string }) {
       ) : (
         <div className="space-y-6">
           <Card>
-            <p className="text-sm font-semibold text-[#a8c7fa]">You're invited</p>
+            <p className="text-sm font-semibold text-[#cdbdff]">You're invited</p>
             <h1 className="mt-1 text-3xl font-semibold leading-tight">{name} invited you to Pocket IDE</h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#9ba0a9]">Build and ship apps from your phone with Google Antigravity. New accounts get 30 days of Premium free, no card needed.</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#9ba0a9]">Build and ship apps from your phone with Antigravity, Codex or Claude. New accounts get 30 days of Premium free, no card needed.</p>
 
-            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3">
+            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[#2f313b] bg-[#0e0f13] px-4 py-3">
               <div>
                 <p className="text-xs text-[#9ba0a9]">Your referral code</p>
                 <p className="font-mono text-xl font-semibold tracking-wider">{code}</p>
               </div>
-              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#a8c7fa] hover:bg-[#26282e]">
+              <button type="button" onClick={copy} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#cdbdff] hover:bg-[#22232b]">
                 {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
                 {copied ? 'Copied' : 'Copy'}
               </button>
@@ -113,7 +113,7 @@ export function InvitePage({ rawCode }: { rawCode: string }) {
             </div>
           </Card>
 
-          <a href={`/affiliates/${code}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#a8c7fa] hover:underline">
+          <a href={`/affiliates/${code}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#cdbdff] hover:underline">
             <BarChart3 className="h-4 w-4" aria-hidden />See how many people joined with {code}
           </a>
         </div>

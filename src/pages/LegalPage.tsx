@@ -14,7 +14,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const contact = (
-  <a href={SUPPORT_URL} className="text-[#a8c7fa] underline">
+  <a href={SUPPORT_URL} className="text-[#cdbdff] underline">
     contact us
   </a>
 );
@@ -42,7 +42,7 @@ export function TermsPage() {
         </p>
         <p>
           You can turn automatic renewal off, or remove your saved card, at any time from your{' '}
-          <a href="/account" className="text-[#a8c7fa] underline">account page</a>. Premium then stays on until the end of the time
+          <a href="/account" className="text-[#cdbdff] underline">account page</a>. Premium then stays on until the end of the time
           you have paid for, and your card won&apos;t be charged again. Renewing early adds a full period to the time you have left.
         </p>
       </Section>

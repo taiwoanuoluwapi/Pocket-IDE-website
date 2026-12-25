@@ -1,13 +1,10 @@
 # Pocket IDE — Landing Page
 
-Marketing & product landing page for **Pocket IDE**, the phone-first coding environment built for developers without a laptop (or away from their desk) who still want full-power builds.
+Marketing site for **Pocket IDE**: build websites and mobile apps from a phone or browser, in the cloud, with your own Antigravity, Codex or Claude plan.
 
-## Highlights
-
-- **Interactive Phone Showcase** — Switch live between **Antigravity**, **Local PC Bridge**, and **Cloud Server** modes inside the hero phone mockup.
-- **Dual Compute Comparison** — Explains connecting to your own local computer vs. launching an instant cloud-based dev server when you're away or laptop-free.
-- **Antigravity Capabilities & Real-World Scenarios** — Covers camera-roll asset attachments, real build/test execution, GitHub + Vercel shipping, and background agent runs.
-- **Responsive Mobile-First Design** — Built with React 19, TypeScript, Tailwind CSS v4, and `lucide-react`.
+- React 19, TypeScript, Tailwind CSS v4 and `lucide-react`.
+- Page text lives in `src/data/landingData.ts`; plans and prices in `src/lib/site.ts`.
+- The Project Manager plan is shown as coming soon and can't be bought yet.
 
 ## Scripts
 

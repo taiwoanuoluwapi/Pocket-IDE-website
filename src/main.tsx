@@ -31,7 +31,7 @@ const Page = invite
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {Page ? (
-      <Suspense fallback={<div className="min-h-screen bg-[#121317]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#0e0f13]" />}>
         <Page />
       </Suspense>
     ) : (

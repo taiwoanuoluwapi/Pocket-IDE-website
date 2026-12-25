@@ -1,51 +1,89 @@
 import type { BrandId } from './brands';
 
-export type ComputeTarget = 'cloud' | 'local';
 export type PhoneTab = 'chat' | 'pages' | 'preview';
 
 /** Downloads live in a public releases-only repo: the app's own repo is private. */
 const RELEASES = 'https://github.com/taiwoanuoluwapi/pocket-ide-releases/releases';
 
-/** The browser version of the app, for iPhone and iPad until there's an iOS build. */
+/** The browser version of the app, for iPhone, iPad, and desktop browsers. */
 export const WEB_APP_URL = 'https://app.getpocketide.xyz';
 
 export const REPO_LINKS = {
   latestApk: `${RELEASES}/latest/download/pocket-ide.apk`,
   latestRelease: `${RELEASES}/latest`,
   allReleases: RELEASES,
-  /** The desktop connector's installers for Windows, Mac and Linux, with setup steps. */
-  connectorPage: `${RELEASES}/tag/desktop`,
-  /** The one-file connector, for people who'd rather run it with Node. */
-  connectorFile: `${RELEASES}/download/connector/pocket-connector.mjs`,
 };
 
-export const CONNECTOR_FRIENDLY_STEPS = [
+export interface AiOption {
+  id: 'antigravity' | 'chatgpt' | 'claude';
+  name: string;
+  maker: string;
+  badge: string;
+  signIn: string;
+  planNote: string;
+  bestFor: string;
+  summary: string;
+  exampleTask: string;
+}
+
+/** Matches src/lib/ai.ts in the app: each AI runs on the user's own codespace with their own plan. */
+export const AI_OPTIONS: AiOption[] = [
   {
-    title: 'Download the Desktop Connector',
-    detail: 'Save the connector package on your Mac, Windows, or Linux computer.',
+    id: 'antigravity',
+    name: 'Google Antigravity',
+    maker: 'Google',
+    badge: 'Great for fast full builds',
+    signIn: 'Sign in with Google',
+    planNote: 'Uses your Antigravity plan',
+    bestFor: 'Turning sketches, screenshots, and notes into working websites and apps fast',
+    summary:
+      'Start a new website or mobile app quickly, wire up pages, and iterate visually with live previews right on your phone.',
+    exampleTask: 'Turn this sketch into a responsive booking site with a mobile-first layout.',
   },
   {
-    title: 'Choose which folder to share',
-    detail: 'Pick only the project folder you want Pocket IDE to work in.',
+    id: 'chatgpt',
+    name: 'OpenAI Codex',
+    maker: 'OpenAI',
+    badge: 'Great for deep problem-solving',
+    signIn: 'Sign in with ChatGPT',
+    planNote: 'Uses your ChatGPT plan',
+    bestFor: 'Untangling tricky bugs, edge cases, and multi-step app logic',
+    summary:
+      'Hand off the harder logic or stubborn bugs in the exact same project without moving files or starting a new setup.',
+    exampleTask: 'Trace why the checkout form drops a discount on refresh and fix it safely.',
   },
   {
-    title: 'Scan the QR code with your phone',
-    detail: 'Your phone and computer link up privately in seconds—ready to build from anywhere.',
+    id: 'claude',
+    name: 'Claude',
+    maker: 'Anthropic',
+    badge: 'Great for careful polish',
+    signIn: 'Sign in with Claude',
+    planNote: 'Uses Claude Pro, Max, Team or Enterprise',
+    bestFor: 'Clean multi-file updates, thoughtful copy, UI polish, and thorough reviews',
+    summary:
+      'Tighten layouts, refine product wording, and refactor features across your website or mobile app using Claude Code.',
+    exampleTask: 'Polish every onboarding screen, tighten the copy, and check mobile spacing.',
   },
 ];
 
-export const CONNECTOR_COMMANDS = [
+export const AI_MIX_STEPS = [
   {
-    title: 'Install Antigravity CLI & sign in once',
-    command: 'curl -fsSL https://antigravity.google/cli/install.sh | bash && agy',
+    step: '1',
+    ai: 'Antigravity',
+    task: 'Draft the pages & layout',
+    detail: 'Go from an idea, voice note, or sketch to a working first version in minutes.',
   },
   {
-    title: 'Download the Connector (one file, needs Node.js 20+)',
-    command: `curl -fsSLo ~/pocket-connector.mjs ${REPO_LINKS.connectorFile}`,
+    step: '2',
+    ai: 'Codex',
+    task: 'Solve the tricky logic',
+    detail: 'Switch AIs in the same project to squash edge cases and tighten app behaviour.',
   },
   {
-    title: 'Start it in your project folder',
-    command: 'cd ~/projects/my-app && node ~/pocket-connector.mjs',
+    step: '3',
+    ai: 'Claude',
+    task: 'Polish copy & finish strong',
+    detail: 'Refine design consistency, wording, and multi-file details before you publish.',
   },
 ];
 
@@ -117,7 +155,7 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
     category: 'Data & payments',
     connectionType: SIGN_IN,
     summary: 'Add checkout pages, pricing tiers and test payments to launch your product.',
-    exampleAction: 'Create a simple Pro plan checkout page and test it before going live.',
+    exampleAction: 'Create a simple checkout page and test it before going live.',
   },
   {
     id: 'neon',
@@ -172,7 +210,7 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
     name: 'Live docs helper',
     category: 'Build & ship',
     connectionType: 'Free on every plan',
-    summary: 'Antigravity reads the newest library docs, so the code it writes is up to date.',
+    summary: 'Your AI reads the newest library docs, so the code it writes stays up to date.',
     exampleAction: 'Use the newest Expo docs when you add push notifications.',
   },
 ];
@@ -180,7 +218,7 @@ export const ECOSYSTEM_APPS: EcosystemApp[] = [
 export interface DemoTask {
   id: string;
   label: string;
-  target: ComputeTarget;
+  aiLabel: string;
   modeTitle: string;
   modeSubtitle: string;
   prompt: string;
@@ -195,123 +233,90 @@ export interface DemoTask {
 
 export const DEMO_TASKS: DemoTask[] = [
   {
-    id: 'new-cloud-app',
-    label: 'Start an idea',
-    target: 'cloud',
-    modeTitle: 'Cloud workspace',
-    modeSubtitle: 'No laptop needed',
+    id: 'build-website',
+    label: 'Build a site',
+    aiLabel: 'Antigravity',
+    modeTitle: 'Website project',
+    modeSubtitle: 'Antigravity · Cloud workspace',
     prompt:
-      'Turn my napkin sketch and Notion notes into a clean booking website, and publish a link I can share.',
+      'Turn my sketch and Notion notes into a clean booking website with a live preview link I can share.',
     attachment: 'booking-sketch.jpg',
     steps: [
       { title: 'Read your Notion launch notes', meta: 'Synced your copy & sections' },
-      { title: 'Prepared your cloud workspace', meta: 'Ready in seconds' },
-      { title: 'Turned your sketch into a mobile-friendly site', meta: 'Home, Booking & Thank-you pages' },
-      { title: 'Published live preview link', meta: 'Ready to share' },
+      { title: 'Built Home, Booking & Thank-you pages', meta: 'Designed for phone & desktop' },
+      { title: 'Added your sketch assets cleanly', meta: 'Ready to load fast' },
+      { title: 'Opened a live preview link', meta: 'Ready to share' },
     ],
     createdItems: [
-      { name: 'Welcome & Hero Page', role: 'Built from your sketch', status: 'Ready' },
+      { name: 'Welcome & Hero Page', role: 'Built with Antigravity', status: 'Ready' },
       { name: 'Booking Form', role: 'Connected to your schedule', status: 'Ready' },
-      { name: 'Live Website Link', role: 'Works on phone & desktop', status: 'Published' },
+      { name: 'Live Website Link', role: 'Works on phone & desktop', status: 'Live' },
     ],
     previewTitle: 'Atelier Booking',
     previewUrl: 'atelier-book.vercel.app',
-    previewStatus: 'Built from your phone',
+    previewStatus: 'Built on your phone',
     previewMetrics: [
-      { label: 'Speed', value: 'Fast' },
+      { label: 'AI', value: 'Antigravity' },
       { label: 'Mobile', value: 'Ready' },
       { label: 'Status', value: 'Live' },
     ],
   },
   {
-    id: 'local-hotfix',
-    label: 'Use my PC',
-    target: 'local',
-    modeTitle: 'Home computer',
-    modeSubtitle: 'Connected privately',
+    id: 'ship-mobile-app',
+    label: 'Mobile app',
+    aiLabel: 'Claude',
+    modeTitle: 'Mobile app project',
+    modeSubtitle: 'Claude · Cloud workspace',
     prompt:
-      'Check the issue from Sentry, fix the checkout button on my home computer, and save my progress.',
+      'Add the onboarding screens from this screenshot, tighten the wording, and get a fresh app preview ready.',
+    attachment: 'onboarding-note.png',
     steps: [
-      { title: 'Connected safely to your computer at home', meta: 'Only shared folder visible' },
-      { title: 'Found why the checkout button stalled', meta: 'Checked recent error report' },
-      { title: 'Fixed the flow and tested every screen', meta: 'All checks passed' },
-      { title: 'Saved your updated project', meta: 'Ready to share' },
+      { title: 'Reviewed your screenshot notes', meta: 'Matched colours & spacing' },
+      { title: 'Created Welcome & Sign-up screens', meta: 'Smooth mobile navigation' },
+      { title: 'Refined button labels & empty states', meta: 'Clear, friendly wording' },
+      { title: 'Checked app build & saved progress', meta: 'Ready to test on phone' },
     ],
     createdItems: [
-      { name: 'Checkout Button Flow', role: 'Fixed & verified', status: 'Updated' },
-      { name: 'Confirmation Screen', role: 'Tested on mobile view', status: 'Ready' },
-      { name: 'Project Backup', role: 'Saved to your history', status: 'Synced' },
+      { name: 'Onboarding Flow', role: 'Polished with Claude', status: 'Ready' },
+      { name: 'Profile Setup Screen', role: 'Validated for small screens', status: 'Updated' },
+      { name: 'Project History', role: 'Backed up to GitHub', status: 'Saved' },
     ],
-    previewTitle: 'Storefront Update',
-    previewUrl: 'my-storefront.vercel.app',
-    previewStatus: 'Updated via Desktop Connector',
+    previewTitle: 'Habit Flow App',
+    previewUrl: 'habit-flow.vercel.app',
+    previewStatus: 'Mobile build ready',
     previewMetrics: [
-      { label: 'Device', value: 'Home PC' },
-      { label: 'Checks', value: 'Passed' },
-      { label: 'Privacy', value: 'Private' },
+      { label: 'AI', value: 'Claude' },
+      { label: 'Screens', value: '3 New' },
+      { label: 'Status', value: 'Ready' },
     ],
   },
   {
-    id: 'pocket-editor',
-    label: 'AI Companion',
-    target: 'cloud',
-    modeTitle: 'Connected apps',
-    modeSubtitle: 'Notion + Linear + Vercel',
+    id: 'mix-ais',
+    label: 'Mix AIs',
+    aiLabel: 'Antigravity + Codex + Claude',
+    modeTitle: 'One project, three AIs',
+    modeSubtitle: 'Switch anytime · Same files',
     prompt:
-      'Use the client PDF I attached and our Notion feedback notes to refresh the homepage and update our task.',
+      'Have Codex fix the checkout refresh bug in the site Antigravity built, then let Claude polish the summary copy.',
     steps: [
-      { title: 'Read your attached feedback PDF', meta: 'Pulled key changes' },
-      { title: 'Updated headlines, buttons, and layout', meta: 'Matched your brand blue' },
-      { title: 'Checked mobile and desktop preview', meta: 'Looks crisp on both' },
-      { title: 'Published update & synced task board', meta: 'Team notified' },
+      { title: 'Antigravity laid out the storefront', meta: 'Same project folder' },
+      { title: 'Codex fixed the discount refresh bug', meta: 'Logic checked end to end' },
+      { title: 'Claude polished checkout copy', meta: 'Clear & concise on phones' },
+      { title: 'Preview refreshed & saved to GitHub', meta: 'Zero copy-pasting needed' },
     ],
     createdItems: [
-      { name: 'Refreshed Homepage', role: 'Updated from client brief', status: 'Ready' },
-      { name: 'Client Assets Folder', role: 'Photos placed neatly', status: 'Saved' },
-      { name: 'Updated Live Link', role: 'Shared with your team', status: 'Published' },
+      { name: 'Storefront Layout', role: 'Started with Antigravity', status: 'Live' },
+      { name: 'Checkout Discount Fix', role: 'Fixed with Codex', status: 'Verified' },
+      { name: 'Summary & Receipt Copy', role: 'Polished with Claude', status: 'Ready' },
     ],
-    previewTitle: 'Client Launch v2',
-    previewUrl: 'client-launch.vercel.app',
-    previewStatus: 'Synced across your apps',
+    previewTitle: 'Studio Shop v2',
+    previewUrl: 'studio-shop.vercel.app',
+    previewStatus: 'Built by mixing 3 AIs',
     previewMetrics: [
-      { label: 'Apps', value: '3 Linked' },
-      { label: 'Preview', value: 'Verified' },
+      { label: 'AIs used', value: '3 in 1' },
+      { label: 'Handoff', value: 'Seamless' },
       { label: 'Site', value: 'Online' },
     ],
-  },
-];
-
-export interface ComparisonRow {
-  capability: string;
-  cloud: string;
-  local: string;
-}
-
-export const COMPUTE_COMPARISON: ComparisonRow[] = [
-  {
-    capability: 'What you need',
-    cloud: 'Just your phone—no computer or laptop required at all',
-    local: 'Your Mac, Windows, or Linux computer left at home or work',
-  },
-  {
-    capability: 'Keeping your work going',
-    cloud: 'Pick up right where you left off; your cloud workspace wakes up when you message it',
-    local: 'Work directly with the projects already sitting on your computer',
-  },
-  {
-    capability: 'Your favourite tools',
-    cloud: 'Connects your AI companion to Notion, Supabase, Vercel, Linear, and more',
-    local: 'Brings your connected apps together with the tools on your desktop',
-  },
-  {
-    capability: 'Seeing what you built',
-    cloud: 'Preview your site right on your phone and share live links in one tap',
-    local: 'Test your changes immediately and keep everything synced safely',
-  },
-  {
-    capability: 'Zero lost progress',
-    cloud: 'Your updates are saved automatically even if you close your phone mid-task',
-    local: 'Every change stays safely inside the folder you chose to share',
   },
 ];
 
@@ -327,67 +332,67 @@ export interface ScenarioStory {
 
 export const SCENARIO_STORIES: ScenarioStory[] = [
   {
-    id: 'no-laptop-builder',
-    situation: 'No laptop? Start anyway',
-    title: 'Build and launch real products using just your phone.',
+    id: 'websites-anywhere',
+    situation: 'Build a website from anywhere',
+    title: 'Go from a rough idea to a live website using just your phone.',
     narrative:
-      'You don’t need a heavy laptop or complex setup to bring an idea to life. Open Pocket IDE, describe what you want in plain words, and watch your cloud workspace build, test, and publish it.',
-    engine: 'Cloud workspace',
+      'Snap a photo of a sketch, record a quick voice note, or pull text from Notion. Pocket IDE builds your pages in a cloud workspace, previews them right on your phone, and puts them online.',
+    engine: 'Cloud workspace · Phone or browser',
     prompt:
-      'Turn my Notion notes into a clean landing page with a waitlist sign-up form and put it online.',
+      'Turn my Notion notes into a clean landing page with a waitlist sign-up form and publish a live link.',
     outcome: 'Website built, sign-up form connected, live link ready to share.',
   },
   {
-    id: 'desk-away',
-    situation: 'Away from your desk',
-    title: 'Never pause your work when you step away from your computer.',
+    id: 'mobile-apps',
+    situation: 'Ship mobile apps on the move',
+    title: 'Design, tweak, and update real mobile apps without a laptop.',
     narrative:
-      'Left your laptop at home or don’t want to carry it around? Pocket IDE brings your workstation to you so you can keep building, reviewing changes, and shipping updates on the go.',
-    engine: 'Desktop Connector',
+      'Circle what looks off on a screenshot and send it right back into chat. Review every change before saving it to GitHub, and trigger builds or updates right inside the app.',
+    engine: 'Mobile app workflows · Any screen size',
     prompt:
-      'Check the bug my teammate mentioned, fix the sign-up page on my home computer, and save it.',
-    outcome: 'Connected privately to home PC, issue fixed, update saved.',
+      'Fix the spacing on this circled checkout button, keep the screen simple on small phones, and save it.',
+    outcome: 'Screen updated, changes reviewed, project saved to your repo.',
   },
   {
-    id: 'on-the-move',
-    situation: 'All your apps together',
-    title: 'Move smoothly between your notes, tasks, files, and live site.',
+    id: 'mix-strengths',
+    situation: 'Mix different AIs on one project',
+    title: 'Use the right AI for every part of the same project.',
     narrative:
-      'Attach photos, PDFs, or voice notes straight from your phone, pull context from Notion or Linear, and publish updates to Vercel or Supabase without switching between ten desktop windows.',
-    engine: 'AI Companion + Connected Apps',
+      'Draft fast with Antigravity, hand a tricky bug to Codex, and polish the wording and structure with Claude—all inside one shared cloud workspace with your own accounts.',
+    engine: 'Antigravity · Codex · Claude',
     prompt:
-      'Use these attached screenshots and the feedback in our Slack channel to refresh the page and share the preview.',
-    outcome: 'Images added, page refreshed, live preview shared with the team.',
+      'Switch to Codex to solve why the booking calendar skips Mondays, then switch to Claude to review the flow.',
+    outcome: 'Bug fixed, code cleaned up, full project history kept in one place.',
   },
 ];
 
 export const FAQ_ROWS = [
   {
-    q: 'Do I need coding experience or a laptop to use Pocket IDE?',
-    a: 'No. Pocket IDE is built so beginners, founders, and experienced builders alike can describe what they want in plain language right from their phone—with cloud workspaces doing the heavy lifting.',
+    q: 'Can I build both websites and mobile apps from my phone?',
+    a: 'Yes. Pocket IDE works with real GitHub projects in your own cloud codespace—so you can build, preview, review changes, and ship both websites and mobile apps from the Android app or the wide-screen web app at app.getpocketide.xyz.',
   },
   {
-    q: 'How does connecting apps like Notion, Supabase, Slack or LinkedIn work?',
-    a: 'Inside Pocket IDE, open Integrations. Notion, Supabase, Vercel, Linear, Stripe, Sentry and Neon are one tap: you sign in on their own page. For anything else with an MCP server (Slack, LinkedIn, Figma, your own tools), paste its address and sign in if it asks. Antigravity can then read your notes, check tasks, update data and publish live websites, while your sign-ins stay locked on your phone. The free plan connects one app at a time; Premium connects as many as you like.',
+    q: 'Which AIs can I use, and can I switch between them on one project?',
+    a: 'Pocket IDE currently supports Google Antigravity, OpenAI Codex, and Claude (Claude Code). You can switch between them inside the same project anytime—pick the AI that fits the task without moving files or starting over.',
   },
   {
-    q: 'What if I already have a computer at home and want to use it on the go?',
-    a: 'Install our lightweight Desktop Connector on your Mac, Windows, or Linux computer, pick a folder you want to share, and scan the QR code from your phone. Your phone can then continue working on that project from anywhere—without exposing any private files outside that folder.',
+    q: 'Do I need a laptop or coding experience?',
+    a: 'No. Everything runs in the cloud—there is nothing to install on a computer. Describe what you want in plain words, send a voice note, or mark up a screenshot, and Pocket IDE handles the cloud workspace for you. It pauses automatically when quiet to save your GitHub hours.',
   },
   {
-    q: 'How do I get Pocket IDE on my phone?',
-    a: 'Tap Download Android APK above to install the latest release on your Android phone. Updates then arrive inside the app.',
+    q: 'How do connected apps like Notion, Supabase, Slack or Vercel work?',
+    a: 'Inside Pocket IDE, open Integrations. Notion, Supabase, Vercel, Linear, Stripe, Sentry and Neon are one tap: you sign in on their own page. For anything else with an MCP server (Slack, LinkedIn, Figma, your own tools), paste its address and sign in if it asks. Your sign-ins stay locked on your phone and reach only your cloud workspace.',
   },
   {
-    q: 'Is Pocket IDE free?',
-    a: 'Yes. The free plan has everything you need to build from your phone, with a few limits (one running machine, one connected app or MCP server, five skills per project). Premium is billed weekly, monthly (₦7,000) or yearly (₦70,000) and removes the limits (connect as many apps and MCP servers as you like), adds the Premium home with Projects and Artifacts, background tasks, one-tap deploys, and project templates.',
+    q: 'How do I get Pocket IDE on Android, iPhone, or desktop?',
+    a: 'On Android, tap Download Android APK to install the latest release. On iPhone, iPad, or desktop browsers, open the web app at app.getpocketide.xyz—it gives you the same workspace with nothing to install.',
   },
   {
-    q: 'Does Premium include Antigravity?',
-    a: 'No. Pocket IDE works with your own Antigravity account and plan. Premium pays for Pocket IDE features only; it does not include, share or resell an Antigravity or Google subscription.',
+    q: 'Do subscriptions include Antigravity, Codex, or Claude?',
+    a: 'No. Pocket IDE works with your own GitHub, Google Antigravity, OpenAI ChatGPT, and Claude accounts. Any Pocket IDE plan pays for Pocket IDE features only—it does not include, share, or resell AI subscriptions.',
   },
   {
-    q: 'How do I pay, and can I stop renewing?',
-    a: 'Pay once with card, bank transfer, USSD or any other method Paystack offers. If you pay by card, Premium renews by itself; turn that off or remove the card on your account page at any time. Paid another way? We remind you before Premium ends so you can renew. Premium stays on until the end of the time you paid for, and payments are not refunded. See the Terms for details.',
+    q: 'Is Pocket IDE free to start?',
+    a: 'Yes. The free plan lets you build in the cloud from your phone or browser right away. If you ever outgrow the free limits, Premium removes them. You can stay on Free for as long as you like.',
   },
 ];

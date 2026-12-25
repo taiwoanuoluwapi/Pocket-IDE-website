@@ -1,7 +1,7 @@
 import { BRANDS, type BrandId } from '../data/brands';
 
 /**
- * The connected-apps illustration: Pocket IDE (running Antigravity) in the
+ * The connected-apps illustration: Pocket IDE in the
  * middle, the apps you connect around it, with data flowing both ways.
  * Pure SVG, so it stays sharp at any size. A wide layout for tablets and up,
  * a tall one for phones (where the wide one's labels would be too small).
@@ -81,12 +81,12 @@ function Tile({ id, x, y, size, p }: { id: BrandId; x: number; y: number; size: 
   );
 }
 
-/** The phone in the middle, showing the Antigravity chevron. */
+/** The phone in the middle, showing the Pocket IDE mark. */
 function Hub({ cx, cy, p, scale = 1 }: { cx: number; cy: number; p: string; scale?: number }) {
   return (
     <g transform={`translate(${cx} ${cy}) scale(${scale})`}>
       <circle r="116" fill={`url(#${p}-glow)`} />
-      <circle r="98" fill="none" stroke="#a8c7fa" strokeOpacity="0.85" strokeWidth="2.5" className="hub-breathe" />
+      <circle r="98" fill="none" stroke="#cdbdff" strokeOpacity="0.85" strokeWidth="2.5" className="hub-breathe" />
       <rect x="-44" y="-78" width="88" height="156" rx="18" fill="#0e0f13" stroke="#3a3d45" strokeWidth="2" />
       <rect x="-38" y="-72" width="76" height="144" rx="13" fill="#15161b" />
       <rect x="-12" y="-68" width="24" height="6" rx="3" fill="#0e0f13" />
@@ -96,7 +96,7 @@ function Hub({ cx, cy, p, scale = 1 }: { cx: number; cy: number; p: string; scal
           fill={`url(#${p}-chevron)`}
         />
       </g>
-      <text y="52" textAnchor="middle" fill="#9ba0a9" fontSize="9.5" fontWeight="600" letterSpacing="0.6">ANTIGRAVITY</text>
+      <text y="52" textAnchor="middle" fill="#9ba0a9" fontSize="9.5" fontWeight="600" letterSpacing="0.6">POCKET IDE</text>
     </g>
   );
 }
@@ -106,17 +106,17 @@ function Defs({ p }: { p: string }) {
     <defs>
       <radialGradient id={`${p}-glow`}>
         <stop offset="0%" stopColor="#3b93ff" stopOpacity="0.38" />
-        <stop offset="60%" stopColor="#1f3155" stopOpacity="0.35" />
-        <stop offset="100%" stopColor="#121317" stopOpacity="0" />
+        <stop offset="60%" stopColor="#2b2450" stopOpacity="0.35" />
+        <stop offset="100%" stopColor="#0e0f13" stopOpacity="0" />
       </radialGradient>
       <linearGradient id={`${p}-chevron`} x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
         <stop offset="0%" stopColor="#0B6EFD" />
         <stop offset="55%" stopColor="#3B93FF" />
-        <stop offset="100%" stopColor="#A8C7FA" />
+        <stop offset="100%" stopColor="#cdbdff" />
       </linearGradient>
       <linearGradient id={`${p}-card`} x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#24262c" />
-        <stop offset="100%" stopColor="#1b1c21" />
+        <stop offset="100%" stopColor="#17181e" />
       </linearGradient>
       <filter id={`${p}-shadow`} x="-40%" y="-40%" width="180%" height="180%">
         <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000" floodOpacity="0.45" />
@@ -127,7 +127,7 @@ function Defs({ p }: { p: string }) {
 
 function Rings({ cx, cy, radii }: { cx: number; cy: number; radii: number[] }) {
   return (
-    <g fill="none" stroke="#a8c7fa">
+    <g fill="none" stroke="#cdbdff">
       {radii.map((r, i) => (
         <circle key={r} cx={cx} cy={cy} r={r} strokeOpacity={0.16 - i * 0.03} strokeWidth="1" />
       ))}
@@ -139,7 +139,7 @@ function Rings({ cx, cy, radii }: { cx: number; cy: number; radii: number[] }) {
 function Link({ d, i }: { d: string; i: number }) {
   return (
     <g>
-      <path d={d} fill="none" stroke="#a8c7fa" strokeOpacity="0.35" strokeWidth="1.6" />
+      <path d={d} fill="none" stroke="#cdbdff" strokeOpacity="0.35" strokeWidth="1.6" />
       <path d={d} fill="none" stroke="#cfe0ff" strokeWidth="2.4" strokeLinecap="round" pathLength={100}
         strokeDasharray="6 94" className="hub-flow" style={{ animationDelay: `${i * -0.55}s` }} />
     </g>
@@ -164,7 +164,7 @@ export function ConnectedAppsHub() {
   return (
     <figure className="relative m-0">
       <svg viewBox={`0 0 ${W.w} ${W.h}`} className="hidden h-auto w-full sm:block" role="img"
-        aria-label="Pocket IDE running Antigravity, connected to Linear, Notion, LinkedIn, Supabase, Slack, Vercel and more apps">
+        aria-label="Pocket IDE connected to Linear, Notion, LinkedIn, Supabase, Slack, Vercel and more apps">
         <Defs p="hw" />
         <Rings cx={W.cx} cy={W.cy} radii={[150, 215, 285, 365, 450]} />
         {W.cards.map((c, i) => {
@@ -183,13 +183,13 @@ export function ConnectedAppsHub() {
             <text x="78" y="33" fill="#e6e7eb" fontSize="19" fontWeight="700" fontFamily="var(--font-display)">{BRANDS[c.id].name}</text>
             <text x="78" y="55" fill="#9ba0a9" fontSize="13.5">{c.sub}</text>
             <circle cx={CARD_W - 18} cy="18" r="4.5" fill="#6dd58c" />
-            <circle cx={c.side === 'left' ? CARD_W : 0} cy={CARD_H / 2} r="4" fill="#a8c7fa" />
+            <circle cx={c.side === 'left' ? CARD_W : 0} cy={CARD_H / 2} r="4" fill="#cdbdff" />
           </g>
         ))}
       </svg>
 
       <svg viewBox={`0 0 ${T.w} ${T.h}`} className="h-auto w-full sm:hidden" role="img"
-        aria-label="Pocket IDE running Antigravity, connected to Linear, Notion, Supabase, LinkedIn, Slack, Vercel and more apps">
+        aria-label="Pocket IDE connected to Linear, Notion, Supabase, LinkedIn, Slack, Vercel and more apps">
         <Defs p="ht" />
         <Rings cx={T.cx} cy={T.cy} radii={[120, 175, 240]} />
         {T.tiles.map((t, i) => {

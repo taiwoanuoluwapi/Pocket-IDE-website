@@ -86,14 +86,14 @@ export function PremiumPage() {
 
   return (
     <PageShell title="Premium" narrow>
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#a8c7fa]/15 px-3 py-1 text-xs font-semibold text-[#a8c7fa]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#cdbdff]/15 px-3 py-1 text-xs font-semibold text-[#cdbdff]">
         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
         Pocket IDE Premium
       </span>
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Build more from your phone.</h1>
       <p className="mt-3 text-sm leading-relaxed text-[#9ba0a9] sm:text-base">
-        Premium unlocks Pocket IDE&apos;s limits and Premium features. It works with your own Antigravity account and doesn&apos;t
-        include an Antigravity or Google plan.
+        Premium unlocks Pocket IDE&apos;s limits and Premium features. It works with your own Antigravity, Codex or Claude
+        account and doesn&apos;t include an AI plan.
       </p>
 
       <Card className="mt-8">
@@ -127,14 +127,14 @@ export function PremiumPage() {
             <ul className="space-y-2.5">
               {PREMIUM_FEATURES.map((f) => (
                 <li key={f} className="flex gap-2.5 text-sm">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#a8c7fa]" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#cdbdff]" aria-hidden="true" />
                   {f}
                 </li>
               ))}
             </ul>
 
             {!user ? (
-              <div className="space-y-3 border-t border-[#33363d] pt-6">
+              <div className="space-y-3 border-t border-[#2f313b] pt-6">
                 <p className="text-sm text-[#9ba0a9]">Sign in with the GitHub account you use in the app, so Premium shows up there.</p>
                 <button type="button" onClick={doSignIn} disabled={busy} className={primaryButton}>
                   <Github className="h-4 w-4" aria-hidden="true" />
@@ -142,7 +142,7 @@ export function PremiumPage() {
                 </button>
               </div>
             ) : (
-              <div className="space-y-4 border-t border-[#33363d] pt-6">
+              <div className="space-y-4 border-t border-[#2f313b] pt-6">
                 <p className="text-sm text-[#9ba0a9]">
                   Signed in as <span className="font-semibold text-[#e6e7eb]">{user.displayName || user.email || 'GitHub user'}</span>
                 </p>
@@ -153,7 +153,7 @@ export function PremiumPage() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#33363d] bg-[#121317] px-4 py-3 text-sm text-[#e6e7eb] placeholder:text-[#9ba0a9] focus:border-[#a8c7fa] focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#2f313b] bg-[#0e0f13] px-4 py-3 text-sm text-[#e6e7eb] placeholder:text-[#9ba0a9] focus:border-[#cdbdff] focus:outline-none"
                     placeholder="you@example.com"
                   />
                 </label>

@@ -8,14 +8,14 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 border-t border-[#33363d] bg-[#121317] py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[#2f313b] bg-[#0e0f13] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <h2 className="text-3xl font-bold tracking-tight text-[#e6e7eb] sm:text-4xl">
           Common questions
         </h2>
 
-        <div className="mt-8 divide-y divide-[#33363d] border-y border-[#33363d]">
+        <div className="mt-8 divide-y divide-[#2f313b] border-y border-[#2f313b]">
           {FAQ_ROWS.map((row, idx) => {
             const isOpen = openIdx === idx;
             return (
@@ -24,12 +24,12 @@ export function FaqSection() {
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#a8c7fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a8c7fa]"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#cdbdff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cdbdff]"
                 >
                   <span className="text-base font-semibold text-[#e6e7eb] sm:text-lg">{row.q}</span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#33363d] bg-[#1b1c21] text-[#e6e7eb]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#2f313b] bg-[#17181e] text-[#e6e7eb]">
                     {isOpen ? (
-                      <Minus className="h-3.5 w-3.5 text-[#a8c7fa]" aria-hidden="true" />
+                      <Minus className="h-3.5 w-3.5 text-[#cdbdff]" aria-hidden="true" />
                     ) : (
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
