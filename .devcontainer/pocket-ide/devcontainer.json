@@ -1,0 +1,12 @@
+{
+  "name": "Pocket IDE agent (connector 0.4.29)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postStartCommand": [
+    "bash",
+    "-c",
+    "export POCKET_RELAY='wss://pocket-ide-relay.fulfilmenttaiwo.workers.dev'\n[ -n \"$POCKET_SESSION\" ] || [ -z \"$POCKET_SESSION_1493424933\" ] || export POCKET_SESSION=\"$POCKET_SESSION_1493424933\"\nexport POCKET_BOOT=\"$(node -e 'const u=new URL(process.env.POCKET_RELAY.replace(/^ws/,\"http\"));let r=\"\";try{r=JSON.parse(process.env.POCKET_SESSION||require(\"fs\").readFileSync(require(\"os\").homedir()+\"/.pocket-ide/session.json\",\"utf8\")).room||\"\"}catch{}process.stdout.write(u.origin+\"/boot/\"+require(\"crypto\").createHash(\"sha256\").update(\"pocket-boot:\"+process.env.CODESPACE_NAME+(r?\":\"+r:\"\")).digest(\"base64url\"))' 2>/dev/null)\"\nr(){ [ -n \"$POCKET_BOOT\" ] && curl -fsS -m 5 -X POST --data-binary \"$1\" \"$POCKET_BOOT\" > /dev/null 2>&1; true; }\nexport -f r\nr \"Start-up script started (node $(node -v 2>&1))\"\nif ! echo \"0d309c4f692f0f5526a2a877a443bd4828f92622555546210ba25ce332464069  .pocket/agent/pocket-connector.mjs\" | sha256sum --check --strict --quiet; then r \"The connector file check failed\"; exit 1; fi\n[ -n \"$POCKET_SESSION\" ] || [ -f \"$HOME/.pocket-ide/session.json\" ] || r \"No session keys on the codespace (the POCKET_SESSION_1493424933 secret is missing)\"\nPOCKET_AGENT='agy acp' POCKET_INSTALL='curl -fsSL https://antigravity.google/cli/install.sh | bash' POCKET_INSTALL_EXTRAS='(curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg > /dev/null && echo \"deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main\" | sudo tee /etc/apt/sources.list.d/cloudflared.list > /dev/null && sudo apt-get update -qq && sudo apt-get install -y -qq cloudflared=2026.11.2) || echo \"cloudflared not installed: previews will have no share link\"' \\\n  setsid nohup bash -c 'n=0; while true; do node .pocket/agent/pocket-connector.mjs codespace >> /tmp/pocket-connector.log 2>&1; c=$?; r \"Pocket IDE stopped (code $c): $(tail -n 4 /tmp/pocket-connector.log | tr '\\''\\n'\\'' '\\'' '\\'' | cut -c1-260)\"; [ \"$c\" -eq 0 ] && break; n=$((n+1)); [ \"$n\" -ge 5 ] && break; sleep $((n*3)); done' > /dev/null 2>&1 < /dev/null &\nr \"Pocket IDE launched\""
+  ],
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
